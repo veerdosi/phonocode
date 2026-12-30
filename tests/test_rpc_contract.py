@@ -5,13 +5,18 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import sys
 import threading
 import time
+import types
 import wave
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping, Optional, Sequence
 
+import numpy as np
 import pytest
+import torch
+import torch.nn as nn
 
 from hpc.rpc_schema import (
     atomic_write_json,
@@ -23,8 +28,11 @@ from hpc.rpc_schema import (
     validate_model_pin,
 )
 from hpc.warm_worker import (
+    CTCScorerAdapter,
+    ChatterboxWarmBackend,
     InMemoryMockBackend,
     WarmWorker,
+    WhisperTranscriberAdapter,
     _validate_monolingual_base_dir,
     main as warm_worker_main,
 )
@@ -493,4 +501,334 @@ def test_validate_monolingual_base_dir(tmp_path: Path) -> None:
     bad_file.write_bytes(b"forbidden")
     with pytest.raises(RuntimeError, match="Forbidden multilingual"):
         _validate_monolingual_base_dir(base)
+
+
+def test_chatterbox_backend_eval_dev_signature_and_resident_adapters(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Signature-locked test for ChatterboxWarmBackend.eval_dev vs real eval.eval_dev.run_eval_dev."""
+    captured_calls: list[dict[str, Any]] = []
+
+    class _StubDualASREvaluator:
+        def __init__(
+            self,
+            *,
+            whisper_v3: Any = None,
+            whisper_hi: Any = None,
+            ctc_ipa: Any = None,
+            ctc_hindi: Any = None,
+        ) -> None:
+            self.whisper_v3 = whisper_v3
+            self.whisper_hi = whisper_hi
+            self.ctc_ipa = ctc_ipa
+            self.ctc_hindi = ctc_hindi
+
+    # Exact keyword-only signature of eval/eval_dev.py:run_eval_dev
+    def _stub_run_eval_dev(
+        *,
+        exp_id: str,
+        prompts_path: str | Path = Path("data/dev_prompts.jsonl"),
+        output_root: str | Path = Path("runs"),
+        runner: Any = None,
+        base_model_dir: Any = None,
+        edited_weights: Any = None,
+        wav_dir: Any = None,
+        base_wav_dir: Any = None,
+        audio_prompt_path: Any = None,
+        baseline_metrics_path: Any = None,
+        asr_evaluator: Any = None,
+        speaker_evaluator: Any = None,
+        seed: int = 1337,
+        bootstrap_b: int = 2000,
+        bootstrap_seed: int = 42,
+        device: Any = None,
+        limit: Any = None,
+    ) -> dict[str, Any]:
+        assert prompts_path is not None, "prompts_path must never be passed as None"
+        assert Path(output_root) / exp_id == tmp_path / "runs" / exp_id
+        captured_calls.append(
+            {
+                "exp_id": exp_id,
+                "prompts_path": prompts_path,
+                "output_root": output_root,
+                "runner": runner,
+                "base_model_dir": base_model_dir,
+                "base_wav_dir": base_wav_dir,
+                "audio_prompt_path": audio_prompt_path,
+                "baseline_metrics_path": baseline_metrics_path,
+                "asr_evaluator": asr_evaluator,
+                "seed": seed,
+                "device": device,
+                "limit": limit,
+            }
+        )
+        return {"exp_id": exp_id, "overall": {"whisper_en_wer": 0.1}}
+
+    eval_pkg = types.ModuleType("eval")
+    asr_mod = types.ModuleType("eval.asr_metrics")
+    asr_mod.DualASREvaluator = _StubDualASREvaluator  # type: ignore[attr-defined]
+    eval_dev_mod = types.ModuleType("eval.eval_dev")
+    eval_dev_mod.run_eval_dev = _stub_run_eval_dev  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "eval", eval_pkg)
+    monkeypatch.setitem(sys.modules, "eval.asr_metrics", asr_mod)
+    monkeypatch.setitem(sys.modules, "eval.eval_dev", eval_dev_mod)
+
+    class _FakeWhisperProcessor:
+        def __init__(self, tag: str) -> None:
+            self.tag = tag
+            self.seen_sr: list[int] = []
+            self.seen_len: list[int] = []
+
+        def __call__(self, audio: Any, sampling_rate: int, return_tensors: str = "pt") -> dict[str, Any]:
+            self.seen_sr.append(sampling_rate)
+            self.seen_len.append(len(audio))
+            return {"input_features": torch.zeros((1, 80, 10), dtype=torch.float32)}
+
+        def batch_decode(self, ids: Any, skip_special_tokens: bool = True) -> list[str]:
+            return [f"{self.tag}_transcript"]
+
+    class _FakeWhisperModel:
+        dtype = torch.float32
+
+        def __init__(self) -> None:
+            self.gen_calls: list[dict[str, Any]] = []
+
+        def generate(self, **kwargs: Any) -> torch.Tensor:
+            assert not torch.is_grad_enabled()
+            self.gen_calls.append(kwargs)
+            return torch.tensor([[1, 2, 3]])
+
+    class _FakeCTCProcessor:
+        def __init__(self, tag: str) -> None:
+            self.tag = tag
+            self.seen_sr: list[int] = []
+
+        def __call__(self, audio: Any, sampling_rate: int, return_tensors: str = "pt") -> dict[str, Any]:
+            self.seen_sr.append(sampling_rate)
+            return {"input_values": torch.zeros((1, len(audio)), dtype=torch.float32)}
+
+        def batch_decode(self, ids: Any) -> list[str]:
+            return [f"{self.tag}_ctc"]
+
+    class _FakeCTCModel:
+        def __call__(self, **kwargs: Any) -> Any:
+            assert not torch.is_grad_enabled()
+            return types.SimpleNamespace(logits=torch.tensor([[[0.1, 0.9], [0.8, 0.2]]]))
+
+    base_dir = tmp_path / "chatterbox_base"
+    base_dir.mkdir()
+    backend = ChatterboxWarmBackend(
+        base_model_dir=base_dir,
+        eval_models=[
+            "openai/whisper-large-v3",
+            "vasista22/whisper-hindi-large-v2",
+            "ai4bharat/indicwav2vec-hindi",
+            "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+        ],
+        device="cpu",
+    )
+    backend._torch = torch
+    backend._runner = object()
+
+    w_v3_proc, w_v3_model = _FakeWhisperProcessor("v3"), _FakeWhisperModel()
+    w_hi_proc, w_hi_model = _FakeWhisperProcessor("hi"), _FakeWhisperModel()
+    c_ipa_proc, c_ipa_model = _FakeCTCProcessor("ipa"), _FakeCTCModel()
+    c_hi_proc, c_hi_model = _FakeCTCProcessor("hi_ctc"), _FakeCTCModel()
+
+    backend._eval_handles = {
+        "openai/whisper-large-v3": {"processor": w_v3_proc, "model": w_v3_model},
+        "vasista22/whisper-hindi-large-v2": {"processor": w_hi_proc, "model": w_hi_model},
+        "facebook/wav2vec2-xlsr-53-espeak-cv-ft": {"processor": c_ipa_proc, "model": c_ipa_model},
+        "ai4bharat/indicwav2vec-hindi": {"processor": c_hi_proc, "model": c_hi_model},
+    }
+
+    out_dir = tmp_path / "runs" / "exp_sig_check"
+    artifacts, result = backend.eval_dev(
+        {
+            "output_dir": str(out_dir),
+            "base_wav_dir": str(tmp_path / "base_wavs"),
+            "seed": 2025,
+            "limit": 4,
+        }
+    )
+
+    assert result["exp_id"] == "exp_sig_check"
+    assert Path(artifacts["metrics_json"]) == out_dir / "metrics.json"
+    assert (out_dir / "metrics.json").is_file()
+    assert len(captured_calls) == 1
+    call = captured_calls[0]
+    assert call["exp_id"] == "exp_sig_check"
+    assert call["output_root"] == tmp_path / "runs"
+    assert call["prompts_path"] == Path("data/dev_prompts.jsonl")
+    assert call["base_wav_dir"] == str(tmp_path / "base_wavs")
+    assert call["seed"] == 2025
+    assert call["limit"] == 4
+    assert call["device"] == "cpu"
+
+    ev = call["asr_evaluator"]
+    assert isinstance(ev, _StubDualASREvaluator)
+    assert isinstance(ev.whisper_v3, WhisperTranscriberAdapter)
+    assert isinstance(ev.whisper_hi, WhisperTranscriberAdapter)
+    assert isinstance(ev.ctc_ipa, CTCScorerAdapter)
+    assert isinstance(ev.ctc_hindi, CTCScorerAdapter)
+
+    # Exercise adapters at 24 kHz -> verify 16 kHz resampling and transcribe signatures
+    audio_24k = np.zeros(2400, dtype=np.float32)  # 0.1s at 24 kHz -> 1600 samples at 16 kHz
+    assert ev.whisper_v3.transcribe(audio_24k, 24000, language="en", task="transcribe") == "v3_transcript"
+    assert w_v3_proc.seen_sr == [16000]
+    assert abs(w_v3_proc.seen_len[0] - 1600) <= 2
+    assert w_v3_model.gen_calls[0]["language"] == "en"
+    assert w_v3_model.gen_calls[0]["task"] == "transcribe"
+
+    assert ev.whisper_hi.transcribe(audio_24k, 24000) == "hi_transcript"
+    assert "language" not in w_hi_model.gen_calls[0]
+
+    assert ev.ctc_ipa.transcribe(audio_24k, 24000) == "ipa_ctc"
+    assert c_ipa_proc.seen_sr == [16000]
+    assert ev.ctc_hindi.transcribe(audio_24k, 24000) == "hi_ctc_ctc"
+    assert c_hi_proc.seen_sr == [16000]
+
+    # Explicit prompts_path forwarding
+    out_dir_2 = tmp_path / "runs" / "exp_custom_prompts"
+    backend.eval_dev({"output_dir": str(out_dir_2), "prompts_path": str(tmp_path / "custom.jsonl")})
+    assert captured_calls[1]["prompts_path"] == str(tmp_path / "custom.jsonl")
+
+
+def test_chatterbox_backend_probe_signature_and_s3gen_default_pair(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Signature-locked test for ChatterboxWarmBackend.probe vs real inspect_t3 & inspect_s3gen."""
+    t3_calls: list[dict[str, Any]] = []
+    s3gen_calls: list[dict[str, Any]] = []
+
+    class _MockT3(nn.Module):
+        def __init__(self) -> None:
+            super().__init__()
+            self.proj = nn.Linear(4, 4)
+
+    class _MockS3Gen(nn.Module):
+        def __init__(self) -> None:
+            super().__init__()
+            self.proj = nn.Linear(4, 4)
+            self.inference_calls: list[dict[str, Any]] = []
+
+        def inference(self, *, speech_tokens: Any, ref_dict: Any, finalize: bool = True) -> torch.Tensor:
+            self.inference_calls.append(
+                {"speech_tokens": speech_tokens, "ref_dict": ref_dict, "finalize": finalize}
+            )
+            return torch.zeros((1, 8))
+
+    # Exact signatures of probes/inspect_t3.py:inspect_t3 and probes/inspect_s3gen.py:inspect_s3gen
+    def _stub_inspect_t3(
+        model: Optional[nn.Module] = None,
+        tokenizer_path: Optional[str | Path] = None,
+        hindi_words: Sequence[str] = (),
+        english_words: Sequence[str] = (),
+        contrast_pairs: Optional[Sequence[Any]] = None,
+        output_dir: Optional[str | Path] = None,
+        cache_format: str = "npz",
+        forward_fn: Any = None,
+    ) -> dict[str, Any]:
+        assert isinstance(model, nn.Module), f"Expected nn.Module for T3, got {type(model)}"
+        t3_calls.append(
+            {
+                "model": model,
+                "tokenizer_path": tokenizer_path,
+                "contrast_pairs": contrast_pairs,
+                "output_dir": output_dir,
+                "cache_format": cache_format,
+            }
+        )
+        return {"ok": True, "layers": 1}
+
+    def _stub_inspect_s3gen(
+        model: nn.Module,
+        contrast_pairs: Sequence[Mapping[str, Any]],
+        target_submodules: Optional[Sequence[str]] = None,
+        output_dir: Optional[str | Path] = None,
+        cache_format: str = "npz",
+        forward_fn: Any = None,
+    ) -> dict[str, Any]:
+        assert isinstance(model, nn.Module), f"Expected nn.Module for S3Gen, got {type(model)}"
+        assert len(contrast_pairs) >= 1
+        assert forward_fn is not None
+        # Verify forward_fn supports both 1-arg (tokens) and 2-arg (model, tokens) invocation
+        tok_a = contrast_pairs[0]["a"]
+        forward_fn(tok_a)
+        forward_fn(model, contrast_pairs[0]["b"])
+        s3gen_calls.append(
+            {
+                "model": model,
+                "contrast_pairs": contrast_pairs,
+                "target_submodules": target_submodules,
+                "output_dir": output_dir,
+                "cache_format": cache_format,
+                "forward_fn": forward_fn,
+            }
+        )
+        return {"ok": True, "blocks": 1}
+
+    probes_pkg = types.ModuleType("probes")
+    t3_mod = types.ModuleType("probes.inspect_t3")
+    t3_mod.inspect_t3 = _stub_inspect_t3  # type: ignore[attr-defined]
+    s3gen_mod = types.ModuleType("probes.inspect_s3gen")
+    s3gen_mod.inspect_s3gen = _stub_inspect_s3gen  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "probes", probes_pkg)
+    monkeypatch.setitem(sys.modules, "probes.inspect_t3", t3_mod)
+    monkeypatch.setitem(sys.modules, "probes.inspect_s3gen", s3gen_mod)
+
+    base_dir = tmp_path / "chatterbox_base"
+    base_dir.mkdir()
+    (base_dir / "tokenizer.json").write_text("{}", encoding="utf-8")
+
+    mock_t3 = _MockT3()
+    mock_s3gen = _MockS3Gen()
+    ref_gen = {"prompt_token": [1, 2, 3]}
+    fake_tts = types.SimpleNamespace(
+        t3=mock_t3,
+        s3gen=mock_s3gen,
+        conds=types.SimpleNamespace(gen=ref_gen),
+    )
+    fake_runner = types.SimpleNamespace(model=fake_tts)
+
+    backend = ChatterboxWarmBackend(base_model_dir=base_dir, eval_models=[], device="cpu")
+    backend._torch = torch
+    backend._runner = fake_runner
+
+    probe_out = tmp_path / "runs" / "probe_run"
+    artifacts, summary = backend.probe(
+        {
+            "target": "both",
+            "output_dir": str(probe_out),
+            "seed": 1337,
+            "seq_len": 16,
+            "cache_format": "npz",
+        }
+    )
+
+    assert Path(artifacts["probe_summary_json"]) == probe_out / "probe_summary.json"
+    assert summary["t3"]["ok"] is True
+    assert summary["s3gen"]["ok"] is True
+
+    assert len(t3_calls) == 1
+    assert t3_calls[0]["model"] is mock_t3
+    assert t3_calls[0]["tokenizer_path"] == base_dir / "tokenizer.json"
+    assert t3_calls[0]["output_dir"] == probe_out / "t3"
+    assert t3_calls[0]["cache_format"] == "npz"
+
+    assert len(s3gen_calls) == 1
+    assert s3gen_calls[0]["model"] is mock_s3gen
+    assert s3gen_calls[0]["output_dir"] == probe_out / "s3gen"
+    pair = s3gen_calls[0]["contrast_pairs"][0]
+    assert pair["a"].shape == (1, 16)
+    assert pair["b"].shape == (1, 16)
+    assert len(mock_s3gen.inference_calls) == 2
+    assert all(c["ref_dict"] is ref_gen and c["finalize"] is True for c in mock_s3gen.inference_calls)
+
+    # Verify deterministic synthetic S3Gen contrast pair for same seed
+    backend.probe({"target": "s3gen", "output_dir": str(tmp_path / "runs" / "probe_run_2"), "seed": 1337, "seq_len": 16})
+    pair2 = s3gen_calls[1]["contrast_pairs"][0]
+    assert torch.equal(pair["a"], pair2["a"])
+    assert torch.equal(pair["b"], pair2["b"])
+
 

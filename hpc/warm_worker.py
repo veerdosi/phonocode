@@ -261,6 +261,102 @@ class InMemoryMockBackend:
         return artifacts, metrics
 
 
+class WhisperTranscriberAdapter:
+    """Adapter wrapping a resident Whisper model+processor for ``DualASREvaluator``."""
+
+    def __init__(self, processor: Any, model: Any, device: str, torch_mod: Any = None) -> None:
+        self.processor = processor
+        self.model = model
+        self.device = device
+        self._torch = torch_mod
+
+    def transcribe(
+        self,
+        audio: Any,
+        sample_rate: int,
+        *,
+        language: Optional[str] = None,
+        task: str = "transcribe",
+    ) -> str:
+        torch = self._torch
+        if torch is None:
+            import torch
+            self._torch = torch
+
+        audio_16k = _resample_audio_16k(audio, sample_rate)
+        with torch.inference_mode():
+            inputs = self.processor(audio_16k, sampling_rate=16000, return_tensors="pt")
+            model_dtype = getattr(self.model, "dtype", None)
+            moved: dict[str, Any] = {}
+            for key, val in inputs.items():
+                if hasattr(val, "to"):
+                    if key == "input_features" and model_dtype is not None and val.is_floating_point():
+                        moved[key] = val.to(device=self.device, dtype=model_dtype)
+                    else:
+                        moved[key] = val.to(device=self.device)
+                else:
+                    moved[key] = val
+            gen_kwargs: dict[str, Any] = {"task": task}
+            if language is not None:
+                gen_kwargs["language"] = language
+            pred_ids = self.model.generate(**moved, **gen_kwargs)
+            decoded = self.processor.batch_decode(pred_ids, skip_special_tokens=True)
+        return str(decoded[0]).strip() if decoded else ""
+
+
+class CTCScorerAdapter:
+    """Adapter wrapping a resident Wav2Vec2 CTC model+processor for ``DualASREvaluator``."""
+
+    def __init__(self, processor: Any, model: Any, device: str, torch_mod: Any = None) -> None:
+        self.processor = processor
+        self.model = model
+        self.device = device
+        self._torch = torch_mod
+
+    def transcribe(self, audio: Any, sample_rate: int) -> str:
+        torch = self._torch
+        if torch is None:
+            import torch
+            self._torch = torch
+
+        audio_16k = _resample_audio_16k(audio, sample_rate)
+        with torch.inference_mode():
+            inputs = self.processor(audio_16k, sampling_rate=16000, return_tensors="pt")
+            moved = {
+                k: (v.to(device=self.device) if hasattr(v, "to") else v)
+                for k, v in inputs.items()
+            }
+            outputs = self.model(**moved)
+            logits = outputs.logits if hasattr(outputs, "logits") else outputs[0]
+            pred_ids = logits.argmax(dim=-1)
+            decoded = self.processor.batch_decode(pred_ids)
+        return str(decoded[0]).strip() if decoded else ""
+
+
+def _resample_audio_16k(audio: Any, sample_rate: int) -> Any:
+    """Convert waveform to 1-D float32 numpy array at 16 kHz."""
+    import numpy as np
+
+    arr = np.asarray(audio, dtype=np.float32)
+    if arr.ndim > 1:
+        arr = arr.mean(axis=-1).astype(np.float32)
+    if sample_rate == 16000 or arr.size == 0:
+        return arr
+
+    try:
+        from scipy.signal import resample_poly
+
+        g = math.gcd(int(sample_rate), 16000)
+        up = 16000 // g
+        down = int(sample_rate) // g
+        return resample_poly(arr, up, down).astype(np.float32)
+    except Exception:
+        target_len = max(1, int(round(arr.shape[0] * (16000.0 / float(sample_rate)))))
+        x_old = np.linspace(0.0, 1.0, num=arr.shape[0], endpoint=False)
+        x_new = np.linspace(0.0, 1.0, num=target_len, endpoint=False)
+        return np.interp(x_new, x_old, arr).astype(np.float32)
+
+
 class ChatterboxWarmBackend:
     """Production ASPIRE 2A GPU backend keeping Chatterbox + eval models resident in VRAM."""
 
@@ -390,19 +486,77 @@ class ChatterboxWarmBackend:
             },
         )
 
+    def _build_asr_evaluator(self) -> Any:
+        """Build a ``DualASREvaluator`` backed by resident VRAM eval handles."""
+        if not self._eval_handles:
+            return None
+
+        from eval.asr_metrics import DualASREvaluator
+
+        def _whisper(model_id: str) -> Optional[WhisperTranscriberAdapter]:
+            handle = self._eval_handles.get(model_id)
+            if handle is None:
+                return None
+            return WhisperTranscriberAdapter(
+                processor=handle["processor"],
+                model=handle["model"],
+                device=self.device,
+                torch_mod=self._torch,
+            )
+
+        def _ctc(model_id: str) -> Optional[CTCScorerAdapter]:
+            handle = self._eval_handles.get(model_id)
+            if handle is None:
+                return None
+            return CTCScorerAdapter(
+                processor=handle["processor"],
+                model=handle["model"],
+                device=self.device,
+                torch_mod=self._torch,
+            )
+
+        return DualASREvaluator(
+            whisper_v3=_whisper("openai/whisper-large-v3"),
+            whisper_hi=_whisper("vasista22/whisper-hindi-large-v2"),
+            ctc_ipa=_ctc("facebook/wav2vec2-xlsr-53-espeak-cv-ft"),
+            ctc_hindi=_ctc("ai4bharat/indicwav2vec-hindi"),
+        )
+
     def eval_dev(self, payload: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
         from eval.eval_dev import run_eval_dev
 
         output_dir = Path(payload["output_dir"])
         output_dir.mkdir(parents=True, exist_ok=True)
-        result = run_eval_dev(
-            runner=self._runner,
-            output_dir=output_dir,
-            prompts_path=payload.get("prompts_path"),
-            baseline_metrics_path=payload.get("baseline_metrics"),
-            audio_prompt_path=payload.get("audio_prompt_path"),
-            preloaded_eval_models=self._eval_handles,
-        )
+
+        kwargs: dict[str, Any] = {
+            "exp_id": output_dir.name,
+            "output_root": output_dir.parent,
+            "runner": self._runner,
+            "base_model_dir": self.base_model_dir,
+            "audio_prompt_path": payload.get("audio_prompt_path"),
+            "baseline_metrics_path": payload.get("baseline_metrics_path") or payload.get("baseline_metrics"),
+            "device": self.device,
+        }
+        if payload.get("prompts_path") is not None:
+            kwargs["prompts_path"] = payload["prompts_path"]
+        if payload.get("base_wav_dir") is not None:
+            kwargs["base_wav_dir"] = payload["base_wav_dir"]
+        if payload.get("wav_dir") is not None:
+            kwargs["wav_dir"] = payload["wav_dir"]
+        if payload.get("seed") is not None:
+            kwargs["seed"] = int(payload["seed"])
+        if payload.get("limit") is not None:
+            kwargs["limit"] = int(payload["limit"])
+        if payload.get("bootstrap_b") is not None:
+            kwargs["bootstrap_b"] = int(payload["bootstrap_b"])
+        if payload.get("bootstrap_seed") is not None:
+            kwargs["bootstrap_seed"] = int(payload["bootstrap_seed"])
+
+        asr_evaluator = self._build_asr_evaluator()
+        if asr_evaluator is not None:
+            kwargs["asr_evaluator"] = asr_evaluator
+
+        result = run_eval_dev(**kwargs)
         metrics_path = output_dir / "metrics.json"
         if not metrics_path.exists():
             atomic_write_json(metrics_path, result)
@@ -415,28 +569,93 @@ class ChatterboxWarmBackend:
             result,
         )
 
+    def _default_s3gen_contrast_pairs(self, payload: dict[str, Any]) -> list[dict[str, Any]]:
+        torch = self._torch
+        if torch is None:
+            import torch
+            self._torch = torch
+
+        seed = int(payload.get("seed", 1337))
+        seq_len = int(payload.get("seq_len", 32))
+        vocab_size = int(payload.get("speech_vocab_size", 6561))
+
+        gen = torch.Generator(device="cpu")
+        gen.manual_seed(seed)
+        tok_a = torch.randint(0, vocab_size, (1, seq_len), generator=gen, dtype=torch.long)
+        tok_b = torch.randint(0, vocab_size, (1, seq_len), generator=gen, dtype=torch.long)
+        if self.device.startswith("cuda") and torch.cuda.is_available():
+            tok_a = tok_a.to(self.device)
+            tok_b = tok_b.to(self.device)
+        return [
+            {
+                "id": "synthetic_s3gen_pair_0",
+                "pair_id": "synthetic_s3gen_pair_0",
+                "a": tok_a,
+                "b": tok_b,
+                "input_a": tok_a,
+                "input_b": tok_b,
+            }
+        ]
+
     def probe(self, payload: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
         target = payload.get("target", "both")
         output_dir = Path(payload["output_dir"])
         output_dir.mkdir(parents=True, exist_ok=True)
+        cache_format = payload.get("cache_format", "npz")
+        tts_model = getattr(self._runner, "model", self._runner)
         summary: dict[str, Any] = {"target": target, "loaded_weights": self._loaded_weights}
 
         if target in ("t3", "both"):
             from probes.inspect_t3 import inspect_t3
 
-            summary["t3"] = inspect_t3(
-                model=self._runner,
-                output_dir=output_dir / "t3",
-                prompts=payload.get("prompts"),
-            )
+            t3_kwargs: dict[str, Any] = {
+                "model": getattr(tts_model, "t3", None),
+                "tokenizer_path": self.base_model_dir / "tokenizer.json",
+                "contrast_pairs": payload.get("contrast_pairs"),
+                "output_dir": output_dir / "t3",
+                "cache_format": cache_format,
+            }
+            if payload.get("hindi_words") is not None:
+                t3_kwargs["hindi_words"] = payload["hindi_words"]
+            if payload.get("english_words") is not None:
+                t3_kwargs["english_words"] = payload["english_words"]
+            summary["t3"] = inspect_t3(**t3_kwargs)
+
         if target in ("s3gen", "both"):
             from probes.inspect_s3gen import inspect_s3gen
 
-            summary["s3gen"] = inspect_s3gen(
-                model=self._runner,
-                output_dir=output_dir / "s3gen",
-                prompts=payload.get("prompts"),
-            )
+            s3gen_mod = getattr(tts_model, "s3gen", None)
+            if s3gen_mod is None:
+                raise RuntimeError("Resident TTS model exposes no 's3gen' module to probe.")
+
+            contrast_pairs = payload.get("s3gen_contrast_pairs")
+            if contrast_pairs is None:
+                contrast_pairs = payload.get("contrast_pairs")
+            if contrast_pairs is None:
+                contrast_pairs = self._default_s3gen_contrast_pairs(payload)
+
+            forward_fn = None
+            conds = getattr(tts_model, "conds", None)
+            ref_dict = getattr(conds, "gen", None) if conds is not None else None
+            if hasattr(s3gen_mod, "inference") and ref_dict is not None:
+                def _s3gen_forward(first: Any, second: Any = None) -> Any:
+                    if second is None:
+                        return s3gen_mod.inference(speech_tokens=first, ref_dict=ref_dict, finalize=True)
+                    return first.inference(speech_tokens=second, ref_dict=ref_dict, finalize=True)
+
+                forward_fn = _s3gen_forward
+
+            s3gen_kwargs: dict[str, Any] = {
+                "model": s3gen_mod,
+                "contrast_pairs": contrast_pairs,
+                "output_dir": output_dir / "s3gen",
+                "cache_format": cache_format,
+            }
+            if payload.get("target_submodules") is not None:
+                s3gen_kwargs["target_submodules"] = payload["target_submodules"]
+            if forward_fn is not None:
+                s3gen_kwargs["forward_fn"] = forward_fn
+            summary["s3gen"] = inspect_s3gen(**s3gen_kwargs)
 
         summary_path = atomic_write_json(output_dir / "probe_summary.json", summary)
         return {"probe_summary_json": str(summary_path), "output_dir": str(output_dir)}, summary
