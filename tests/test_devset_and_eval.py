@@ -17,15 +17,18 @@ from eval.asr_metrics import (
     compute_per,
     compute_target_ipa_per,
     compute_wer,
+    detect_script_hallucination,
     detect_silent_translation,
     normalize_devanagari,
     normalize_english,
+    strip_ctc_special_tokens,
 )
 from eval.bootstrap import bootstrap_ci, paired_bootstrap_delta
-from eval.eval_dev import load_dev_prompts, load_wav, run_eval_dev
+from eval.eval_dev import _parse_args, load_dev_prompts, load_wav, run_eval_dev
 from eval.psp_diagnostics import (
     compute_aspiration_proxy,
     compute_audio_sanity,
+    compute_ctc_phonological_metrics,
     compute_npvi,
     compute_psp_diagnostics,
     compute_retroflexion_proxy,
@@ -204,8 +207,37 @@ def test_data_readme_documents_schema_and_isolation() -> None:
 
 
 def test_wer_cer_per_and_normalization() -> None:
-    assert normalize_english("Hello, World! It's 5 o'clock.") == "hello world it's 5 o'clock"
+    # Whisper-compatible English number & punctuation normalization.
+    assert normalize_english("Hello, World! It's 5 o'clock.") == "hello world it's five o clock"
+    assert normalize_english("arrived 40 minutes") == normalize_english("arrived forty minutes")
+    assert normalize_english("open until 9 every") == normalize_english("open until nine every")
+    assert compute_wer(
+        "The monsoon train from Pune arrived forty minutes behind schedule.",
+        "The monsoon train from Pune arrived 40 minutes behind schedule,",
+        lang="en",
+    ) == 0.0
+    assert compute_wer(
+        "The neighborhood library stays open until nine every Thursday evening.",
+        "The neighborhood library stays open until 9 every Thursday evening.",
+        lang="en",
+    ) == 0.0
+
+    # Devanagari Unicode NFC normalization & CTC <s> special-token stripping.
     assert normalize_devanagari("आज मौसम बहुत सुहाना है।") == "आज मौसम बहुत सुहाना है"
+    raw_ctc_m4_01 = (
+        "<s>क<s>ो<s>ड<s>र<s>व<s>्<s>य<s>ू<s> <s>क<s>े<s> <s>ब<s>आ<s>ह<s>ु<s>म<s>न<s>े<s> "
+        "<s>फ<s>ि<s>क<s>्स<s> <s>क<s>ो<s> <s>म<s>े<s>न<s> <s>ब<s>्<s>र<s>ा<s>ं<s>च<s> "
+        "<s>म<s>े<s>न<s> <s>म<s>र<s>्<s>च<s> <s>क<s>ा<s> द<s>ि<s>य<s>ा<s> "
+    )
+    ref_m4_01 = "कोड रिव्यू के बाद हमने फिक्स को मेन ब्रांच में मर्ज कर दिया।"
+    assert "s" not in strip_ctc_special_tokens(raw_ctc_m4_01)
+    m4_ctc_cer = compute_cer(ref_m4_01, raw_ctc_m4_01, lang="hi")
+    assert 0.0 < m4_ctc_cer < 0.25, f"Expected sensible low CER on M4_01, got {m4_ctc_cer}"
+    assert compute_cer(
+        ref_m4_01,
+        "कोड रिव्यू के बाद हमने फिक्स मेन ब्रांच में मर्ज किया",
+        lang="hi",
+    ) < 0.15
 
     assert compute_wer("Good morning everyone.", "good morning everyone", lang="en") == 0.0
     assert compute_wer("one two three four", "one two five four", lang="en") == pytest.approx(0.25)
@@ -216,6 +248,13 @@ def test_wer_cer_per_and_normalization() -> None:
     assert compute_per("/ʈʰəɳɖaː/", "ʈʰəɳɖaː") == 0.0
     assert compute_target_ipa_per(["ʈʰəɳɖaː", "t̪aːzaː"], "tʃʰət̪pəɾʈʰəɳɖaːpaːniːt̪aːzaː") == 0.0
     assert compute_target_ipa_per(["ʈʰəɳɖaː"], "d̪əndaː") > 0.3
+
+
+def test_script_hallucination_detector() -> None:
+    assert detect_script_hallucination("شكراً لكم")["is_script_hallucination"] is True
+    assert detect_script_hallucination("آج موسم با خود سوهانه های")["is_script_hallucination"] is True
+    assert detect_script_hallucination("आज मौसम बहुत सुहाना है।")["is_script_hallucination"] is False
+    assert detect_script_hallucination("Code review ke baad merge kar diya.")["is_script_hallucination"] is False
 
 
 def test_silent_translation_detector() -> None:
@@ -284,6 +323,7 @@ def test_dual_asr_policy_dispatch_and_ctc() -> None:
     prompts = load_dev_prompts(DEV_PROMPTS_PATH)
     m1_prompt = next(p for p in prompts if p.milestone == "M1_accent")
     m2_prompt = next(p for p in prompts if p.milestone == "M2_phonetics")
+    m4_prompt = next(p for p in prompts if p.milestone == "M4_codeswitch")
 
     audio = np.zeros(24000, dtype=np.float32)
 
@@ -301,19 +341,74 @@ def test_dual_asr_policy_dispatch_and_ctc() -> None:
 
     calls.clear()
     ev_hi = DualASREvaluator(
-        whisper_v3=RecordingWhisper("v3", "Cold water is kept on the roof and fresh flour is in the plate."),
+        whisper_v3=RecordingWhisper("v3", "شكراً لكم"),
         whisper_hi=RecordingWhisper("hi", m2_prompt.devanagari_ref or ""),
         ctc_ipa=FixedCTC(" ".join(m2_prompt.expected_ipa_targets)),
-        ctc_hindi=FixedCTC(m2_prompt.devanagari_ref or ""),
+        ctc_hindi=FixedCTC("<s>" + (m2_prompt.devanagari_ref or "") + "<s>"),
     )
     out_m2 = ev_hi.evaluate_utterance(m2_prompt, audio, 24000)
-    assert out_m2["asr_policy"] == "dual_asr_plus_lm_free_ctc"
-    assert out_m2["silent_translation"] is True
+    assert out_m2["asr_policy"] == "dual_asr_hi_plus_lm_free_ctc"
+    assert out_m2["whisper_v3_hallucination"] is True
+    assert out_m2["whisper_v3_devanagari_wer"] is None  # Excluded from averages on hallucination
     assert out_m2["whisper_hi_wer"] == 0.0
     assert out_m2["ctc_ipa_per"] == 0.0
     assert out_m2["ctc_hindi_cer"] == 0.0
-    assert ("v3", None, "transcribe") in calls
+    assert ("v3", "hi", "transcribe") in calls
     assert ("hi", "hi", "transcribe") in calls
+
+    calls.clear()
+    ev_m4 = DualASREvaluator(
+        whisper_v3=RecordingWhisper("v3", m4_prompt.devanagari_ref or ""),
+        whisper_hi=RecordingWhisper("hi", m4_prompt.devanagari_ref or ""),
+        ctc_ipa=FixedCTC("meːn"),
+        ctc_hindi=FixedCTC(m4_prompt.devanagari_ref or ""),
+    )
+    out_m4 = ev_m4.evaluate_utterance(m4_prompt, audio, 24000)
+    assert out_m4["asr_policy"] == "dual_asr_hi_en_plus_lm_free_ctc"
+    assert ("v3", "hi", "transcribe") in calls
+    assert ("v3", "en", "transcribe") in calls
+    assert ("hi", "hi", "transcribe") in calls
+
+
+def test_ctc_phonological_metrics_and_rescore_cli() -> None:
+    prompts = load_dev_prompts(DEV_PROMPTS_PATH)
+    m1_08 = next(p for p in prompts if p.id == "M1_08")
+    m1_04 = next(p for p in prompts if p.id == "M1_04")
+    r0_01 = next(p for p in prompts if p.id == "R0_01")
+    m2_01 = next(p for p in prompts if p.id == "M2_01")
+
+    # US English flap in "water bottle" -> positive flap rate vs crisp Indian stops -> 0.0.
+    us_flap = compute_ctc_phonological_metrics(
+        m1_08, {"ctc_ipa_text": "k ʊ dʒ j uː p æ s ð ə w ɑː ɾ ɚ b ɑː ɾ ʊ l", "ctc_ipa_per": 0.49}
+    )
+    in_crisp = compute_ctc_phonological_metrics(
+        m1_08, {"ctc_ipa_text": "k ʊ d j uː p aː s d̪ ə ʋ ɔː ʈ ə r b ɔ ʈ ə l", "ctc_ipa_per": 0.05}
+    )
+    assert us_flap["m1_us_flap_count"] == 2
+    assert us_flap["m1_us_flap_rate"] > 0.5
+    assert in_crisp["m1_us_flap_rate"] == 0.0
+
+    # Diphthong retention vs Indian monophthongization.
+    us_diph = compute_ctc_phonological_metrics(
+        r0_01, {"ctc_ipa_text": "n eɪ b ɚ h ʊ d s t eɪ z oʊ p ə n θ ɚ z d eɪ", "ctc_ipa_per": 0.06}
+    )
+    in_mono = compute_ctc_phonological_metrics(
+        m1_04, {"ctc_ipa_text": "ʈ r eː n f r ʌ m p uː n eː f ɔː ʈ iː", "ctc_ipa_per": 0.08}
+    )
+    assert us_diph["m1_diphthong_rate"] == pytest.approx(1.0)
+    assert in_mono["m1_diphthong_rate"] == pytest.approx(0.0)
+
+    # M2 targeted IPA PER surfaced on M2_phonetics only.
+    m2_ph = compute_ctc_phonological_metrics(
+        m2_01, {"ctc_ipa_text": "tʃ a t p a r θ a n d a", "ctc_ipa_per": 0.51}
+    )
+    assert m2_ph["m2_target_ipa_per"] == pytest.approx(0.51)
+    assert m2_ph["m1_diphthong_rate"] is None
+
+    # --rescore-dir CLI parsing works without --exp-id.
+    parsed = _parse_args(["--rescore-dir", "runs/stage0_base"])
+    assert parsed.rescore_dir == "runs/stage0_base"
+    assert parsed.exp_id is None
 
 
 # ---------------------------------------------------------------------------

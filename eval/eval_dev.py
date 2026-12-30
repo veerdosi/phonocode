@@ -31,6 +31,7 @@ from eval.bootstrap import (
     compute_milestone_bootstrap_summary,
 )
 from eval.psp_diagnostics import (
+    compute_ctc_phonological_metrics,
     compute_psp_diagnostics,
     evaluate_homograph_pairs,
     score_homograph_utterance,
@@ -58,12 +59,12 @@ SUMMARY_METRICS: tuple[str, ...] = (
     "whisper_hi_cer",
     "ctc_ipa_per",
     "ctc_hindi_cer",
+    "m1_diphthong_rate",
+    "m1_us_flap_rate",
+    "m2_target_ipa_per",
+    "whisper_v3_hallucination",
     "silent_translation",
     "speaker_cosine_sim",
-    "retroflex_proxy_score",
-    "aspiration_proxy_score",
-    "monophthong_steadiness",
-    "vowel_duration_ratio",
     "npvi",
     "duration_sec",
     "rms_dbfs",
@@ -262,6 +263,22 @@ def run_eval_dev(
     spk = speaker_evaluator
     if spk is None:
         ve = getattr(getattr(active_runner, "model", None), "ve", None) if active_runner else None
+        if ve is None and base_model_dir is not None:
+            ve_path = Path(base_model_dir) / "ve.safetensors"
+            if ve_path.is_file():
+                try:
+                    import torch
+                    from safetensors.torch import load_file as load_safetensors
+                    from chatterbox.models.voice_encoder import VoiceEncoder
+
+                    ve_dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
+                    ve_mod = VoiceEncoder()
+                    ve_mod.load_state_dict(load_safetensors(str(ve_path)))
+                    ve_mod.to(ve_dev).eval()
+                    ve_mod.requires_grad_(False)
+                    ve = ve_mod
+                except Exception:
+                    ve = None
         spk = SpeakerSimilarityEvaluator(voice_encoder=ve)
 
     if base_wav_dir is not None and not spk.reference_embeddings_by_id:
@@ -303,6 +320,7 @@ def run_eval_dev(
 
         asr_res = asr.evaluate_utterance(prompt, audio, sr)
         psp_res = compute_psp_diagnostics(audio, sr)
+        ctc_phono_res = compute_ctc_phonological_metrics(prompt, asr_res)
         hg_res = score_homograph_utterance(prompt, asr_res)
 
         row: dict[str, Any] = {
@@ -316,8 +334,12 @@ def run_eval_dev(
         }
         row.update(asr_res)
         row.update(psp_res)
+        row.update(ctc_phono_res)
         row["homograph_result"] = hg_res
         row["homograph_correct"] = hg_res["homograph_correct"] if hg_res is not None else None
+        row["m4_homograph_acc"] = (
+            (1.0 if hg_res["homograph_correct"] else 0.0) if hg_res is not None else None
+        )
         per_utterance_rows.append(row)
 
     # If no explicit base reference embedding was supplied, use this run's own speaker centroid
@@ -356,17 +378,20 @@ def run_eval_dev(
     # Build clean overall and per-milestone mean dictionaries alongside bootstrap CIs.
     milestones = sorted({r["milestone"] for r in per_utterance_rows})
     overall_means = {m: _mean_metric(per_utterance_rows, m) for m in SUMMARY_METRICS}
+    overall_means["whisper_v3_hallucination_rate"] = overall_means.pop("whisper_v3_hallucination")
     overall_means["silent_translation_rate"] = overall_means.pop("silent_translation")
     overall_means["sanity_ok_rate"] = overall_means.pop("sanity_ok")
     overall_means["homograph_utterance_accuracy"] = homograph_summary[
         "homograph_utterance_accuracy"
     ]
     overall_means["homograph_pair_accuracy"] = homograph_summary["homograph_pair_accuracy"]
+    overall_means["m4_homograph_acc"] = homograph_summary["homograph_utterance_accuracy"]
 
     per_milestone_summary: dict[str, Any] = {}
     for ms in milestones:
         ms_rows = [r for r in per_utterance_rows if r["milestone"] == ms]
         ms_means = {m: _mean_metric(ms_rows, m) for m in SUMMARY_METRICS}
+        ms_means["whisper_v3_hallucination_rate"] = ms_means.pop("whisper_v3_hallucination")
         ms_means["silent_translation_rate"] = ms_means.pop("silent_translation")
         ms_means["sanity_ok_rate"] = ms_means.pop("sanity_ok")
         if ms == "M4_codeswitch":
@@ -376,11 +401,38 @@ def run_eval_dev(
             ms_means["homograph_pair_accuracy"] = homograph_summary[
                 "homograph_pair_accuracy"
             ]
+            ms_means["m4_homograph_acc"] = homograph_summary[
+                "homograph_utterance_accuracy"
+            ]
         per_milestone_summary[ms] = {
             "count": len(ms_rows),
             "means": ms_means,
             "bootstrap_95ci": boot_summary["per_milestone"][ms],
         }
+
+    # Sanity check: verify US English R0 clearly separates from Indian targets on CTC-IPA metrics.
+    r0_means = per_milestone_summary.get("R0_us_english_regression", {}).get("means", {})
+    m1_means = per_milestone_summary.get("M1_accent", {}).get("means", {})
+    m2_means = per_milestone_summary.get("M2_phonetics", {}).get("means", {})
+    r0_ipa = r0_means.get("ctc_ipa_per")
+    m1_ipa = m1_means.get("ctc_ipa_per")
+    m2_ipa = m2_means.get("m2_target_ipa_per")
+    r0_vs_indian_separation = {
+        "r0_ctc_ipa_per": r0_ipa,
+        "m1_ctc_ipa_per": m1_ipa,
+        "m2_target_ipa_per": m2_ipa,
+        "r0_m1_diphthong_rate": r0_means.get("m1_diphthong_rate"),
+        "m1_diphthong_rate": m1_means.get("m1_diphthong_rate"),
+        "r0_m1_us_flap_rate": r0_means.get("m1_us_flap_rate"),
+        "m1_us_flap_rate": m1_means.get("m1_us_flap_rate"),
+        "r0_separates_from_m1_m2_ipa": bool(
+            r0_ipa is not None
+            and m1_ipa is not None
+            and m2_ipa is not None
+            and (m1_ipa - r0_ipa >= 0.15)
+            and (m2_ipa - r0_ipa >= 0.15)
+        ),
+    }
 
     # Compact per-utterance scalar map embedded in metrics.json so --baseline-metrics works standalone.
     compact_per_utt = {
@@ -411,6 +463,7 @@ def run_eval_dev(
         },
         "per_milestone": per_milestone_summary,
         "homograph_disambiguation": homograph_summary,
+        "r0_vs_indian_separation": r0_vs_indian_separation,
         "paired_bootstrap_vs_baseline": boot_summary["paired_vs_baseline"],
         "per_utterance_metrics": compact_per_utt,
     }
@@ -424,7 +477,15 @@ def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Evaluate PhonoCode on the 48-utterance disjoint development suite."
     )
-    parser.add_argument("--exp-id", required=True, help="Experiment identifier under runs/<exp_id>.")
+    parser.add_argument("--exp-id", default=None, help="Experiment identifier under runs/<exp_id>.")
+    parser.add_argument(
+        "--rescore-dir",
+        default=None,
+        help=(
+            "Re-score an existing run directory (e.g. runs/stage0_base) or wavs directory "
+            "(e.g. runs/stage0_base/wavs) without loading Chatterbox or synthesizing any .wav files."
+        ),
+    )
     parser.add_argument(
         "--prompts",
         default=str(DEFAULT_PROMPTS_PATH),
@@ -485,13 +546,41 @@ def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = _parse_args(argv)
+    exp_id = args.exp_id
+    output_root = Path(args.output_root)
+    wav_dir = args.wav_dir
+
+    if args.rescore_dir is not None:
+        rescore_path = Path(args.rescore_dir).resolve()
+        if (rescore_path / "wavs").is_dir():
+            wav_dir = str(rescore_path / "wavs")
+            if exp_id is None:
+                exp_id = rescore_path.name
+            if args.output_root == str(DEFAULT_OUTPUT_ROOT):
+                output_root = rescore_path.parent
+        elif rescore_path.is_dir():
+            wav_dir = str(rescore_path)
+            if exp_id is None:
+                exp_id = (
+                    rescore_path.parent.name
+                    if rescore_path.name == "wavs"
+                    else rescore_path.name
+                )
+            if args.output_root == str(DEFAULT_OUTPUT_ROOT) and rescore_path.name == "wavs":
+                output_root = rescore_path.parent.parent
+        else:
+            raise FileNotFoundError(f"--rescore-dir does not exist: {rescore_path}")
+
+    if not exp_id:
+        raise SystemExit("[ERROR] Either --exp-id or --rescore-dir must be provided.")
+
     metrics = run_eval_dev(
-        exp_id=args.exp_id,
+        exp_id=exp_id,
         prompts_path=args.prompts,
-        output_root=args.output_root,
+        output_root=output_root,
         base_model_dir=args.base_model_dir,
         edited_weights=args.edited_weights,
-        wav_dir=args.wav_dir,
+        wav_dir=wav_dir,
         base_wav_dir=args.base_wav_dir,
         audio_prompt_path=args.audio_prompt_path,
         baseline_metrics_path=args.baseline_metrics,

@@ -428,6 +428,108 @@ def compute_npvi(audio: np.ndarray, sample_rate: int) -> dict[str, Any]:
     }
 
 
+def compute_ctc_phonological_metrics(
+    prompt: PromptItem,
+    asr_result: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Compute discriminative CTC-IPA-backed phonological metrics directly from CTC output.
+
+    Replaces noisy utterance-wide F3/formant averages with explicit phoneme-level metrics:
+    - ``m1_diphthong_rate``: fraction of mid-vowel ``/eɪ, oʊ, əʊ/`` diphthongs retained
+      vs. monophthongized ``/eː, oː, e, o/`` (computed on English milestones M1 & R0).
+    - ``m1_us_flap_rate``: rate of American alveolar flap ``/ɾ/`` among coronal stops
+      (``ɾ / (ɾ + t + d + ʈ + ɖ)``) on English milestones M1 & R0.
+    - ``m2_target_ipa_per``: targeted semi-global IPA PER over ``expected_ipa_targets``
+      specifically on ``M2_phonetics`` (dental/retroflex, aspiration, vowel length).
+    """
+    raw_ipa = str(asr_result.get("ctc_ipa_text") or "").strip()
+    compact_ipa = normalize_ipa(raw_ipa)
+    tokens = [tok for tok in raw_ipa.split() if tok]
+
+    diphthong_count = 0
+    monophthong_eo_count = 0
+    flap_count = 0
+    coronal_stop_count = 0
+
+    if tokens:
+        # Handle both multi-char IPA tokens (e.g., "eɪ", "oː", "tʃ") and split chars ("e", "ɪ").
+        i = 0
+        n = len(tokens)
+        while i < n:
+            tok = tokens[i]
+            nxt = tokens[i + 1] if i + 1 < n else ""
+
+            if tok in {"eɪ", "oʊ", "əʊ", "eɪ̯", "oʊ̯"}:
+                diphthong_count += 1
+                i += 1
+                continue
+            if (tok == "e" and nxt in {"ɪ", "ɪ̯", "i"}) or (
+                tok in {"o", "ə"} and nxt in {"ʊ", "ʊ̯"}
+            ):
+                diphthong_count += 1
+                i += 2
+                continue
+            if tok in {"eː", "oː", "e", "o"}:
+                monophthong_eo_count += 1
+                i += 1
+                continue
+
+            if tok == "ɾ":
+                flap_count += 1
+            elif tok in {"t", "d", "ʈ", "ɖ", "t̪", "d̪", "tʰ", "dʱ", "ʈʰ", "ɖʱ"}:
+                coronal_stop_count += 1
+            i += 1
+    elif compact_ipa:
+        # Fallback if IPA string has no whitespace between phones.
+        i = 0
+        n = len(compact_ipa)
+        while i < n:
+            pair = compact_ipa[i : i + 2]
+            ch = compact_ipa[i]
+            if pair in {"eɪ", "oʊ", "əʊ"}:
+                diphthong_count += 1
+                i += 2
+                continue
+            if pair in {"eː", "oː"}:
+                monophthong_eo_count += 1
+                i += 2
+                continue
+            if pair in {"tʃ", "dʒ"}:
+                i += 2
+                continue
+            if ch in {"e", "o"}:
+                monophthong_eo_count += 1
+            elif ch == "ɾ":
+                flap_count += 1
+            elif ch in {"t", "d", "ʈ", "ɖ"}:
+                coronal_stop_count += 1
+            i += 1
+
+    eo_total = diphthong_count + monophthong_eo_count
+    coronal_total = flap_count + coronal_stop_count
+
+    is_english_ms = prompt.milestone in {"M1_accent", "R0_us_english_regression"}
+    diphthong_rate = (
+        float(diphthong_count / eo_total) if (is_english_ms and eo_total > 0) else None
+    )
+    us_flap_rate = (
+        float(flap_count / coronal_total) if (is_english_ms and coronal_total > 0) else None
+    )
+    m2_target_ipa_per = (
+        asr_result.get("ctc_ipa_per") if prompt.milestone == "M2_phonetics" else None
+    )
+
+    return {
+        "m1_diphthong_rate": diphthong_rate,
+        "m1_diphthong_count": int(diphthong_count),
+        "m1_monophthong_eo_count": int(monophthong_eo_count),
+        "m1_us_flap_rate": us_flap_rate,
+        "m1_us_flap_count": int(flap_count),
+        "m1_coronal_stop_count": int(coronal_stop_count),
+        "m2_target_ipa_per": m2_target_ipa_per,
+    }
+
+
 def score_homograph_utterance(
     prompt: PromptItem,
     asr_result: Mapping[str, Any],
@@ -447,12 +549,12 @@ def score_homograph_utterance(
 
     hi_text_norm = normalize_devanagari(str(asr_result.get("whisper_hi_text") or ""))
     ctc_hi_norm = normalize_devanagari(str(asr_result.get("ctc_hindi_text") or ""))
-    v3_text_raw = str(asr_result.get("whisper_v3_text") or "")
-    v3_dev_norm = normalize_devanagari(v3_text_raw)
-    v3_en_tokens = set(normalize_english(v3_text_raw).split())
+    v3_hi_norm = normalize_devanagari(str(asr_result.get("whisper_v3_text") or ""))
+    v3_en_raw = str(asr_result.get("whisper_v3_en_text") or asr_result.get("whisper_v3_text") or "")
+    v3_en_tokens = set(normalize_english(v3_en_raw).split())
     ctc_ipa_norm = normalize_ipa(str(asr_result.get("ctc_ipa_text") or ""))
 
-    dev_tokens = set(hi_text_norm.split()) | set(ctc_hi_norm.split()) | set(v3_dev_norm.split())
+    dev_tokens = set(hi_text_norm.split()) | set(ctc_hi_norm.split()) | set(v3_hi_norm.split())
 
     exp_ortho_hit = bool(exp_dev and exp_dev in dev_tokens)
     if sense_lang == "en" and en_token and en_token in v3_en_tokens:

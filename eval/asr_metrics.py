@@ -1,19 +1,24 @@
 """Dual-ASR and LM-free CTC evaluation metrics for PhonoCode.
 
 Implements:
-- Text normalization (English & Devanagari Unicode NFC + punctuation cleanup)
+- Whisper-compatible English normalization (numbers ``40 == forty``, ``9 == nine``,
+  contractions, punctuation)
+- Pure Devanagari Unicode NFC normalization (strips CTC special tokens like ``<s>``/``|``,
+  keeps strictly ``\\u0900-\\u097F`` + spaces)
+- Non-Latin/non-Devanagari script hallucination detector (flags Arabic/Urdu/CJK flips
+  without letting them corrupt WER/CER averages)
 - Exact WER / CER / PER (using ``jiwer`` when installed, pure-Python Levenshtein fallback)
-- Silent-translation guard for ``openai/whisper-large-v3`` on Hindi/Hinglish utterances
 - Dual-ASR policy:
-  - ``M1_accent`` & ``R0_us_english_regression``: ``openai/whisper-large-v3`` (``language="en"``,
-    ``task="transcribe"``) scored against ASCII ``text``.
-  - ``M2_phonetics``, ``M3_romanized_hindi``, ``M4_codeswitch``: BOTH
-    ``openai/whisper-large-v3`` (``task="transcribe"`` + silent-translation guard) AND
-    ``vasista22/whisper-hindi-large-v2`` scored against ``devanagari_ref``, PLUS LM-free
-    CTC acoustic scorers (``facebook/wav2vec2-xlsr-53-espeak-cv-ft`` IPA PER against
-    ``expected_ipa_targets`` and ``Harveenchadha/vakyansh-wav2vec2-hindi-him-4200`` Devanagari CER against
-    ``devanagari_ref``).
-- Injectable mock transcribers/CTC scorers for offline CPU testing.
+  - ``M1_accent`` & ``R0_us_english_regression``: ``openai/whisper-large-v3`` forced
+    ``language="en"``, ``task="transcribe"`` scored against ASCII ``text`` with English
+    number normalization, plus LM-free CTC IPA (``facebook/wav2vec2-xlsr-53-espeak-cv-ft``).
+  - ``M2_phonetics`` & ``M3_romanized_hindi``: ``openai/whisper-large-v3`` forced
+    ``language="hi"``, ``task="transcribe"`` AND ``vasista22/whisper-hindi-large-v2``
+    forced ``language="hi"`` scored against Devanagari ``devanagari_ref``, plus LM-free
+    CTC IPA and LM-free Hindi CTC (``Harveenchadha/vakyansh-wav2vec2-hindi-him-4200``).
+  - ``M4_codeswitch``: same forced ``language="hi"`` Dual-ASR + LM-free CTC, PLUS an
+    explicit ``language="en"`` pass on ``openai/whisper-large-v3`` (``whisper_v3_en_text``)
+    for English code-switch spans and homograph disambiguation.
 """
 
 from __future__ import annotations
@@ -41,158 +46,135 @@ HINDI_HINGLISH_MILESTONES = frozenset(
     {"M2_phonetics", "M3_romanized_hindi", "M4_codeswitch"}
 )
 
+_CTC_SPECIAL_RE = re.compile(r"</?(?:s|pad|unk|bos|eos)>|\[(?:PAD|UNK|BOS|EOS)\]", re.IGNORECASE)
 _DEVANAGARI_RE = re.compile(r"[\u0900-\u097F]")
 _LATIN_RE = re.compile(r"[A-Za-z]")
 _EN_PUNCT_RE = re.compile(r"[^\w\s']")
-_DEV_KEEP_RE = re.compile(r"[^\u0900-\u097Fa-z0-9\s]")
+_DEV_ONLY_RE = re.compile(r"[^\u0900-\u097F\s]")
 _IPA_STRIP_RE = re.compile(r"[\s/\[\]\(\)\.,;:!?\"'ˈˌ‿-]+")
 
-# High-precision English grammatical & common translation words that do not collide
-# with standard Romanized Hindi tokens (excluding ambiguous forms like main/log/pal/sun/is/in/to/do/so/no/me/he/par).
+# Standard cardinal number words for deterministic Whisper-style English normalization
+# (ensuring e.g. "40" == "forty" and "9" == "nine" locally and on ASPIRE 2A).
+_ONES = (
+    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+    "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+    "seventeen", "eighteen", "nineteen",
+)
+_TENS = (
+    "", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety",
+)
+
+_ORDINAL_DIGIT_MAP = {
+    "1st": "first",
+    "2nd": "second",
+    "3rd": "third",
+    "4th": "fourth",
+    "5th": "fifth",
+    "6th": "sixth",
+    "7th": "seventh",
+    "8th": "eighth",
+    "9th": "ninth",
+    "10th": "tenth",
+    "11th": "eleventh",
+    "12th": "twelfth",
+    "20th": "twentieth",
+    "30th": "thirtieth",
+}
+
 _ENGLISH_TRANSLATION_MARKERS = frozenset(
     {
-        "the",
-        "and",
-        "are",
-        "was",
-        "were",
-        "will",
-        "would",
-        "should",
-        "could",
-        "have",
-        "has",
-        "had",
-        "been",
-        "being",
-        "there",
-        "their",
-        "they",
-        "them",
-        "this",
-        "that",
-        "these",
-        "those",
-        "with",
-        "from",
-        "into",
-        "about",
-        "after",
-        "before",
-        "because",
-        "today",
-        "tomorrow",
-        "yesterday",
-        "morning",
-        "evening",
-        "water",
-        "cold",
-        "people",
-        "moment",
-        "listen",
-        "going",
-        "coming",
-        "please",
-        "very",
-        "much",
-        "many",
-        "every",
-        "always",
-        "never",
-        "outside",
-        "inside",
-        "home",
-        "house",
-        "weather",
-        "food",
-        "work",
-        "brother",
-        "mother",
-        "child",
-        "road",
-        "roads",
-        "rain",
-        "book",
-        "walk",
-        "eat",
-        "drink",
-        "read",
-        "write",
-        "speak",
-        "said",
-        "went",
-        "came",
-        "made",
-        "kept",
-        "bring",
-        "forget",
-        "straight",
-        "leave",
-        "leaving",
-        "pleasant",
-        "garden",
-        "fresh",
-        "plate",
-        "flour",
-        "clouds",
-        "fog",
-        "drum",
-        "sound",
-        "box",
-        "fruit",
-        "flowers",
-        "slowly",
-        "sunlight",
-        "dust",
-        "farmers",
-        "fields",
-        "river",
-        "parrot",
-        "guava",
-        "tree",
-        "branch",
-        "wait",
-        "for",
-        "you",
-        "your",
-        "our",
-        "we",
-        "she",
-        "his",
-        "her",
-        "its",
-        "not",
-        "but",
-        "all",
-        "can",
-        "just",
-        "only",
+        "the", "and", "are", "was", "were", "will", "would", "should", "could",
+        "have", "has", "had", "been", "being", "there", "their", "they", "them",
+        "this", "that", "these", "those", "with", "from", "into", "about", "after",
+        "before", "because", "today", "tomorrow", "yesterday", "morning", "evening",
+        "water", "cold", "people", "moment", "listen", "going", "coming", "please",
+        "very", "much", "many", "every", "always", "never", "outside", "inside",
+        "home", "house", "weather", "food", "work", "brother", "mother", "child",
+        "road", "roads", "rain", "book", "walk", "eat", "drink", "read", "write",
+        "speak", "said", "went", "came", "made", "kept", "bring", "forget",
+        "straight", "leave", "leaving", "pleasant", "garden", "fresh", "plate",
+        "flour", "clouds", "fog", "drum", "sound", "box", "fruit", "flowers",
+        "slowly", "sunlight", "dust", "farmers", "fields", "river", "parrot",
+        "guava", "tree", "branch", "wait", "for", "you", "your", "our", "we",
+        "she", "his", "her", "its", "not", "but", "all", "can", "just", "only",
     }
 )
 
 
+def _int_to_words(n: int) -> str:
+    """Convert non-negative integer ``0 <= n <= 999999`` to English words."""
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        tens, rem = divmod(n, 10)
+        return _TENS[tens] if rem == 0 else f"{_TENS[tens]} {_ONES[rem]}"
+    if n < 1000:
+        hundreds, rem = divmod(n, 100)
+        prefix = f"{_ONES[hundreds]} hundred"
+        return prefix if rem == 0 else f"{prefix} {_int_to_words(rem)}"
+    if n < 1_000_000:
+        thousands, rem = divmod(n, 1000)
+        prefix = f"{_int_to_words(thousands)} thousand"
+        return prefix if rem == 0 else f"{prefix} {_int_to_words(rem)}"
+    return str(n)
+
+
+def strip_ctc_special_tokens(text: str) -> str:
+    """Remove raw CTC blank/special tokens (``<s>``, ``<pad>``, ``|``) cleanly."""
+    cleaned = _CTC_SPECIAL_RE.sub("", text or "")
+    cleaned = cleaned.replace("|", " ")
+    return " ".join(cleaned.split())
+
+
 def normalize_english(text: str) -> str:
-    """Normalize English text for ASR WER/CER scoring."""
+    """Whisper-compatible English normalization (numbers, punctuation, casing).
+
+    Normalizes numeric tokens such as ``40`` -> ``forty``, ``9`` -> ``nine``,
+    ``5:00`` / ``5 o'clock`` -> ``five o clock`` so numeric formatting differences
+    between Whisper output and orthographic prompts never cause false WER errors.
+    """
     normalized = unicodedata.normalize("NFC", text or "").lower()
     normalized = normalized.replace("\u2019", "'").replace("\u2018", "'")
     normalized = normalized.replace("-", " ").replace("/", " ")
+    # Normalize "5:00" -> "5" when followed by nothing or o'clock.
+    normalized = re.sub(r"\b(\d{1,2}):00\b", r"\1", normalized)
+    # Normalize "o'clock" -> "o clock" consistently.
+    normalized = re.sub(r"\bo'clock\b", "o clock", normalized)
     normalized = _EN_PUNCT_RE.sub(" ", normalized)
-    tokens = [tok.strip("'") for tok in normalized.split() if tok.strip("'")]
-    return " ".join(tokens)
+
+    out_tokens: list[str] = []
+    for raw_tok in normalized.split():
+        tok = raw_tok.strip("'")
+        if not tok:
+            continue
+        if tok in _ORDINAL_DIGIT_MAP:
+            out_tokens.append(_ORDINAL_DIGIT_MAP[tok])
+        elif tok.isdigit() and len(tok) <= 6:
+            out_tokens.extend(_int_to_words(int(tok)).split())
+        else:
+            out_tokens.append(tok)
+    return " ".join(out_tokens)
 
 
 def normalize_devanagari(text: str) -> str:
-    """Normalize Devanagari (or mixed Hinglish Devanagari) text with Unicode NFC."""
-    normalized = unicodedata.normalize("NFC", text or "").lower()
-    # Strip Devanagari danda/double-danda and punctuation while preserving Devanagari + Latin alnum.
+    """Normalize Devanagari text with Unicode NFC, keeping strictly ``\\u0900-\\u097F`` + spaces.
+
+    Strips CTC special tokens (``<s>``, ``</s>``, ``<pad>``, ``|``), zero-width joiners,
+    Devanagari dandas, punctuation, and stray ASCII/non-Devanagari characters so
+    Devanagari CER/WER is never inflated by blank tokens or script artifacts.
+    """
+    cleaned = strip_ctc_special_tokens(text or "")
+    normalized = unicodedata.normalize("NFC", cleaned)
     normalized = normalized.replace("\u0964", " ").replace("\u0965", " ")
-    normalized = _DEV_KEEP_RE.sub(" ", normalized)
+    normalized = normalized.replace("\u200c", "").replace("\u200d", "")
+    normalized = _DEV_ONLY_RE.sub(" ", normalized)
     return " ".join(normalized.split())
 
 
 def normalize_ipa(text: str) -> str:
     """Normalize IPA transcriptions for phone/character error rate computation."""
-    normalized = unicodedata.normalize("NFC", text or "")
+    cleaned = strip_ctc_special_tokens(text or "")
+    normalized = unicodedata.normalize("NFC", cleaned)
     return _IPA_STRIP_RE.sub("", normalized)
 
 
@@ -203,6 +185,52 @@ def normalize_text(text: str, *, lang: str = "en") -> str:
     if lang.lower() == "ipa":
         return normalize_ipa(text)
     return normalize_english(text)
+
+
+def detect_script_hallucination(text: str) -> dict[str, Any]:
+    """Detect non-Latin / non-Devanagari script outputs (e.g., Arabic/Urdu/CJK flips).
+
+    Flags Whisper hallucinations such as Arabic ``شكراً لكم`` or Urdu script so
+    they are reported explicitly via ``whisper_v3_hallucination_rate`` rather than
+    silently corrupting WER/CER averages.
+    """
+    cleaned = unicodedata.normalize("NFC", strip_ctc_special_tokens(text or "")).strip()
+    if not cleaned:
+        return {
+            "is_script_hallucination": False,
+            "foreign_alpha_count": 0,
+            "foreign_alpha_ratio": 0.0,
+            "devanagari_count": 0,
+            "latin_count": 0,
+        }
+
+    dev_count = 0
+    lat_count = 0
+    foreign_count = 0
+    for ch in cleaned:
+        if "\u0900" <= ch <= "\u097F":
+            dev_count += 1
+        elif ("A" <= ch <= "Z") or ("a" <= ch <= "z"):
+            lat_count += 1
+        elif unicodedata.category(ch).startswith("L"):
+            # Allow Latin extended letters (diacritics like ā, ī, ū) as Latin,
+            # while flagging Arabic/Urdu, CJK, Cyrillic, Greek, etc. as foreign.
+            name = unicodedata.name(ch, "")
+            if "LATIN" in name:
+                lat_count += 1
+            else:
+                foreign_count += 1
+
+    total_alpha = dev_count + lat_count + foreign_count
+    foreign_ratio = (foreign_count / total_alpha) if total_alpha > 0 else 0.0
+    is_hallucination = bool(foreign_count >= 2 or foreign_ratio > 0.10)
+    return {
+        "is_script_hallucination": is_hallucination,
+        "foreign_alpha_count": int(foreign_count),
+        "foreign_alpha_ratio": float(foreign_ratio),
+        "devanagari_count": int(dev_count),
+        "latin_count": int(lat_count),
+    }
 
 
 def levenshtein_distance(ref_seq: Sequence[str], hyp_seq: Sequence[str]) -> int:
@@ -222,21 +250,16 @@ def levenshtein_distance(ref_seq: Sequence[str], hyp_seq: Sequence[str]) -> int:
         for j in range(1, m + 1):
             cost = 0 if r_i == hyp_seq[j - 1] else 1
             curr[j] = min(
-                prev[j] + 1,      # deletion
-                curr[j - 1] + 1,  # insertion
-                prev[j - 1] + cost,  # substitution
+                prev[j] + 1,
+                curr[j - 1] + 1,
+                prev[j - 1] + cost,
             )
         prev, curr = curr, prev
     return prev[m]
 
 
 def semi_global_edit_distance(target_seq: Sequence[str], hyp_seq: Sequence[str]) -> int:
-    """Minimum edit distance aligning ``target_seq`` anywhere inside ``hyp_seq``.
-
-    Used for evaluating targeted phoneme sequences (``expected_ipa_targets``)
-    inside a full-utterance LM-free CTC IPA hypothesis without penalizing
-    surrounding context phones.
-    """
+    """Minimum edit distance aligning ``target_seq`` anywhere inside ``hyp_seq``."""
     n = len(target_seq)
     m = len(hyp_seq)
     if n == 0:
@@ -244,7 +267,7 @@ def semi_global_edit_distance(target_seq: Sequence[str], hyp_seq: Sequence[str])
     if m == 0:
         return n
 
-    prev = [0] * (m + 1)  # Free start anywhere in hyp_seq.
+    prev = [0] * (m + 1)
     curr = [0] * (m + 1)
     for i in range(1, n + 1):
         curr[0] = i
@@ -257,7 +280,7 @@ def semi_global_edit_distance(target_seq: Sequence[str], hyp_seq: Sequence[str])
                 prev[j - 1] + cost,
             )
         prev, curr = curr, prev
-    return min(prev)  # Free end anywhere in hyp_seq.
+    return min(prev)
 
 
 def compute_wer(reference: str, hypothesis: str, *, lang: str = "en") -> float:
@@ -266,6 +289,8 @@ def compute_wer(reference: str, hypothesis: str, *, lang: str = "en") -> float:
     hyp_norm = normalize_text(hypothesis, lang=lang)
     if not ref_norm:
         return 0.0 if not hyp_norm else 1.0
+    if not hyp_norm:
+        return 1.0
     if _jiwer is not None:
         return float(_jiwer.wer(ref_norm, hyp_norm))
     ref_words = ref_norm.split()
@@ -279,6 +304,8 @@ def compute_cer(reference: str, hypothesis: str, *, lang: str = "hi") -> float:
     hyp_norm = normalize_text(hypothesis, lang=lang)
     if not ref_norm:
         return 0.0 if not hyp_norm else 1.0
+    if not hyp_norm:
+        return 1.0
     if _jiwer is not None:
         return float(_jiwer.cer(ref_norm, hyp_norm))
     return float(levenshtein_distance(list(ref_norm), list(hyp_norm))) / float(
@@ -321,12 +348,7 @@ def detect_silent_translation(
     milestone: str,
     prompt_text: str | None = None,
 ) -> dict[str, Any]:
-    """Detect when ``openai/whisper-large-v3`` silently translates Hindi/Hinglish into English.
-
-    Whisper's multilingual decoder occasionally translates spoken Hindi/Hinglish into pure
-    English prose even when called with ``task="transcribe"``. That behavior would corrupt
-    Hindi/Hinglish WER/CER if left unchecked.
-    """
+    """Detect when Whisper silently translates Hindi/Hinglish into English prose."""
     if milestone not in HINDI_HINGLISH_MILESTONES or not devanagari_ref:
         return {
             "is_silent_translation": False,
@@ -364,7 +386,6 @@ def detect_silent_translation(
     dev_ratio = n_dev / total_alpha
     lat_ratio = n_lat / total_alpha
 
-    # If Devanagari script is substantially present, Whisper transcribed rather than translated.
     if dev_ratio >= 0.15:
         return {
             "is_silent_translation": False,
@@ -393,10 +414,8 @@ def detect_silent_translation(
     if prompt_text:
         prompt_tokens = set(normalize_english(prompt_text).split())
         if prompt_tokens:
-            # Measure how many hypothesis tokens actually match the prompt's Romanized surface tokens.
             matched = sum(1 for tok in hyp_tokens if tok in prompt_tokens)
             romanized_overlap = matched / len(hyp_tokens)
-            # Compute non-English prompt tokens preserved (distinguishes M4 code-switch loanwords from Hindi words).
             hindi_prompt_tokens = {
                 tok for tok in prompt_tokens if tok not in _ENGLISH_TRANSLATION_MARKERS
             }
@@ -409,10 +428,6 @@ def detect_silent_translation(
     else:
         hindi_preserved = 0.0
 
-    # Silent translation criteria:
-    # 1. Nearly zero Devanagari script (<15%) despite Devanagari reference.
-    # 2. Hypothesis contains clear English translation markers (>=2 markers or >=20% ratio)
-    #    AND did not preserve the Romanized Hindi surface words.
     is_translated = False
     reason = "romanized_latin_transcription"
     if en_hits >= 2 and en_ratio >= 0.15 and romanized_overlap < 0.55:
@@ -460,8 +475,8 @@ def _resample_to_16k(audio: np.ndarray, sample_rate: int) -> np.ndarray:
         wav = wav.mean(axis=-1)
     if sample_rate == 16000 or wav.size == 0:
         return wav
-    from scipy.signal import resample_poly
     from math import gcd
+    from scipy.signal import resample_poly
 
     g = gcd(sample_rate, 16000)
     return resample_poly(wav, 16000 // g, sample_rate // g).astype(np.float32)
@@ -609,8 +624,12 @@ class HFCTCScorer:
         with torch.inference_mode():
             logits = self._model(input_values).logits
             pred_ids = torch.argmax(logits, dim=-1)
-        decoded = self._processor.batch_decode(pred_ids)
-        return str(decoded[0]).strip() if decoded else ""
+        try:
+            decoded = self._processor.batch_decode(pred_ids, skip_special_tokens=True)
+        except TypeError:
+            decoded = self._processor.batch_decode(pred_ids)
+        raw = str(decoded[0]).strip() if decoded else ""
+        return strip_ctc_special_tokens(raw)
 
 
 class DualASREvaluator:
@@ -647,18 +666,25 @@ class DualASREvaluator:
             v3_text = self.whisper_v3.transcribe(
                 audio, sample_rate, language="en", task="transcribe"
             )
-            en_wer = compute_wer(prompt.text, v3_text, lang="en")
-            en_cer = compute_cer(prompt.text, v3_text, lang="en")
+            halluc = detect_script_hallucination(v3_text)
+            is_halluc = bool(halluc["is_script_hallucination"])
+            en_wer = None if is_halluc else compute_wer(prompt.text, v3_text, lang="en")
+            en_cer = None if is_halluc else compute_cer(prompt.text, v3_text, lang="en")
 
             ipa_text = ""
             ipa_per: float | None = None
             if prompt.expected_ipa_targets:
-                ipa_text = self.ctc_ipa.transcribe(audio, sample_rate)
+                ipa_text = strip_ctc_special_tokens(
+                    self.ctc_ipa.transcribe(audio, sample_rate)
+                )
                 ipa_per = compute_target_ipa_per(prompt.expected_ipa_targets, ipa_text)
 
             return {
                 "asr_policy": "english_whisper_v3",
                 "whisper_v3_text": v3_text,
+                "whisper_v3_en_text": v3_text,
+                "whisper_v3_hallucination": is_halluc,
+                "whisper_v3_hallucination_info": halluc,
                 "whisper_en_wer": en_wer,
                 "whisper_en_cer": en_cer,
                 "whisper_v3_devanagari_wer": None,
@@ -680,39 +706,69 @@ class DualASREvaluator:
             }
 
         # M2_phonetics, M3_romanized_hindi, M4_codeswitch:
-        # Dual-ASR (Whisper-large-v3 + Hindi Whisper) + LM-free CTC (IPA + IndicWav2Vec Hindi).
+        # Force language="hi" on whisper-large-v3 (prevents Arabic/Urdu flips) +
+        # vasista22/whisper-hindi-large-v2 + LM-free CTC (IPA + Hindi Devanagari).
+        # On M4_codeswitch, also run an explicit language="en" pass on whisper-large-v3
+        # for English code-switch spans and homograph disambiguation.
         dev_ref = prompt.devanagari_ref or ""
-        v3_text = self.whisper_v3.transcribe(
-            audio, sample_rate, language=None, task="transcribe"
+        v3_hi_text = self.whisper_v3.transcribe(
+            audio, sample_rate, language="hi", task="transcribe"
         )
+        halluc = detect_script_hallucination(v3_hi_text)
+        is_v3_halluc = bool(halluc["is_script_hallucination"])
+
         st_info = detect_silent_translation(
-            v3_text,
+            v3_hi_text,
             dev_ref,
             milestone,
             prompt_text=prompt.text,
         )
-        v3_dev_wer = compute_wer(dev_ref, v3_text, lang="hi") if dev_ref else None
-        v3_dev_cer = compute_cer(dev_ref, v3_text, lang="hi") if dev_ref else None
+        if dev_ref and not is_v3_halluc:
+            v3_dev_wer = compute_wer(dev_ref, v3_hi_text, lang="hi")
+            v3_dev_cer = compute_cer(dev_ref, v3_hi_text, lang="hi")
+        else:
+            v3_dev_wer = None
+            v3_dev_cer = None
+
+        v3_en_text: str | None = None
+        if milestone == "M4_codeswitch":
+            v3_en_text = self.whisper_v3.transcribe(
+                audio, sample_rate, language="en", task="transcribe"
+            )
 
         hi_text = self.whisper_hi.transcribe(
             audio, sample_rate, language="hi", task="transcribe"
         )
-        hi_wer = compute_wer(dev_ref, hi_text, lang="hi") if dev_ref else None
-        hi_cer = compute_cer(dev_ref, hi_text, lang="hi") if dev_ref else None
+        hi_halluc = detect_script_hallucination(hi_text)
+        if dev_ref and not hi_halluc["is_script_hallucination"]:
+            hi_wer = compute_wer(dev_ref, hi_text, lang="hi")
+            hi_cer = compute_cer(dev_ref, hi_text, lang="hi")
+        else:
+            hi_wer = None
+            hi_cer = None
 
-        ipa_text = self.ctc_ipa.transcribe(audio, sample_rate)
+        ipa_text = strip_ctc_special_tokens(self.ctc_ipa.transcribe(audio, sample_rate))
         ipa_per = (
             compute_target_ipa_per(prompt.expected_ipa_targets, ipa_text)
             if prompt.expected_ipa_targets
             else None
         )
 
-        ctc_hi_text = self.ctc_hindi.transcribe(audio, sample_rate)
+        ctc_hi_text = strip_ctc_special_tokens(
+            self.ctc_hindi.transcribe(audio, sample_rate)
+        )
         ctc_hi_cer = compute_cer(dev_ref, ctc_hi_text, lang="hi") if dev_ref else None
 
         return {
-            "asr_policy": "dual_asr_plus_lm_free_ctc",
-            "whisper_v3_text": v3_text,
+            "asr_policy": (
+                "dual_asr_hi_en_plus_lm_free_ctc"
+                if milestone == "M4_codeswitch"
+                else "dual_asr_hi_plus_lm_free_ctc"
+            ),
+            "whisper_v3_text": v3_hi_text,
+            "whisper_v3_en_text": v3_en_text,
+            "whisper_v3_hallucination": is_v3_halluc,
+            "whisper_v3_hallucination_info": halluc,
             "whisper_en_wer": None,
             "whisper_en_cer": None,
             "whisper_v3_devanagari_wer": v3_dev_wer,

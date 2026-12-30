@@ -337,8 +337,15 @@ class CTCScorerAdapter:
             outputs = self.model(**moved)
             logits = outputs.logits if hasattr(outputs, "logits") else outputs[0]
             pred_ids = logits.argmax(dim=-1)
-            decoded = self.processor.batch_decode(pred_ids)
-        return str(decoded[0]).strip() if decoded else ""
+            try:
+                decoded = self.processor.batch_decode(pred_ids, skip_special_tokens=True)
+            except TypeError:
+                decoded = self.processor.batch_decode(pred_ids)
+        import re
+
+        raw = str(decoded[0]).strip() if decoded else ""
+        cleaned = re.sub(r"</?(?:s|pad|unk|bos|eos)>|\[(?:PAD|UNK|BOS|EOS)\]", "", raw, flags=re.IGNORECASE)
+        return " ".join(cleaned.replace("|", " ").split())
 
 
 def _resample_audio_16k(audio: Any, sample_rate: int) -> Any:
