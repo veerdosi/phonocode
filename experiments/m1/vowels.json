@@ -1,0 +1,16 @@
+{
+  "target": "m1",
+  "operation": "trace",
+  "lines": {
+    "ay": "Say, day, bay, pay, stay, may, way, they.",
+    "oh": "So, dough, bow, low, go, show, no, though.",
+    "ee": "See, deep, bee, pea, steel, me, we, these.",
+    "oo": "Sue, do, boo, pool, stew, mood, woo, through.",
+    "mid": "Yes, bed, head, step, fair, air, care, bear.",
+    "back": "Saw, door, ball, pause, store, more, wall, thought.",
+    "link": "Later, meeting, daughter, little, waited, data, hotter, medal.",
+    "clear": "Late, eat, dot, lit, wait, date, hot, met.",
+    "beat": "The boy can go to the shop for a cup of tea.",
+    "even": "One, two, three, four, five, six, seven, eight."
+  }
+}

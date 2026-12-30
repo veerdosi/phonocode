@@ -41,3 +41,8 @@ cache/
 
 # Strict boundary: never track any held-out data
 *heldout*
+
+# M1 diagnostic caches and intermediate screening runs stay local.
+runs/m1_*/
+!runs/m1_final/
+!runs/m1_random_control/

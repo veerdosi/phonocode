@@ -657,3 +657,10 @@ def test_zero_gradient_modules_contain_no_grad_or_lora_calls(rel_path: str) -> N
         elif isinstance(node, ast.ImportFrom) and node.module:
             for fm in forbidden_modules:
                 assert not node.module.startswith(fm), f"Forbidden import from {node.module} in {rel_path}"
+
+
+def test_probe_checksum_includes_scalar_batch_counter():
+    model = nn.BatchNorm1d(4)
+    original = compute_module_checksum(model)
+    model.num_batches_tracked.add_(1)
+    assert original != compute_module_checksum(model)

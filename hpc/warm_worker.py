@@ -719,6 +719,14 @@ class ChatterboxWarmBackend:
                 s3gen_kwargs["forward_fn"] = forward_fn
             summary["s3gen"] = inspect_s3gen(**s3gen_kwargs)
 
+        if target == "m1":
+            # Resolve the fixed experiment entry point afresh after each code sync.
+            # The ordinary synthesis and evaluation paths remain independent.
+            import runpy
+
+            run = runpy.run_module("experiments.m1.worker")["run"]
+            summary["m1"] = run(self, payload, output_dir)
+
         if target == "baselines_smoke":
             import shutil
             import subprocess

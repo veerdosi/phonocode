@@ -95,7 +95,7 @@ def compute_module_checksum(module: nn.Module) -> str:
             header = f"{kind}:{name}:{tuple(t_cpu.shape)}:{t_cpu.dtype}".encode("utf-8")
             digest.update(header)
             if t_cpu.numel() > 0:
-                raw_bytes = t_cpu.view(torch.uint8).numpy().tobytes()
+                raw_bytes = t_cpu.reshape(-1).view(torch.uint8).numpy().tobytes()
                 digest.update(raw_bytes)
     return digest.hexdigest()
 
