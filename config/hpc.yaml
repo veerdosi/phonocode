@@ -1,0 +1,51 @@
+# NSCC ASPIRE 2A cluster & Option B warm-worker configuration
+host: aspire2a
+user: veer001
+project_id: personal-veer001
+queue: normal  # Default queue; overrideable to "ai" once verified via preflight_hpc.sh --check-ai-queue
+allowed_queues:
+  - normal
+  - ai
+resources: select=1:ngpus=1
+walltime: "04:00:00"
+
+ssh:
+  batch_mode: true
+  command: "ssh -o BatchMode=yes aspire2a"
+  rsync_rsh: "ssh -o BatchMode=yes"
+
+# Persistent storage paths on ASPIRE 2A
+frozen_dir: /home/users/ntu/veer001/phonocode_frozen
+base_model_dir: /home/users/ntu/veer001/phonocode_frozen/chatterbox_base
+scratch_dir: /scratch/users/ntu/veer001/phonocode
+code_dir: /scratch/users/ntu/veer001/phonocode/repo
+runs_dir: /scratch/users/ntu/veer001/phonocode/runs
+hf_cache_dir: /scratch/users/ntu/veer001/phonocode/hf_cache
+venv_dir: /scratch/users/ntu/veer001/phonocode/venv
+
+modules:
+  - python/3.11.7-gcc11
+  - cuda/12.2.2
+  - ffmpeg/5.0.1
+
+download_job:
+  queue: normal
+  resources: select=1:ncpus=2:mem=16G
+  walltime: "01:00:00"
+
+worker:
+  root_dir: /scratch/users/ntu/veer001/phonocode/worker
+  queue_dir: /scratch/users/ntu/veer001/phonocode/worker/queue
+  inflight_dir: /scratch/users/ntu/veer001/phonocode/worker/inflight
+  results_dir: /scratch/users/ntu/veer001/phonocode/worker/results
+  logs_dir: /scratch/users/ntu/veer001/phonocode/worker/logs
+  status_file: /scratch/users/ntu/veer001/phonocode/worker/status.json
+  idle_timeout_sec: 1800
+  poll_interval_sec: 1.0
+  heartbeat_interval_sec: 30
+
+eval_models:
+  - openai/whisper-large-v3
+  - vasista22/whisper-hindi-large-v2
+  - ai4bharat/indicwav2vec-hindi
+  - facebook/wav2vec2-xlsr-53-espeak-cv-ft

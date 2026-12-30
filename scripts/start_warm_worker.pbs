@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+#PBS -N phonocode_warm_worker
+#PBS -P personal-veer001
+#PBS -q normal
+#PBS -l select=1:ngpus=1
+#PBS -l walltime=04:00:00
+#PBS -j oe
+#PBS -o /scratch/users/ntu/veer001/phonocode/worker/logs/warm_worker.pbs.log
+#
+# Option B persistent 1-GPU warm worker on NSCC ASPIRE 2A.
+# Queue override: `qsub -q ai scripts/start_warm_worker.pbs` once verified via
+# `scripts/preflight_hpc.sh --check-ai-queue`.
+
+set -euo pipefail
+
+SCRATCH_DIR="/scratch/users/ntu/veer001/phonocode"
+CODE_DIR="${SCRATCH_DIR}/repo"
+VENV_DIR="${SCRATCH_DIR}/venv"
+BASE_MODEL_DIR="/home/users/ntu/veer001/phonocode_frozen/chatterbox_base"
+
+# Redirect all caches strictly to scratch
+export HF_HOME="${SCRATCH_DIR}/hf_cache"
+export HUGGINGFACE_HUB_CACHE="${HF_HOME}/hub"
+export TRANSFORMERS_CACHE="${HF_HOME}/transformers"
+export PIP_CACHE_DIR="${SCRATCH_DIR}/pip_cache"
+export TORCH_HOME="${SCRATCH_DIR}/torch_cache"
+export XDG_CACHE_HOME="${SCRATCH_DIR}/xdg_cache"
+export TMPDIR="${SCRATCH_DIR}/tmp"
+
+# Strict offline mode on GPU compute nodes (zero network fetches during inference)
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export HF_DATASETS_OFFLINE=1
+
+export IDLE_TIMEOUT_SEC="${IDLE_TIMEOUT_SEC:-1800}"
+export PYTHONPATH="${CODE_DIR}/src:${CODE_DIR}:${PYTHONPATH:-}"
+
+mkdir -p \
+  "${SCRATCH_DIR}/worker/queue" \
+  "${SCRATCH_DIR}/worker/inflight" \
+  "${SCRATCH_DIR}/worker/results" \
+  "${SCRATCH_DIR}/worker/logs" \
+  "${SCRATCH_DIR}/runs" \
+  "${TMPDIR}"
+
+echo "[warm_worker] PBS_JOBID=${PBS_JOBID:-local} HOST=$(hostname) START=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+module purge || true
+module load python/3.11.7-gcc11
+module load cuda/12.2.2
+module load ffmpeg/5.0.1
+
+if [ ! -x "${VENV_DIR}/bin/python" ]; then
+  echo "[ERROR] Scratch venv not found at ${VENV_DIR}. Run download_assets.pbs first." >&2
+  exit 1
+fi
+
+if [ ! -d "${BASE_MODEL_DIR}" ]; then
+  echo "[ERROR] Frozen base model dir not found at ${BASE_MODEL_DIR}. Run download_assets.pbs first." >&2
+  exit 1
+fi
+
+# shellcheck disable=SC1091
+source "${VENV_DIR}/bin/activate"
+
+nvidia-smi || true
+
+cd "${CODE_DIR}"
+
+# exec so PBS SIGTERM/SIGINT reaches the Python daemon directly for clean status.json flush
+exec python -m hpc.warm_worker \
+  --config "${CODE_DIR}/config/hpc.yaml" \
+  --base-dir "${BASE_MODEL_DIR}" \
+  --idle-timeout-sec "${IDLE_TIMEOUT_SEC}" \
+  --device cuda

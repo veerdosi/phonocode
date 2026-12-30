@@ -1,0 +1,245 @@
+#!/usr/bin/env bash
+#PBS -N phonocode_download
+#PBS -P personal-veer001
+#PBS -q normal
+#PBS -l select=1:ncpus=2:mem=16G
+#PBS -l walltime=01:00:00
+#PBS -j oe
+#PBS -o /scratch/users/ntu/veer001/phonocode/logs/download_assets.log
+#
+# 1-CPU PBS job to bootstrap the scratch Python 3.11 venv, download ONLY the 5
+# pinned monolingual ResembleAI/chatterbox files via explicit hf_hub_download
+# (NEVER snapshot_download), record commit SHA & SHA-256 checksums, and
+# pre-cache all 4 evaluation models into /scratch/users/ntu/veer001/phonocode/hf_cache.
+
+set -euo pipefail
+
+SCRATCH_DIR="/scratch/users/ntu/veer001/phonocode"
+CODE_DIR="${SCRATCH_DIR}/repo"
+VENV_DIR="${SCRATCH_DIR}/venv"
+FROZEN_DIR="/home/users/ntu/veer001/phonocode_frozen"
+BASE_MODEL_DIR="${FROZEN_DIR}/chatterbox_base"
+
+# Redirect every cache and temp directory strictly under /scratch/users/ntu/veer001/phonocode/
+export HF_HOME="${SCRATCH_DIR}/hf_cache"
+export HUGGINGFACE_HUB_CACHE="${HF_HOME}/hub"
+export TRANSFORMERS_CACHE="${HF_HOME}/transformers"
+export PIP_CACHE_DIR="${SCRATCH_DIR}/pip_cache"
+export TORCH_HOME="${SCRATCH_DIR}/torch_cache"
+export XDG_CACHE_HOME="${SCRATCH_DIR}/xdg_cache"
+export TMPDIR="${SCRATCH_DIR}/tmp"
+
+mkdir -p \
+  "${SCRATCH_DIR}/logs" \
+  "${SCRATCH_DIR}/worker/queue" \
+  "${SCRATCH_DIR}/worker/inflight" \
+  "${SCRATCH_DIR}/worker/results" \
+  "${SCRATCH_DIR}/worker/logs" \
+  "${SCRATCH_DIR}/runs" \
+  "${HF_HOME}" \
+  "${HUGGINGFACE_HUB_CACHE}" \
+  "${TRANSFORMERS_CACHE}" \
+  "${PIP_CACHE_DIR}" \
+  "${TORCH_HOME}" \
+  "${XDG_CACHE_HOME}" \
+  "${TMPDIR}" \
+  "${BASE_MODEL_DIR}"
+
+echo "[download_assets] PBS_JOBID=${PBS_JOBID:-local} HOST=$(hostname) START=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+module purge || true
+module load python/3.11.7-gcc11
+module load cuda/12.2.2
+module load ffmpeg/5.0.1
+
+# 1. Build Python 3.11 venv in scratch if absent
+if [ ! -x "${VENV_DIR}/bin/python" ]; then
+  echo "[download_assets] Creating Python 3.11 venv at ${VENV_DIR}"
+  python3 -m venv "${VENV_DIR}"
+fi
+
+# shellcheck disable=SC1091
+source "${VENV_DIR}/bin/activate"
+
+python -m pip install --upgrade pip wheel setuptools
+
+# Install PyTorch 2.6.0 CUDA (cu124 wheel bundles its own CUDA runtime compatible with ASPIRE 2A drivers)
+echo "[download_assets] Installing PyTorch 2.6.0 CUDA + torchaudio..."
+python -m pip install \
+  torch==2.6.0 \
+  torchaudio==2.6.0 \
+  --index-url https://download.pytorch.org/whl/cu124
+
+# Install Chatterbox runtime deps + repo dependencies without downgrading PyTorch 2.6.0
+if [ -f "${CODE_DIR}/pyproject.toml" ]; then
+  echo "[download_assets] Installing PhonoCode repo dependencies from ${CODE_DIR}"
+  python -m pip install -e "${CODE_DIR}[all]"
+else
+  echo "[download_assets] WARNING: ${CODE_DIR}/pyproject.toml not found; installing core packages directly"
+  python -m pip install \
+    pyyaml safetensors huggingface-hub "numpy>=1.24,<2.0" scipy soundfile \
+    jiwer librosa praat-parselmouth transformers accelerate peft pytest
+fi
+
+# Install chatterbox-tts with --no-deps plus its lightweight runtime deps to preserve pinned torch==2.6.0
+python -m pip install --no-deps chatterbox-tts || true
+python -m pip install conformer diffusers einops omegaconf resemble-perth s3tokenizer || true
+
+# 2. Download ONLY the 5 pinned monolingual ResembleAI/chatterbox files via explicit hf_hub_download
+echo "[download_assets] Downloading ONLY the 5 pinned monolingual ResembleAI/chatterbox files..."
+export BASE_MODEL_DIR
+export CODE_DIR
+export MODEL_PIN_PATH="${CODE_DIR}/config/model_pin.json"
+
+python - <<'PYEOF'
+import fnmatch
+import hashlib
+import json
+import os
+from pathlib import Path
+from huggingface_hub import HfApi, hf_hub_download
+
+REPO_ID = "ResembleAI/chatterbox"
+ALLOWED_FILES = [
+    "ve.safetensors",
+    "t3_cfg.safetensors",
+    "s3gen.safetensors",
+    "tokenizer.json",
+    "conds.pt",
+]
+FORBIDDEN_PATTERNS = [
+    "mtl_*",
+    "t3_23lang*",
+    "t3_mtl23ls_*",
+]
+
+base_dir = Path(os.environ["BASE_MODEL_DIR"])
+pin_path = Path(os.environ["MODEL_PIN_PATH"])
+base_dir.mkdir(parents=True, exist_ok=True)
+
+
+def check_forbidden(filename: str) -> None:
+    lower = filename.lower()
+    if "multilingual" in lower:
+        raise RuntimeError(f"Rejected forbidden multilingual filename: {filename}")
+    for pat in FORBIDDEN_PATTERNS:
+        if fnmatch.fnmatch(filename, pat):
+            raise RuntimeError(f"Rejected filename {filename!r} matching forbidden pattern {pat!r}")
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+pin_data = {}
+if pin_path.is_file():
+    with open(pin_path, "r", encoding="utf-8") as fh:
+        pin_data = json.load(fh)
+
+api = HfApi()
+commit_sha = pin_data.get("commit_sha")
+if not commit_sha:
+    info = api.model_info(REPO_ID)
+    commit_sha = info.sha
+if not commit_sha:
+    raise RuntimeError(f"Failed to resolve HuggingFace commit SHA for {REPO_ID}")
+
+print(f"[model_pin] Repo={REPO_ID} Commit={commit_sha}")
+
+# Strictly download each allowed monolingual file individually via hf_hub_download
+hashes = {}
+for fname in ALLOWED_FILES:
+    check_forbidden(fname)
+    print(f"[model_pin] Fetching {fname} @ {commit_sha} ...")
+    downloaded = hf_hub_download(
+        repo_id=REPO_ID,
+        filename=fname,
+        revision=commit_sha,
+        local_dir=str(base_dir),
+    )
+    target = base_dir / fname
+    if not target.is_file():
+        raise FileNotFoundError(f"Expected downloaded file missing: {target} (returned {downloaded})")
+    digest = sha256_file(target)
+    hashes[fname] = digest
+    print(f"[model_pin] Verified {fname}: sha256={digest}")
+
+# Scan base_dir to ensure zero forbidden multilingual files exist
+for entry in base_dir.iterdir():
+    if entry.is_file() and entry.name not in set(ALLOWED_FILES) | {"MANIFEST.sha256", "model_pin.json"}:
+        check_forbidden(entry.name)
+
+# Write sha256sum-compatible MANIFEST.sha256 atomically
+manifest_lines = [f"{hashes[fname]}  {fname}\n" for fname in ALLOWED_FILES]
+manifest_tmp = base_dir / ".MANIFEST.sha256.tmp"
+with open(manifest_tmp, "w", encoding="utf-8") as fh:
+    fh.writelines(manifest_lines)
+    fh.flush()
+    os.fsync(fh.fileno())
+os.replace(manifest_tmp, base_dir / "MANIFEST.sha256")
+
+# Update config/model_pin.json (and store a frozen copy alongside MANIFEST.sha256)
+updated_pin = {
+    "schema_version": pin_data.get("schema_version", "1.0"),
+    "repo_id": REPO_ID,
+    "variant": "monolingual_en",
+    "download_method": "hf_hub_download",
+    "files": ALLOWED_FILES,
+    "editable_files": ["t3_cfg.safetensors", "s3gen.safetensors"],
+    "immutable_files": ["ve.safetensors", "tokenizer.json", "conds.pt"],
+    "forbidden_patterns": FORBIDDEN_PATTERNS,
+    "commit_sha": commit_sha,
+    "sha256": hashes,
+}
+
+for dest in (pin_path, base_dir / "model_pin.json"):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.parent / f".{dest.name}.tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(updated_pin, fh, indent=2)
+        fh.write("\n")
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, dest)
+
+print(f"[model_pin] Wrote MANIFEST.sha256 and updated {pin_path}")
+PYEOF
+
+# 3. Pre-cache all 4 evaluation models into /scratch/users/ntu/veer001/phonocode/hf_cache/
+echo "[download_assets] Pre-caching evaluation models into ${HF_HOME}..."
+python - <<'PYEOF'
+import os
+from transformers import AutoModelForCTC, AutoModelForSpeechSeq2Seq, AutoProcessor
+
+WHISPER_MODELS = [
+    "openai/whisper-large-v3",
+    "vasista22/whisper-hindi-large-v2",
+]
+CTC_MODELS = [
+    "ai4bharat/indicwav2vec-hindi",
+    "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+]
+
+print(f"[eval_cache] HF_HOME={os.environ.get('HF_HOME')}")
+
+for model_id in WHISPER_MODELS:
+    print(f"[eval_cache] Caching Whisper model: {model_id}")
+    AutoProcessor.from_pretrained(model_id)
+    AutoModelForSpeechSeq2Seq.from_pretrained(model_id)
+
+for model_id in CTC_MODELS:
+    print(f"[eval_cache] Caching CTC model: {model_id}")
+    AutoProcessor.from_pretrained(model_id)
+    AutoModelForCTC.from_pretrained(model_id)
+
+print("[eval_cache] All 4 evaluation models cached cleanly.")
+PYEOF
+
+echo "[download_assets] Verifying MANIFEST.sha256..."
+(cd "${BASE_MODEL_DIR}" && sha256sum -c MANIFEST.sha256)
+
+echo "[download_assets] Complete at $(date -u +%Y-%m-%dT%H:%M:%SZ)"

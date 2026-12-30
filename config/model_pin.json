@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "repo_id": "ResembleAI/chatterbox",
+  "variant": "monolingual_en",
+  "download_method": "hf_hub_download",
+  "files": [
+    "ve.safetensors",
+    "t3_cfg.safetensors",
+    "s3gen.safetensors",
+    "tokenizer.json",
+    "conds.pt"
+  ],
+  "editable_files": [
+    "t3_cfg.safetensors",
+    "s3gen.safetensors"
+  ],
+  "immutable_files": [
+    "ve.safetensors",
+    "tokenizer.json",
+    "conds.pt"
+  ],
+  "forbidden_patterns": [
+    "mtl_*",
+    "t3_23lang*",
+    "t3_mtl23ls_*"
+  ],
+  "commit_sha": null,
+  "sha256": {}
+}
