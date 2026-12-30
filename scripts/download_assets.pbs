@@ -23,7 +23,7 @@ BASE_MODEL_DIR="${FROZEN_DIR}/chatterbox_base"
 # Redirect every cache and temp directory strictly under /scratch/users/ntu/veer001/phonocode/
 export HF_HOME="${SCRATCH_DIR}/hf_cache"
 export HUGGINGFACE_HUB_CACHE="${HF_HOME}/hub"
-export TRANSFORMERS_CACHE="${HF_HOME}/transformers"
+unset TRANSFORMERS_CACHE || true
 export PIP_CACHE_DIR="${SCRATCH_DIR}/pip_cache"
 export TORCH_HOME="${SCRATCH_DIR}/torch_cache"
 export XDG_CACHE_HOME="${SCRATCH_DIR}/xdg_cache"
@@ -45,14 +45,35 @@ mkdir -p \
   "${TMPDIR}" \
   "${BASE_MODEL_DIR}"
 
+export PYTHONUNBUFFERED=1
+export PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=2
+export MKL_NUM_THREADS=2
+export OPENBLAS_NUM_THREADS=2
+export HF_HUB_DISABLE_TELEMETRY=1
+
+exec > "${SCRATCH_DIR}/logs/download_assets_live.log" 2>&1
+
 echo "[download_assets] PBS_JOBID=${PBS_JOBID:-local} HOST=$(hostname) START=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
-module purge || true
+if [ -f /etc/profile.d/modules.sh ]; then
+  # shellcheck disable=SC1091
+  source /etc/profile.d/modules.sh
+fi
 module load python/3.11.7-gcc11
 module load cuda/12.2.2
 module load ffmpeg/5.0.1
 
-# 1. Build Python 3.11 venv in scratch if absent
+echo "[download_assets] Active python3: $(which python3) ($(python3 --version))"
+python3 -c 'import sys; assert sys.version_info[:2] == (3, 11), f"Expected Python 3.11, got {sys.version}"'
+
+# 1. Build Python 3.11 venv in scratch if absent or wrong Python version
+if [ -x "${VENV_DIR}/bin/python" ]; then
+  if ! "${VENV_DIR}/bin/python" -c 'import sys; assert sys.version_info[:2] == (3, 11)' 2>/dev/null; then
+    echo "[download_assets] Removing stale non-3.11 venv at ${VENV_DIR}"
+    rm -rf "${VENV_DIR}"
+  fi
+fi
 if [ ! -x "${VENV_DIR}/bin/python" ]; then
   echo "[download_assets] Creating Python 3.11 venv at ${VENV_DIR}"
   python3 -m venv "${VENV_DIR}"
@@ -61,29 +82,47 @@ fi
 # shellcheck disable=SC1091
 source "${VENV_DIR}/bin/activate"
 
-python -m pip install --upgrade pip wheel setuptools
+SITE_PKGS="${VENV_DIR}/lib/python3.11/site-packages"
 
-# Install PyTorch 2.6.0 CUDA (cu124 wheel bundles its own CUDA runtime compatible with ASPIRE 2A drivers)
-echo "[download_assets] Installing PyTorch 2.6.0 CUDA + torchaudio..."
-python -m pip install \
-  torch==2.6.0 \
-  torchaudio==2.6.0 \
-  --index-url https://download.pytorch.org/whl/cu124
-
-# Install Chatterbox runtime deps + repo dependencies without downgrading PyTorch 2.6.0
-if [ -f "${CODE_DIR}/pyproject.toml" ]; then
-  echo "[download_assets] Installing PhonoCode repo dependencies from ${CODE_DIR}"
-  python -m pip install -e "${CODE_DIR}[all]"
+# Install PyTorch 2.6.0 CUDA only if dist-info is not already present (avoid slow CPU torch import on Lustre)
+if ls "${SITE_PKGS}"/torch-2.6.0*.dist-info >/dev/null 2>&1 && ls "${SITE_PKGS}"/torchaudio-2.6.0*.dist-info >/dev/null 2>&1; then
+  echo "[download_assets] PyTorch 2.6.0 + torchaudio dist-info already present; skipping reinstall."
 else
-  echo "[download_assets] WARNING: ${CODE_DIR}/pyproject.toml not found; installing core packages directly"
-  python -m pip install \
-    pyyaml safetensors huggingface-hub "numpy>=1.24,<2.0" scipy soundfile \
-    jiwer librosa praat-parselmouth transformers accelerate peft pytest
+  python -m pip install --no-compile --upgrade pip wheel setuptools
+  echo "[download_assets] Installing PyTorch 2.6.0 CUDA + torchaudio..."
+  python -m pip install --no-compile \
+    torch==2.6.0 \
+    torchaudio==2.6.0 \
+    --index-url https://download.pytorch.org/whl/cu124
 fi
 
-# Install chatterbox-tts with --no-deps plus its lightweight runtime deps to preserve pinned torch==2.6.0
-python -m pip install --no-deps chatterbox-tts || true
-python -m pip install conformer diffusers einops omegaconf resemble-perth s3tokenizer || true
+# Install pinned Chatterbox-compatible transformers/diffusers + repo deps without overwriting torch==2.6.0
+echo "[download_assets] Installing Chatterbox & evaluation dependencies (--no-compile)..."
+python -m pip install --no-compile \
+  transformers==4.46.3 \
+  diffusers==0.29.0 \
+  conformer==0.3.2 \
+  einops \
+  omegaconf \
+  resemble-perth \
+  s3tokenizer \
+  safetensors==0.5.3 \
+  "numpy>=1.24,<2.0"
+
+if [ -f "${CODE_DIR}/pyproject.toml" ]; then
+  echo "[download_assets] Installing PhonoCode repo dependencies from ${CODE_DIR}"
+  python -m pip install --no-compile -e "${CODE_DIR}[all]"
+else
+  echo "[download_assets] WARNING: ${CODE_DIR}/pyproject.toml not found; installing core packages directly"
+  python -m pip install --no-compile \
+    pyyaml safetensors huggingface-hub "numpy>=1.24,<2.0" scipy soundfile \
+    jiwer librosa praat-parselmouth accelerate peft pytest
+fi
+
+# Re-assert pinned transformers/diffusers/numpy and install chatterbox-tts with --no-deps
+python -m pip install --no-compile --no-deps chatterbox-tts
+python -m pip install --no-compile transformers==4.46.3 diffusers==0.29.0 "numpy>=1.24,<2.0"
+python -c "import importlib.metadata as m, huggingface_hub; print('deps ok:', {p: m.version(p) for p in ('torch','torchaudio','transformers','diffusers','safetensors','chatterbox-tts','librosa','jiwer','peft')})"
 
 # 2. Download ONLY the 5 pinned monolingual ResembleAI/chatterbox files via explicit hf_hub_download
 echo "[download_assets] Downloading ONLY the 5 pinned monolingual ResembleAI/chatterbox files..."
@@ -111,6 +150,8 @@ FORBIDDEN_PATTERNS = [
     "mtl_*",
     "t3_23lang*",
     "t3_mtl23ls_*",
+    "s3gen_v3*",
+    "grapheme_mtl*",
 ]
 
 base_dir = Path(os.environ["BASE_MODEL_DIR"])
@@ -210,33 +251,57 @@ print(f"[model_pin] Wrote MANIFEST.sha256 and updated {pin_path}")
 PYEOF
 
 # 3. Pre-cache all 4 evaluation models into /scratch/users/ntu/veer001/phonocode/hf_cache/
+# Download only required PyTorch/safetensors + processor/tokenizer files via hf_hub_download
+# (avoids loading 6GB weights into CPU RAM on the 2-CPU download node).
 echo "[download_assets] Pre-caching evaluation models into ${HF_HOME}..."
 python - <<'PYEOF'
 import os
-from transformers import AutoModelForCTC, AutoModelForSpeechSeq2Seq, AutoProcessor
+from huggingface_hub import HfApi, hf_hub_download
 
-WHISPER_MODELS = [
+EVAL_MODELS = [
     "openai/whisper-large-v3",
     "vasista22/whisper-hindi-large-v2",
-]
-CTC_MODELS = [
-    "ai4bharat/indicwav2vec-hindi",
+    "Harveenchadha/vakyansh-wav2vec2-hindi-him-4200",
     "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
 ]
 
+SKIP_SUBSTRINGS = (
+    "flax_model",
+    "tf_model",
+    ".msgpack",
+    ".h5",
+    ".ot",
+    ".onnx",
+    ".tflite",
+    ".fp32-",
+    "model.fp32",
+    "training_args.bin",
+    "optimizer.pt",
+    "scheduler.pt",
+)
+
+api = HfApi()
 print(f"[eval_cache] HF_HOME={os.environ.get('HF_HOME')}")
 
-for model_id in WHISPER_MODELS:
-    print(f"[eval_cache] Caching Whisper model: {model_id}")
-    AutoProcessor.from_pretrained(model_id)
-    AutoModelForSpeechSeq2Seq.from_pretrained(model_id)
+for model_id in EVAL_MODELS:
+    files = api.list_repo_files(model_id)
+    has_safetensors = any(f.endswith(".safetensors") and ".fp32" not in f for f in files)
+    selected = []
+    for fname in files:
+        low = fname.lower()
+        if fname.startswith(".") or "/" in fname:
+            continue
+        if any(s in low for s in SKIP_SUBSTRINGS):
+            continue
+        if has_safetensors and low.startswith("pytorch_model") and low.endswith(".bin"):
+            continue
+        if low.endswith((".json", ".txt", ".safetensors", ".bin", ".tiktoken", ".model")):
+            selected.append(fname)
+    print(f"[eval_cache] Caching {model_id} ({len(selected)} files): {selected}", flush=True)
+    for fname in selected:
+        hf_hub_download(repo_id=model_id, filename=fname)
 
-for model_id in CTC_MODELS:
-    print(f"[eval_cache] Caching CTC model: {model_id}")
-    AutoProcessor.from_pretrained(model_id)
-    AutoModelForCTC.from_pretrained(model_id)
-
-print("[eval_cache] All 4 evaluation models cached cleanly.")
+print("[eval_cache] All 4 evaluation models cached cleanly.", flush=True)
 PYEOF
 
 echo "[download_assets] Verifying MANIFEST.sha256..."

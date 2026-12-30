@@ -7,7 +7,7 @@ allowed_queues:
   - normal
   - ai
 resources: select=1:ngpus=1
-walltime: "04:00:00"
+walltime: "02:00:00"  # Routes -q normal into gdev (max_run=10); g1 currently enforces max_run=0
 
 ssh:
   batch_mode: true
@@ -47,5 +47,5 @@ worker:
 eval_models:
   - openai/whisper-large-v3
   - vasista22/whisper-hindi-large-v2
-  - ai4bharat/indicwav2vec-hindi
+  - Harveenchadha/vakyansh-wav2vec2-hindi-him-4200
   - facebook/wav2vec2-xlsr-53-espeak-cv-ft

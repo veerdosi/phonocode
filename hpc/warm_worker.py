@@ -127,7 +127,7 @@ class InMemoryMockBackend:
             or [
                 "openai/whisper-large-v3",
                 "vasista22/whisper-hindi-large-v2",
-                "ai4bharat/indicwav2vec-hindi",
+                "Harveenchadha/vakyansh-wav2vec2-hindi-him-4200",
                 "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
             ]
         )
@@ -296,9 +296,17 @@ class WhisperTranscriberAdapter:
                         moved[key] = val.to(device=self.device)
                 else:
                     moved[key] = val
-            gen_kwargs: dict[str, Any] = {"task": task}
-            if language is not None:
-                gen_kwargs["language"] = language
+            gen_cfg = getattr(self.model, "generation_config", None)
+            supports_lang_kwarg = bool(getattr(gen_cfg, "lang_to_id", None))
+            gen_kwargs: dict[str, Any] = {}
+            if supports_lang_kwarg or gen_cfg is None:
+                gen_kwargs["task"] = task
+                if language is not None:
+                    gen_kwargs["language"] = language
+            elif language is not None and hasattr(self.processor, "get_decoder_prompt_ids"):
+                gen_kwargs["forced_decoder_ids"] = self.processor.get_decoder_prompt_ids(
+                    language=language, task=task
+                )
             pred_ids = self.model.generate(**moved, **gen_kwargs)
             decoded = self.processor.batch_decode(pred_ids, skip_special_tokens=True)
         return str(decoded[0]).strip() if decoded else ""
@@ -421,20 +429,55 @@ class ChatterboxWarmBackend:
 
     def _load_eval_models_once(self) -> None:
         """Load ASR and LM-free CTC evaluation models once from local offline HF cache."""
-        from transformers import AutoModelForCTC, AutoModelForSpeechSeq2Seq, AutoProcessor
+        from transformers import (
+            AutoModelForCTC,
+            AutoModelForSpeechSeq2Seq,
+            AutoProcessor,
+            Wav2Vec2CTCTokenizer,
+            Wav2Vec2FeatureExtractor,
+            Wav2Vec2Processor,
+        )
 
         torch = self._torch
         dtype = torch.float16 if self.device.startswith("cuda") else torch.float32
         for model_id in self._eval_model_ids:
             LOGGER.info("Pre-loading offline eval model into VRAM: %s", model_id)
-            processor = AutoProcessor.from_pretrained(model_id, local_files_only=True)
             if "whisper" in model_id.lower():
+                processor = AutoProcessor.from_pretrained(model_id, local_files_only=True)
                 model = AutoModelForSpeechSeq2Seq.from_pretrained(
                     model_id,
                     torch_dtype=dtype,
                     local_files_only=True,
                 ).to(self.device)
+                gen_cfg = getattr(model, "generation_config", None)
+                if gen_cfg is not None:
+                    if getattr(gen_cfg, "forced_decoder_ids", None) is not None:
+                        gen_cfg.forced_decoder_ids = None
+                    if getattr(gen_cfg, "suppress_tokens", None) == []:
+                        gen_cfg.suppress_tokens = None
+                    if getattr(gen_cfg, "begin_suppress_tokens", None) == []:
+                        gen_cfg.begin_suppress_tokens = None
+                cfg_obj = getattr(model, "config", None)
+                if cfg_obj is not None:
+                    if getattr(cfg_obj, "forced_decoder_ids", None) is not None:
+                        cfg_obj.forced_decoder_ids = None
+                    if getattr(cfg_obj, "suppress_tokens", None) == []:
+                        cfg_obj.suppress_tokens = None
+                    if getattr(cfg_obj, "begin_suppress_tokens", None) == []:
+                        cfg_obj.begin_suppress_tokens = None
             else:
+                try:
+                    processor = AutoProcessor.from_pretrained(
+                        model_id, local_files_only=True, do_phonemize=False
+                    )
+                except Exception:
+                    fe = Wav2Vec2FeatureExtractor.from_pretrained(
+                        model_id, local_files_only=True
+                    )
+                    tok = Wav2Vec2CTCTokenizer.from_pretrained(
+                        model_id, local_files_only=True
+                    )
+                    processor = Wav2Vec2Processor(feature_extractor=fe, tokenizer=tok)
                 model = AutoModelForCTC.from_pretrained(
                     model_id,
                     local_files_only=True,
@@ -519,7 +562,7 @@ class ChatterboxWarmBackend:
             whisper_v3=_whisper("openai/whisper-large-v3"),
             whisper_hi=_whisper("vasista22/whisper-hindi-large-v2"),
             ctc_ipa=_ctc("facebook/wav2vec2-xlsr-53-espeak-cv-ft"),
-            ctc_hindi=_ctc("ai4bharat/indicwav2vec-hindi"),
+            ctc_hindi=_ctc("Harveenchadha/vakyansh-wav2vec2-hindi-him-4200"),
         )
 
     def eval_dev(self, payload: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -608,13 +651,25 @@ class ChatterboxWarmBackend:
         if target in ("t3", "both"):
             from probes.inspect_t3 import inspect_t3
 
+            t3_mod = getattr(tts_model, "t3", None)
             t3_kwargs: dict[str, Any] = {
-                "model": getattr(tts_model, "t3", None),
+                "model": t3_mod,
                 "tokenizer_path": self.base_model_dir / "tokenizer.json",
                 "contrast_pairs": payload.get("contrast_pairs"),
                 "output_dir": output_dir / "t3",
                 "cache_format": cache_format,
             }
+            if t3_mod is not None and hasattr(t3_mod, "tfmr") and hasattr(t3_mod, "text_emb"):
+                def _t3_forward(first: Any, second: Any = None) -> Any:
+                    mod = t3_mod if second is None else first
+                    toks = first if second is None else second
+                    embeds = mod.text_emb(toks)
+                    pos_emb = getattr(mod, "text_pos_emb", None)
+                    if pos_emb is not None and getattr(getattr(mod, "hp", None), "input_pos_emb", None) == "learned":
+                        embeds = embeds + pos_emb(toks)
+                    return mod.tfmr(inputs_embeds=embeds)
+
+                t3_kwargs["forward_fn"] = _t3_forward
             if payload.get("hindi_words") is not None:
                 t3_kwargs["hindi_words"] = payload["hindi_words"]
             if payload.get("english_words") is not None:
@@ -656,6 +711,98 @@ class ChatterboxWarmBackend:
             if forward_fn is not None:
                 s3gen_kwargs["forward_fn"] = forward_fn
             summary["s3gen"] = inspect_s3gen(**s3gen_kwargs)
+
+        if target == "baselines_smoke":
+            import shutil
+            import subprocess
+            import sys
+            from safetensors import safe_open
+
+            repo_root = Path(__file__).resolve().parents[1]
+            smoke_tmp = output_dir / "_baselines_smoke_tmp"
+            smoke_tmp.mkdir(parents=True, exist_ok=True)
+            try:
+                # 1. random_edit_control.py against real frozen base checkpoint
+                t3_path = self.base_model_dir / "t3_cfg.safetensors"
+                with safe_open(str(t3_path), framework="pt", device="cpu") as sf_handle:
+                    first_key = sorted(sf_handle.keys())[0]
+                    first_shape = list(sf_handle.get_slice(first_key).get_shape())
+                meta_path = smoke_tmp / "smoke_edit_meta.json"
+                ctrl_dir = smoke_tmp / "random_ctrl_ckpt"
+                meta_path.write_text(
+                    json.dumps(
+                        {
+                            "layers": {
+                                first_key: {
+                                    "file": "t3_cfg.safetensors",
+                                    "tensor_key": first_key,
+                                    "shape": first_shape,
+                                    "changed_params": 64,
+                                    "l2_norm": 0.01,
+                                }
+                            }
+                        },
+                        indent=2,
+                    ),
+                    encoding="utf-8",
+                )
+                ctrl_proc = subprocess.run(
+                    [
+                        sys.executable,
+                        str(repo_root / "baselines" / "random_edit_control.py"),
+                        "--metadata",
+                        str(meta_path),
+                        "--base-dir",
+                        str(self.base_model_dir),
+                        "--output-dir",
+                        str(ctrl_dir),
+                        "--seed",
+                        "1337",
+                    ],
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                )
+                verify_out = output_dir / "random_ctrl_verify.json"
+                verify_proc = subprocess.run(
+                    [
+                        sys.executable,
+                        "-m",
+                        "phonocode.verify_constraints",
+                        "--base-dir",
+                        str(self.base_model_dir),
+                        "--edited-dir",
+                        str(ctrl_dir),
+                        "--output-json",
+                        str(verify_out),
+                    ],
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                )
+                # 2. Isolated lora_ceiling.py --smoke-test via subprocess (never imported)
+                lora_out = output_dir / "lora_smoke"
+                lora_proc = subprocess.run(
+                    [
+                        sys.executable,
+                        str(repo_root / "baselines" / "lora_ceiling.py"),
+                        "--smoke-test",
+                        "--output-dir",
+                        str(lora_out),
+                    ],
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                )
+                summary["baselines_smoke"] = {
+                    "cuda_available": bool(self._torch and self._torch.cuda.is_available()),
+                    "gpu_name": self._gpu_name,
+                    "random_edit_control": json.loads(ctrl_proc.stdout),
+                    "random_edit_verify_passed": bool(json.loads(verify_proc.stdout).get("passed")),
+                    "lora_ceiling_smoke": json.loads(lora_proc.stdout),
+                }
+            finally:
+                shutil.rmtree(smoke_tmp, ignore_errors=True)
 
         summary_path = atomic_write_json(output_dir / "probe_summary.json", summary)
         return {"probe_summary_json": str(summary_path), "output_dir": str(output_dir)}, summary

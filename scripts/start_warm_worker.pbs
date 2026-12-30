@@ -3,7 +3,7 @@
 #PBS -P personal-veer001
 #PBS -q normal
 #PBS -l select=1:ngpus=1
-#PBS -l walltime=04:00:00
+#PBS -l walltime=02:00:00
 #PBS -j oe
 #PBS -o /scratch/users/ntu/veer001/phonocode/worker/logs/warm_worker.pbs.log
 #
@@ -21,7 +21,7 @@ BASE_MODEL_DIR="/home/users/ntu/veer001/phonocode_frozen/chatterbox_base"
 # Redirect all caches strictly to scratch
 export HF_HOME="${SCRATCH_DIR}/hf_cache"
 export HUGGINGFACE_HUB_CACHE="${HF_HOME}/hub"
-export TRANSFORMERS_CACHE="${HF_HOME}/transformers"
+unset TRANSFORMERS_CACHE || true
 export PIP_CACHE_DIR="${SCRATCH_DIR}/pip_cache"
 export TORCH_HOME="${SCRATCH_DIR}/torch_cache"
 export XDG_CACHE_HOME="${SCRATCH_DIR}/xdg_cache"
@@ -34,6 +34,11 @@ export HF_DATASETS_OFFLINE=1
 
 export IDLE_TIMEOUT_SEC="${IDLE_TIMEOUT_SEC:-1800}"
 export PYTHONPATH="${CODE_DIR}/src:${CODE_DIR}:${PYTHONPATH:-}"
+export PYTHONUNBUFFERED=1
+export PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
 
 mkdir -p \
   "${SCRATCH_DIR}/worker/queue" \
@@ -43,9 +48,14 @@ mkdir -p \
   "${SCRATCH_DIR}/runs" \
   "${TMPDIR}"
 
+exec > "${SCRATCH_DIR}/worker/logs/warm_worker_live.log" 2>&1
+
 echo "[warm_worker] PBS_JOBID=${PBS_JOBID:-local} HOST=$(hostname) START=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
-module purge || true
+if [ -f /etc/profile.d/modules.sh ]; then
+  # shellcheck disable=SC1091
+  source /etc/profile.d/modules.sh
+fi
 module load python/3.11.7-gcc11
 module load cuda/12.2.2
 module load ffmpeg/5.0.1

@@ -1,0 +1,7379 @@
+{
+  "bit_exact_verified": true,
+  "bpe_analysis": {
+    "byte_fallback": false,
+    "comparison": {
+      "chars_per_token_gap": 0.25783602778895176,
+      "fragmentation_rate_gap": 0.06125373878364904,
+      "hindi_to_english_fertility_ratio": 0.9403019703026843
+    },
+    "english": {
+      "byte_token_rate": 0.0,
+      "chars_per_token": 1.7427184466019416,
+      "fertility": 3.4915254237288136,
+      "mean_tokens_per_word": 3.4915254237288136,
+      "per_word": [
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 3.0,
+          "fragmented": false,
+          "token_count": 1,
+          "token_ids": [
+            42
+          ],
+          "tokens": [
+            "the"
+          ],
+          "unknown_count": 0,
+          "word": "the"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 12,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 8,
+          "token_ids": [
+            111,
+            22,
+            82,
+            15,
+            57,
+            21,
+            28,
+            207
+          ],
+          "tokens": [
+            "ne",
+            "i",
+            "gh",
+            "b",
+            "or",
+            "h",
+            "o",
+            "od"
+          ],
+          "unknown_count": 0,
+          "word": "neighborhood"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.75,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            75,
+            243,
+            59,
+            38
+          ],
+          "tokens": [
+            "li",
+            "br",
+            "ar",
+            "y"
+          ],
+          "unknown_count": 0,
+          "word": "library"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            63,
+            88,
+            32
+          ],
+          "tokens": [
+            "st",
+            "ay",
+            "s"
+          ],
+          "unknown_count": 0,
+          "word": "stays"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            161,
+            50
+          ],
+          "tokens": [
+            "op",
+            "en"
+          ],
+          "unknown_count": 0,
+          "word": "open"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            97,
+            78,
+            25
+          ],
+          "tokens": [
+            "un",
+            "ti",
+            "l"
+          ],
+          "unknown_count": 0,
+          "word": "until"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            27,
+            203
+          ],
+          "tokens": [
+            "n",
+            "ine"
+          ],
+          "unknown_count": 0,
+          "word": "nine"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 2.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            18,
+            211
+          ],
+          "tokens": [
+            "e",
+            "very"
+          ],
+          "unknown_count": 0,
+          "word": "every"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 8,
+          "chars_per_token": 1.6,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            40,
+            121,
+            32,
+            17,
+            88
+          ],
+          "tokens": [
+            "th",
+            "ur",
+            "s",
+            "d",
+            "ay"
+          ],
+          "unknown_count": 0,
+          "word": "thursday"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 2.3333333333333335,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            18,
+            200,
+            52
+          ],
+          "tokens": [
+            "e",
+            "ven",
+            "ing"
+          ],
+          "unknown_count": 0,
+          "word": "evening"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            29,
+            64,
+            55,
+            18
+          ],
+          "tokens": [
+            "p",
+            "le",
+            "as",
+            "e"
+          ],
+          "unknown_count": 0,
+          "word": "please"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            17,
+            45,
+            15,
+            64
+          ],
+          "tokens": [
+            "d",
+            "ou",
+            "b",
+            "le"
+          ],
+          "unknown_count": 0,
+          "word": "double"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            16,
+            62,
+            197
+          ],
+          "tokens": [
+            "c",
+            "he",
+            "ck"
+          ],
+          "unknown_count": 0,
+          "word": "check"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 9,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 6,
+          "token_ids": [
+            126,
+            29,
+            59,
+            33,
+            34,
+            46
+          ],
+          "tokens": [
+            "de",
+            "p",
+            "ar",
+            "t",
+            "u",
+            "re"
+          ],
+          "unknown_count": 0,
+          "word": "departure"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            20,
+            186
+          ],
+          "tokens": [
+            "g",
+            "ate"
+          ],
+          "unknown_count": 0,
+          "word": "gate"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            67,
+            182,
+            46
+          ],
+          "tokens": [
+            "be",
+            "fo",
+            "re"
+          ],
+          "unknown_count": 0,
+          "word": "before"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 2.3333333333333335,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            62,
+            68,
+            52
+          ],
+          "tokens": [
+            "he",
+            "ad",
+            "ing"
+          ],
+          "unknown_count": 0,
+          "word": "heading"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 2.3333333333333335,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            40,
+            31,
+            202
+          ],
+          "tokens": [
+            "th",
+            "r",
+            "ough"
+          ],
+          "unknown_count": 0,
+          "word": "through"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.4,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            14,
+            98,
+            29,
+            57,
+            33
+          ],
+          "tokens": [
+            "a",
+            "ir",
+            "p",
+            "or",
+            "t"
+          ],
+          "unknown_count": 0,
+          "word": "airport"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 8,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            66,
+            16,
+            121,
+            240
+          ],
+          "tokens": [
+            "se",
+            "c",
+            "ur",
+            "ity"
+          ],
+          "unknown_count": 0,
+          "word": "security"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            243,
+            54,
+            24
+          ],
+          "tokens": [
+            "br",
+            "is",
+            "k"
+          ],
+          "unknown_count": 0,
+          "word": "brisk"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            14,
+            96,
+            231,
+            27
+          ],
+          "tokens": [
+            "a",
+            "ut",
+            "um",
+            "n"
+          ],
+          "unknown_count": 0,
+          "word": "autumn"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            36,
+            168
+          ],
+          "tokens": [
+            "w",
+            "ind"
+          ],
+          "unknown_count": 0,
+          "word": "wind"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 9,
+          "chars_per_token": 1.8,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            32,
+            16,
+            48,
+            114,
+            49
+          ],
+          "tokens": [
+            "s",
+            "c",
+            "at",
+            "ter",
+            "ed"
+          ],
+          "unknown_count": 0,
+          "word": "scattered"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            26,
+            155,
+            64
+          ],
+          "tokens": [
+            "m",
+            "ap",
+            "le"
+          ],
+          "unknown_count": 0,
+          "word": "maple"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            64,
+            14,
+            35,
+            61
+          ],
+          "tokens": [
+            "le",
+            "a",
+            "v",
+            "es"
+          ],
+          "unknown_count": 0,
+          "word": "leaves"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            77,
+            89,
+            32,
+            32
+          ],
+          "tokens": [
+            "ac",
+            "ro",
+            "s",
+            "s"
+          ],
+          "unknown_count": 0,
+          "word": "across"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            36,
+            28,
+            207,
+            50
+          ],
+          "tokens": [
+            "w",
+            "o",
+            "od",
+            "en"
+          ],
+          "unknown_count": 0,
+          "word": "wooden"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            29,
+            57,
+            71
+          ],
+          "tokens": [
+            "p",
+            "or",
+            "ch"
+          ],
+          "unknown_count": 0,
+          "word": "porch"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 3.0,
+          "fragmented": false,
+          "token_count": 1,
+          "token_ids": [
+            118
+          ],
+          "tokens": [
+            "she"
+          ],
+          "unknown_count": 0,
+          "word": "she"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 10,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 6,
+          "token_ids": [
+            16,
+            56,
+            22,
+            243,
+            48,
+            49
+          ],
+          "tokens": [
+            "c",
+            "al",
+            "i",
+            "br",
+            "at",
+            "ed"
+          ],
+          "unknown_count": 0,
+          "word": "calibrated"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 8,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            77,
+            45,
+            63,
+            91
+          ],
+          "tokens": [
+            "ac",
+            "ou",
+            "st",
+            "ic"
+          ],
+          "unknown_count": 0,
+          "word": "acoustic"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            32,
+            50,
+            32,
+            57
+          ],
+          "tokens": [
+            "s",
+            "en",
+            "s",
+            "or"
+          ],
+          "unknown_count": 0,
+          "word": "sensor"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 3.0,
+          "fragmented": false,
+          "token_count": 1,
+          "token_ids": [
+            53
+          ],
+          "tokens": [
+            "and"
+          ],
+          "unknown_count": 0,
+          "word": "and"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 8,
+          "chars_per_token": 1.6,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            46,
+            16,
+            57,
+            17,
+            49
+          ],
+          "tokens": [
+            "re",
+            "c",
+            "or",
+            "d",
+            "ed"
+          ],
+          "unknown_count": 0,
+          "word": "recorded"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            40,
+            46,
+            18
+          ],
+          "tokens": [
+            "th",
+            "re",
+            "e"
+          ],
+          "unknown_count": 0,
+          "word": "three"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 8,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            15,
+            55,
+            249,
+            203
+          ],
+          "tokens": [
+            "b",
+            "as",
+            "el",
+            "ine"
+          ],
+          "unknown_count": 0,
+          "word": "baseline"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 12,
+          "chars_per_token": 1.7142857142857142,
+          "fragmented": true,
+          "token_count": 7,
+          "token_ids": [
+            80,
+            55,
+            34,
+            46,
+            26,
+            86,
+            32
+          ],
+          "tokens": [
+            "me",
+            "as",
+            "u",
+            "re",
+            "m",
+            "ent",
+            "s"
+          ],
+          "unknown_count": 0,
+          "word": "measurements"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 3.0,
+          "fragmented": false,
+          "token_count": 1,
+          "token_ids": [
+            160
+          ],
+          "tokens": [
+            "our"
+          ],
+          "unknown_count": 0,
+          "word": "our"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.75,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            100,
+            18,
+            24,
+            204
+          ],
+          "tokens": [
+            "we",
+            "e",
+            "k",
+            "end"
+          ],
+          "unknown_count": 0,
+          "word": "weekend"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            21,
+            22,
+            24,
+            52
+          ],
+          "tokens": [
+            "h",
+            "i",
+            "k",
+            "ing"
+          ],
+          "unknown_count": 0,
+          "word": "hiking"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            144,
+            14,
+            151
+          ],
+          "tokens": [
+            "tr",
+            "a",
+            "il"
+          ],
+          "unknown_count": 0,
+          "word": "trail"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.2,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            16,
+            75,
+            26,
+            15,
+            32
+          ],
+          "tokens": [
+            "c",
+            "li",
+            "m",
+            "b",
+            "s"
+          ],
+          "unknown_count": 0,
+          "word": "climbs"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 8,
+          "chars_per_token": 1.6,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            63,
+            18,
+            68,
+            22,
+            70
+          ],
+          "tokens": [
+            "st",
+            "e",
+            "ad",
+            "i",
+            "ly"
+          ],
+          "unknown_count": 0,
+          "word": "steadily"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            51,
+            36,
+            177
+          ],
+          "tokens": [
+            "to",
+            "w",
+            "ard"
+          ],
+          "unknown_count": 0,
+          "word": "toward"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            194,
+            236,
+            33
+          ],
+          "tokens": [
+            "qu",
+            "ie",
+            "t"
+          ],
+          "unknown_count": 0,
+          "word": "quiet"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 8,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            26,
+            146,
+            33,
+            137
+          ],
+          "tokens": [
+            "m",
+            "oun",
+            "t",
+            "ain"
+          ],
+          "unknown_count": 0,
+          "word": "mountain"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            25,
+            245
+          ],
+          "tokens": [
+            "l",
+            "ake"
+          ],
+          "unknown_count": 0,
+          "word": "lake"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            15,
+            213,
+            44,
+            38
+          ],
+          "tokens": [
+            "b",
+            "ak",
+            "er",
+            "y"
+          ],
+          "unknown_count": 0,
+          "word": "bakery"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 8,
+          "chars_per_token": 1.6,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            17,
+            190,
+            51,
+            36,
+            27
+          ],
+          "tokens": [
+            "d",
+            "own",
+            "to",
+            "w",
+            "n"
+          ],
+          "unknown_count": 0,
+          "word": "downtown"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            63,
+            59,
+            192
+          ],
+          "tokens": [
+            "st",
+            "ar",
+            "ts"
+          ],
+          "unknown_count": 0,
+          "word": "starts"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.75,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            29,
+            34,
+            84,
+            52
+          ],
+          "tokens": [
+            "p",
+            "u",
+            "ll",
+            "ing"
+          ],
+          "unknown_count": 0,
+          "word": "pulling"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            19,
+            46,
+            120
+          ],
+          "tokens": [
+            "f",
+            "re",
+            "sh"
+          ],
+          "unknown_count": 0,
+          "word": "fresh"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 9,
+          "chars_per_token": 2.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            32,
+            160,
+            17,
+            202
+          ],
+          "tokens": [
+            "s",
+            "our",
+            "d",
+            "ough"
+          ],
+          "unknown_count": 0,
+          "word": "sourdough"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            99,
+            14,
+            35,
+            61
+          ],
+          "tokens": [
+            "lo",
+            "a",
+            "v",
+            "es"
+          ],
+          "unknown_count": 0,
+          "word": "loaves"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 4.0,
+          "fragmented": false,
+          "token_count": 1,
+          "token_ids": [
+            154
+          ],
+          "tokens": [
+            "from"
+          ],
+          "unknown_count": 0,
+          "word": "from"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            28,
+            200
+          ],
+          "tokens": [
+            "o",
+            "ven"
+          ],
+          "unknown_count": 0,
+          "word": "oven"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 2,
+          "chars_per_token": 2.0,
+          "fragmented": false,
+          "token_count": 1,
+          "token_ids": [
+            48
+          ],
+          "tokens": [
+            "at"
+          ],
+          "unknown_count": 0,
+          "word": "at"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            17,
+            14,
+            36,
+            27
+          ],
+          "tokens": [
+            "d",
+            "a",
+            "w",
+            "n"
+          ],
+          "unknown_count": 0,
+          "word": "dawn"
+        }
+      ],
+      "subword_fragmentation_rate": 0.8983050847457628,
+      "total_chars": 359,
+      "total_tokens": 206,
+      "unknown_token_rate": 0.0,
+      "word_count": 59
+    },
+    "num_merges": 265,
+    "romanized_hindi": {
+      "byte_token_rate": 0.0,
+      "chars_per_token": 1.4848824188129899,
+      "fertility": 3.2830882352941178,
+      "mean_tokens_per_word": 3.2830882352941178,
+      "per_word": [
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            71,
+            21,
+            48
+          ],
+          "tokens": [
+            "ch",
+            "h",
+            "at"
+          ],
+          "unknown_count": 0,
+          "word": "chhat"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            29,
+            59
+          ],
+          "tokens": [
+            "p",
+            "ar"
+          ],
+          "unknown_count": 0,
+          "word": "par"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            40,
+            53,
+            14
+          ],
+          "tokens": [
+            "th",
+            "and",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "thanda"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            29,
+            14,
+            43,
+            22
+          ],
+          "tokens": [
+            "p",
+            "a",
+            "an",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "paani"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            31,
+            213,
+            102
+          ],
+          "tokens": [
+            "r",
+            "ak",
+            "ha"
+          ],
+          "unknown_count": 0,
+          "word": "rakha"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            102,
+            22
+          ],
+          "tokens": [
+            "ha",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "hai"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            14,
+            121
+          ],
+          "tokens": [
+            "a",
+            "ur"
+          ],
+          "unknown_count": 0,
+          "word": "aur"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            33,
+            14,
+            14,
+            39,
+            14
+          ],
+          "tokens": [
+            "t",
+            "a",
+            "a",
+            "z",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "taaza"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            14,
+            48,
+            14
+          ],
+          "tokens": [
+            "a",
+            "at",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "aata"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            40,
+            56,
+            22
+          ],
+          "tokens": [
+            "th",
+            "al",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "thali"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            80,
+            41
+          ],
+          "tokens": [
+            "me",
+            "in"
+          ],
+          "unknown_count": 0,
+          "word": "mein"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            24,
+            122
+          ],
+          "tokens": [
+            "k",
+            "am"
+          ],
+          "unknown_count": 0,
+          "word": "kam"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            32,
+            122,
+            88
+          ],
+          "tokens": [
+            "s",
+            "am",
+            "ay"
+          ],
+          "unknown_count": 0,
+          "word": "samay"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            15,
+            68,
+            14
+          ],
+          "tokens": [
+            "b",
+            "ad",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "bada"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            24,
+            14,
+            122
+          ],
+          "tokens": [
+            "k",
+            "a",
+            "am"
+          ],
+          "unknown_count": 0,
+          "word": "kaam"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            139,
+            57,
+            14
+          ],
+          "tokens": [
+            "po",
+            "or",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "poora"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            24,
+            59,
+            27,
+            14
+          ],
+          "tokens": [
+            "k",
+            "ar",
+            "n",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "karna"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            14,
+            55,
+            14,
+            43
+          ],
+          "tokens": [
+            "a",
+            "as",
+            "a",
+            "an"
+          ],
+          "unknown_count": 0,
+          "word": "aasaan"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            27,
+            14,
+            21,
+            22
+          ],
+          "tokens": [
+            "n",
+            "a",
+            "h",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "nahi"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            21,
+            28,
+            33,
+            14
+          ],
+          "tokens": [
+            "h",
+            "o",
+            "t",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "hota"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            82,
+            59
+          ],
+          "tokens": [
+            "gh",
+            "ar"
+          ],
+          "unknown_count": 0,
+          "word": "ghar"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 2,
+          "chars_per_token": 2.0,
+          "fragmented": false,
+          "token_count": 1,
+          "token_ids": [
+            93
+          ],
+          "tokens": [
+            "ke"
+          ],
+          "unknown_count": 0,
+          "word": "ke"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            15,
+            14,
+            21,
+            59
+          ],
+          "tokens": [
+            "b",
+            "a",
+            "h",
+            "ar"
+          ],
+          "unknown_count": 0,
+          "word": "bahar"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            112,
+            21,
+            31,
+            14
+          ],
+          "tokens": [
+            "ge",
+            "h",
+            "r",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "gehra"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            15,
+            14,
+            68,
+            56
+          ],
+          "tokens": [
+            "b",
+            "a",
+            "ad",
+            "al"
+          ],
+          "unknown_count": 0,
+          "word": "baadal"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            71,
+            21,
+            88,
+            14
+          ],
+          "tokens": [
+            "ch",
+            "h",
+            "ay",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "chhaya"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            82,
+            43,
+            14
+          ],
+          "tokens": [
+            "gh",
+            "an",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "ghana"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            24,
+            28,
+            21,
+            31,
+            14
+          ],
+          "tokens": [
+            "k",
+            "o",
+            "h",
+            "r",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "kohra"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            17,
+            21,
+            28,
+            25
+          ],
+          "tokens": [
+            "d",
+            "h",
+            "o",
+            "l"
+          ],
+          "unknown_count": 0,
+          "word": "dhol"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 2,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            24,
+            22
+          ],
+          "tokens": [
+            "k",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "ki"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            136,
+            39
+          ],
+          "tokens": [
+            "te",
+            "z"
+          ],
+          "unknown_count": 0,
+          "word": "tez"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            14,
+            14,
+            36,
+            14,
+            39
+          ],
+          "tokens": [
+            "a",
+            "a",
+            "w",
+            "a",
+            "z"
+          ],
+          "unknown_count": 0,
+          "word": "aawaz"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            32,
+            97
+          ],
+          "tokens": [
+            "s",
+            "un"
+          ],
+          "unknown_count": 0,
+          "word": "sun"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            24,
+            59
+          ],
+          "tokens": [
+            "k",
+            "ar"
+          ],
+          "unknown_count": 0,
+          "word": "kar"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.2,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            71,
+            21,
+            28,
+            33,
+            14
+          ],
+          "tokens": [
+            "ch",
+            "h",
+            "o",
+            "t",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "chhota"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            15,
+            14,
+            71,
+            14
+          ],
+          "tokens": [
+            "b",
+            "a",
+            "ch",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "bacha"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            17,
+            14,
+            34,
+            17
+          ],
+          "tokens": [
+            "d",
+            "a",
+            "u",
+            "d"
+          ],
+          "unknown_count": 0,
+          "word": "daud"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            14,
+            88,
+            14
+          ],
+          "tokens": [
+            "a",
+            "ay",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "aaya"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            15,
+            102,
+            14,
+            22
+          ],
+          "tokens": [
+            "b",
+            "ha",
+            "a",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "bhaai"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 2,
+          "chars_per_token": 2.0,
+          "fragmented": false,
+          "token_count": 1,
+          "token_ids": [
+            111
+          ],
+          "tokens": [
+            "ne"
+          ],
+          "unknown_count": 0,
+          "word": "ne"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            15,
+            102,
+            59,
+            22
+          ],
+          "tokens": [
+            "b",
+            "ha",
+            "ar",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "bhaari"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            15,
+            213,
+            150
+          ],
+          "tokens": [
+            "b",
+            "ak",
+            "sa"
+          ],
+          "unknown_count": 0,
+          "word": "baksa"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            34,
+            40,
+            88,
+            14
+          ],
+          "tokens": [
+            "u",
+            "th",
+            "ay",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "uthaya"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.2,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            15,
+            14,
+            14,
+            21,
+            59
+          ],
+          "tokens": [
+            "b",
+            "a",
+            "a",
+            "h",
+            "ar"
+          ],
+          "unknown_count": 0,
+          "word": "baahar"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.75,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            15,
+            59,
+            122,
+            126
+          ],
+          "tokens": [
+            "b",
+            "ar",
+            "am",
+            "de"
+          ],
+          "unknown_count": 0,
+          "word": "baramde"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            29,
+            21,
+            56
+          ],
+          "tokens": [
+            "p",
+            "h",
+            "al"
+          ],
+          "unknown_count": 0,
+          "word": "phal"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            36,
+            56,
+            18
+          ],
+          "tokens": [
+            "w",
+            "al",
+            "e"
+          ],
+          "unknown_count": 0,
+          "word": "wale"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            124,
+            18,
+            64
+          ],
+          "tokens": [
+            "pe",
+            "e",
+            "le"
+          ],
+          "unknown_count": 0,
+          "word": "peele"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            14,
+            122
+          ],
+          "tokens": [
+            "a",
+            "am"
+          ],
+          "unknown_count": 0,
+          "word": "aam"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            33,
+            14,
+            14,
+            39,
+            18
+          ],
+          "tokens": [
+            "t",
+            "a",
+            "a",
+            "z",
+            "e"
+          ],
+          "unknown_count": 0,
+          "word": "taaze"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            29,
+            21,
+            28,
+            28,
+            25
+          ],
+          "tokens": [
+            "p",
+            "h",
+            "o",
+            "o",
+            "l"
+          ],
+          "unknown_count": 0,
+          "word": "phool"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            51,
+            24,
+            101
+          ],
+          "tokens": [
+            "to",
+            "k",
+            "ri"
+          ],
+          "unknown_count": 0,
+          "word": "tokri"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            150,
+            23,
+            88,
+            18
+          ],
+          "tokens": [
+            "sa",
+            "j",
+            "ay",
+            "e"
+          ],
+          "unknown_count": 0,
+          "word": "sajaye"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            17,
+            62,
+            138
+          ],
+          "tokens": [
+            "d",
+            "he",
+            "ere"
+          ],
+          "unknown_count": 0,
+          "word": "dheere"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            71,
+            56,
+            28
+          ],
+          "tokens": [
+            "ch",
+            "al",
+            "o"
+          ],
+          "unknown_count": 0,
+          "word": "chalo"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            17,
+            21,
+            28,
+            161
+          ],
+          "tokens": [
+            "d",
+            "h",
+            "o",
+            "op"
+          ],
+          "unknown_count": 0,
+          "word": "dhoop"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            17,
+            21,
+            28,
+            28,
+            25
+          ],
+          "tokens": [
+            "d",
+            "h",
+            "o",
+            "o",
+            "l"
+          ],
+          "unknown_count": 0,
+          "word": "dhool"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.4,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            14,
+            43,
+            24,
+            21,
+            47
+          ],
+          "tokens": [
+            "a",
+            "an",
+            "k",
+            "h",
+            "on"
+          ],
+          "unknown_count": 0,
+          "word": "aankhon"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 2,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            23,
+            14
+          ],
+          "tokens": [
+            "j",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "ja"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            31,
+            14,
+            21,
+            22
+          ],
+          "tokens": [
+            "r",
+            "a",
+            "h",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "rahi"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            24,
+            102,
+            43,
+            14
+          ],
+          "tokens": [
+            "k",
+            "ha",
+            "an",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "khaana"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            24,
+            102,
+            43,
+            18
+          ],
+          "tokens": [
+            "k",
+            "ha",
+            "an",
+            "e"
+          ],
+          "unknown_count": 0,
+          "word": "khaane"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            15,
+            14,
+            68
+          ],
+          "tokens": [
+            "b",
+            "a",
+            "ad"
+          ],
+          "unknown_count": 0,
+          "word": "baad"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            24,
+            62,
+            33
+          ],
+          "tokens": [
+            "k",
+            "he",
+            "t"
+          ],
+          "unknown_count": 0,
+          "word": "khet"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            24,
+            59,
+            111
+          ],
+          "tokens": [
+            "k",
+            "ar",
+            "ne"
+          ],
+          "unknown_count": 0,
+          "word": "karne"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            32,
+            109
+          ],
+          "tokens": [
+            "s",
+            "ab"
+          ],
+          "unknown_count": 0,
+          "word": "sab"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            24,
+            54,
+            43
+          ],
+          "tokens": [
+            "k",
+            "is",
+            "an"
+          ],
+          "unknown_count": 0,
+          "word": "kisan"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            27,
+            22,
+            24,
+            64
+          ],
+          "tokens": [
+            "n",
+            "i",
+            "k",
+            "le"
+          ],
+          "unknown_count": 0,
+          "word": "nikle"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            17,
+            41
+          ],
+          "tokens": [
+            "d",
+            "in"
+          ],
+          "unknown_count": 0,
+          "word": "din"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            15,
+            21,
+            59
+          ],
+          "tokens": [
+            "b",
+            "h",
+            "ar"
+          ],
+          "unknown_count": 0,
+          "word": "bhar"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            71,
+            56,
+            111
+          ],
+          "tokens": [
+            "ch",
+            "al",
+            "ne"
+          ],
+          "unknown_count": 0,
+          "word": "chalne"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            126,
+            50
+          ],
+          "tokens": [
+            "de",
+            "en"
+          ],
+          "unknown_count": 0,
+          "word": "deen"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            17,
+            34,
+            24,
+            21,
+            22
+          ],
+          "tokens": [
+            "d",
+            "u",
+            "k",
+            "h",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "dukhi"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            38,
+            48,
+            101
+          ],
+          "tokens": [
+            "y",
+            "at",
+            "ri"
+          ],
+          "unknown_count": 0,
+          "word": "yatri"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            27,
+            68,
+            22
+          ],
+          "tokens": [
+            "n",
+            "ad",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "nadi"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            24,
+            41,
+            127
+          ],
+          "tokens": [
+            "k",
+            "in",
+            "are"
+          ],
+          "unknown_count": 0,
+          "word": "kinare"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.2,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            15,
+            14,
+            22,
+            40,
+            14
+          ],
+          "tokens": [
+            "b",
+            "a",
+            "i",
+            "th",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "baitha"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            51,
+            33,
+            14
+          ],
+          "tokens": [
+            "to",
+            "t",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "tota"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            29,
+            49
+          ],
+          "tokens": [
+            "p",
+            "ed"
+          ],
+          "unknown_count": 0,
+          "word": "ped"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            17,
+            14,
+            56,
+            22
+          ],
+          "tokens": [
+            "d",
+            "a",
+            "al",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "daali"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            80,
+            18,
+            40,
+            14
+          ],
+          "tokens": [
+            "me",
+            "e",
+            "th",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "meetha"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            122,
+            89,
+            207
+          ],
+          "tokens": [
+            "am",
+            "ro",
+            "od"
+          ],
+          "unknown_count": 0,
+          "word": "amrood"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            24,
+            96,
+            59
+          ],
+          "tokens": [
+            "k",
+            "ut",
+            "ar"
+          ],
+          "unknown_count": 0,
+          "word": "kutar"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            31,
+            14,
+            102
+          ],
+          "tokens": [
+            "r",
+            "a",
+            "ha"
+          ],
+          "unknown_count": 0,
+          "word": "raha"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            40,
+            14
+          ],
+          "tokens": [
+            "th",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "tha"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            14,
+            14,
+            23
+          ],
+          "tokens": [
+            "a",
+            "a",
+            "j"
+          ],
+          "unknown_count": 0,
+          "word": "aaj"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            26,
+            14,
+            142,
+            122
+          ],
+          "tokens": [
+            "m",
+            "a",
+            "us",
+            "am"
+          ],
+          "unknown_count": 0,
+          "word": "mausam"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            15,
+            14,
+            21,
+            96
+          ],
+          "tokens": [
+            "b",
+            "a",
+            "h",
+            "ut"
+          ],
+          "unknown_count": 0,
+          "word": "bahut"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            133,
+            21,
+            43,
+            14
+          ],
+          "tokens": [
+            "su",
+            "h",
+            "an",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "suhana"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            32,
+            102,
+            122
+          ],
+          "tokens": [
+            "s",
+            "ha",
+            "am"
+          ],
+          "unknown_count": 0,
+          "word": "shaam"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 2,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            24,
+            28
+          ],
+          "tokens": [
+            "k",
+            "o"
+          ],
+          "unknown_count": 0,
+          "word": "ko"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            15,
+            14,
+            143
+          ],
+          "tokens": [
+            "b",
+            "a",
+            "ag"
+          ],
+          "unknown_count": 0,
+          "word": "baag"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.75,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            82,
+            28,
+            65,
+            111
+          ],
+          "tokens": [
+            "gh",
+            "o",
+            "om",
+            "ne"
+          ],
+          "unknown_count": 0,
+          "word": "ghoomne"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            71,
+            56,
+            136
+          ],
+          "tokens": [
+            "ch",
+            "al",
+            "te"
+          ],
+          "unknown_count": 0,
+          "word": "chalte"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            102,
+            41
+          ],
+          "tokens": [
+            "ha",
+            "in"
+          ],
+          "unknown_count": 0,
+          "word": "hain"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            133,
+            15,
+            14,
+            21
+          ],
+          "tokens": [
+            "su",
+            "b",
+            "a",
+            "h"
+          ],
+          "unknown_count": 0,
+          "word": "subah"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            23,
+            56,
+            17,
+            22
+          ],
+          "tokens": [
+            "j",
+            "al",
+            "d",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "jaldi"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            34,
+            40
+          ],
+          "tokens": [
+            "u",
+            "th"
+          ],
+          "unknown_count": 0,
+          "word": "uth"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            71,
+            14,
+            22
+          ],
+          "tokens": [
+            "ch",
+            "a",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "chai"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            124,
+            50,
+            14
+          ],
+          "tokens": [
+            "pe",
+            "en",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "peena"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            213,
+            21,
+            15,
+            59
+          ],
+          "tokens": [
+            "ak",
+            "h",
+            "b",
+            "ar"
+          ],
+          "unknown_count": 0,
+          "word": "akhbar"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.2,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            29,
+            68,
+            21,
+            27,
+            14
+          ],
+          "tokens": [
+            "p",
+            "ad",
+            "h",
+            "n",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "padhna"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            26,
+            44,
+            22
+          ],
+          "tokens": [
+            "m",
+            "er",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "meri"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            14,
+            68,
+            48
+          ],
+          "tokens": [
+            "a",
+            "ad",
+            "at"
+          ],
+          "unknown_count": 0,
+          "word": "aadat"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            24,
+            38,
+            14
+          ],
+          "tokens": [
+            "k",
+            "y",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "kya"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            33,
+            231,
+            111
+          ],
+          "tokens": [
+            "t",
+            "um",
+            "ne"
+          ],
+          "unknown_count": 0,
+          "word": "tumne"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            27,
+            88,
+            22
+          ],
+          "tokens": [
+            "n",
+            "ay",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "nayi"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            24,
+            60,
+            14,
+            109
+          ],
+          "tokens": [
+            "k",
+            "it",
+            "a",
+            "ab"
+          ],
+          "unknown_count": 0,
+          "word": "kitaab"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            29,
+            68,
+            21,
+            22
+          ],
+          "tokens": [
+            "p",
+            "ad",
+            "h",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "padhi"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 2,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            23,
+            28
+          ],
+          "tokens": [
+            "j",
+            "o"
+          ],
+          "unknown_count": 0,
+          "word": "jo"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.4,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            29,
+            22,
+            71,
+            21,
+            64
+          ],
+          "tokens": [
+            "p",
+            "i",
+            "ch",
+            "h",
+            "le"
+          ],
+          "unknown_count": 0,
+          "word": "pichhle"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            102,
+            19,
+            136
+          ],
+          "tokens": [
+            "ha",
+            "f",
+            "te"
+          ],
+          "unknown_count": 0,
+          "word": "hafte"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 10,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            29,
+            163,
+            213,
+            56,
+            88
+          ],
+          "tokens": [
+            "p",
+            "ust",
+            "ak",
+            "al",
+            "ay"
+          ],
+          "unknown_count": 0,
+          "word": "pustakalay"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            14,
+            88,
+            22
+          ],
+          "tokens": [
+            "a",
+            "ay",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "aayi"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            40,
+            22
+          ],
+          "tokens": [
+            "th",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "thi"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 2,
+          "chars_per_token": 2.0,
+          "fragmented": false,
+          "token_count": 1,
+          "token_ids": [
+            54
+          ],
+          "tokens": [
+            "is"
+          ],
+          "unknown_count": 0,
+          "word": "is"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            32,
+            102,
+            21,
+            59
+          ],
+          "tokens": [
+            "s",
+            "ha",
+            "h",
+            "ar"
+          ],
+          "unknown_count": 0,
+          "word": "shahar"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.75,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            32,
+            68,
+            93,
+            41
+          ],
+          "tokens": [
+            "s",
+            "ad",
+            "ke",
+            "in"
+          ],
+          "unknown_count": 0,
+          "word": "sadkein"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.4,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            15,
+            14,
+            59,
+            54,
+            21
+          ],
+          "tokens": [
+            "b",
+            "a",
+            "ar",
+            "is",
+            "h"
+          ],
+          "unknown_count": 0,
+          "word": "baarish"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            17,
+            41,
+            47
+          ],
+          "tokens": [
+            "d",
+            "in",
+            "on"
+          ],
+          "unknown_count": 0,
+          "word": "dinon"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            15,
+            151,
+            24,
+            167
+          ],
+          "tokens": [
+            "b",
+            "il",
+            "k",
+            "ul"
+          ],
+          "unknown_count": 0,
+          "word": "bilkul"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            23,
+            14,
+            48,
+            22
+          ],
+          "tokens": [
+            "j",
+            "a",
+            "at",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "jaati"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            26,
+            14,
+            14
+          ],
+          "tokens": [
+            "m",
+            "a",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "maa"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            31,
+            55,
+            28,
+            22
+          ],
+          "tokens": [
+            "r",
+            "as",
+            "o",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "rasoi"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            20,
+            59,
+            26,
+            14
+          ],
+          "tokens": [
+            "g",
+            "ar",
+            "m",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "garma"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            20,
+            59,
+            122
+          ],
+          "tokens": [
+            "g",
+            "ar",
+            "am"
+          ],
+          "unknown_count": 0,
+          "word": "garam"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.75,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            29,
+            59,
+            14,
+            42
+          ],
+          "tokens": [
+            "p",
+            "ar",
+            "a",
+            "the"
+          ],
+          "unknown_count": 0,
+          "word": "parathe"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 2,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            24,
+            14
+          ],
+          "tokens": [
+            "k",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "ka"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            14,
+            71,
+            14,
+            59
+          ],
+          "tokens": [
+            "a",
+            "ch",
+            "a",
+            "ar"
+          ],
+          "unknown_count": 0,
+          "word": "achaar"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            15,
+            43,
+            88,
+            14
+          ],
+          "tokens": [
+            "b",
+            "an",
+            "ay",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "banaya"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            143,
+            59
+          ],
+          "tokens": [
+            "ag",
+            "ar"
+          ],
+          "unknown_count": 0,
+          "word": "agar"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            26,
+            22,
+            64
+          ],
+          "tokens": [
+            "m",
+            "i",
+            "le"
+          ],
+          "unknown_count": 0,
+          "word": "mile"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 2,
+          "chars_per_token": 2.0,
+          "fragmented": false,
+          "token_count": 1,
+          "token_ids": [
+            51
+          ],
+          "tokens": [
+            "to"
+          ],
+          "unknown_count": 0,
+          "word": "to"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.1666666666666667,
+          "fragmented": true,
+          "token_count": 6,
+          "token_ids": [
+            31,
+            14,
+            35,
+            22,
+            36,
+            59
+          ],
+          "tokens": [
+            "r",
+            "a",
+            "v",
+            "i",
+            "w",
+            "ar"
+          ],
+          "unknown_count": 0,
+          "word": "raviwar"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            21,
+            231
+          ],
+          "tokens": [
+            "h",
+            "um"
+          ],
+          "unknown_count": 0,
+          "word": "hum"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            26,
+            151
+          ],
+          "tokens": [
+            "m",
+            "il"
+          ],
+          "unknown_count": 0,
+          "word": "mil"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            27,
+            48,
+            213
+          ],
+          "tokens": [
+            "n",
+            "at",
+            "ak"
+          ],
+          "unknown_count": 0,
+          "word": "natak"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            126,
+            24,
+            21,
+            111
+          ],
+          "tokens": [
+            "de",
+            "k",
+            "h",
+            "ne"
+          ],
+          "unknown_count": 0,
+          "word": "dekhne"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 8,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            71,
+            56,
+            50,
+            112
+          ],
+          "tokens": [
+            "ch",
+            "al",
+            "en",
+            "ge"
+          ],
+          "unknown_count": 0,
+          "word": "chalenge"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            142,
+            111
+          ],
+          "tokens": [
+            "us",
+            "ne"
+          ],
+          "unknown_count": 0,
+          "word": "usne"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            155,
+            27,
+            22
+          ],
+          "tokens": [
+            "ap",
+            "n",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "apni"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            80,
+            21,
+            27,
+            48
+          ],
+          "tokens": [
+            "me",
+            "h",
+            "n",
+            "at"
+          ],
+          "unknown_count": 0,
+          "word": "mehnat"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            25,
+            143,
+            43
+          ],
+          "tokens": [
+            "l",
+            "ag",
+            "an"
+          ],
+          "unknown_count": 0,
+          "word": "lagan"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 2,
+          "chars_per_token": 2.0,
+          "fragmented": false,
+          "token_count": 1,
+          "token_ids": [
+            66
+          ],
+          "tokens": [
+            "se"
+          ],
+          "unknown_count": 0,
+          "word": "se"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 8,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 6,
+          "token_ids": [
+            29,
+            59,
+            22,
+            24,
+            32,
+            102
+          ],
+          "tokens": [
+            "p",
+            "ar",
+            "i",
+            "k",
+            "s",
+            "ha"
+          ],
+          "unknown_count": 0,
+          "word": "pariksha"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            124,
+            21,
+            25,
+            14
+          ],
+          "tokens": [
+            "pe",
+            "h",
+            "l",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "pehla"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            32,
+            40,
+            14,
+            43
+          ],
+          "tokens": [
+            "s",
+            "th",
+            "a",
+            "an"
+          ],
+          "unknown_count": 0,
+          "word": "sthaan"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            102,
+            55,
+            151
+          ],
+          "tokens": [
+            "ha",
+            "as",
+            "il"
+          ],
+          "unknown_count": 0,
+          "word": "haasil"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            24,
+            22,
+            38,
+            14
+          ],
+          "tokens": [
+            "k",
+            "i",
+            "y",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "kiya"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.2,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            15,
+            14,
+            39,
+            14,
+            59
+          ],
+          "tokens": [
+            "b",
+            "a",
+            "z",
+            "a",
+            "ar"
+          ],
+          "unknown_count": 0,
+          "word": "bazaar"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            33,
+            14,
+            14,
+            39,
+            22
+          ],
+          "tokens": [
+            "t",
+            "a",
+            "a",
+            "z",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "taazi"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 8,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 6,
+          "token_ids": [
+            32,
+            109,
+            39,
+            22,
+            38,
+            43
+          ],
+          "tokens": [
+            "s",
+            "ab",
+            "z",
+            "i",
+            "y",
+            "an"
+          ],
+          "unknown_count": 0,
+          "word": "sabziyan"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 2,
+          "chars_per_token": 2.0,
+          "fragmented": false,
+          "token_count": 1,
+          "token_ids": [
+            134
+          ],
+          "tokens": [
+            "do"
+          ],
+          "unknown_count": 0,
+          "word": "do"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            24,
+            22,
+            99
+          ],
+          "tokens": [
+            "k",
+            "i",
+            "lo"
+          ],
+          "unknown_count": 0,
+          "word": "kilo"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            32,
+            159,
+            46
+          ],
+          "tokens": [
+            "s",
+            "ant",
+            "re"
+          ],
+          "unknown_count": 0,
+          "word": "santre"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 2,
+          "chars_per_token": 2.0,
+          "fragmented": false,
+          "token_count": 1,
+          "token_ids": [
+            64
+          ],
+          "tokens": [
+            "le"
+          ],
+          "unknown_count": 0,
+          "word": "le"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            14,
+            43,
+            14
+          ],
+          "tokens": [
+            "a",
+            "an",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "aana"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            26,
+            48
+          ],
+          "tokens": [
+            "m",
+            "at"
+          ],
+          "unknown_count": 0,
+          "word": "mat"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 7,
+          "token_ids": [
+            15,
+            21,
+            28,
+            28,
+            25,
+            27,
+            14
+          ],
+          "tokens": [
+            "b",
+            "h",
+            "o",
+            "o",
+            "l",
+            "n",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "bhoolna"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.4,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            15,
+            14,
+            71,
+            29,
+            43
+          ],
+          "tokens": [
+            "b",
+            "a",
+            "ch",
+            "p",
+            "an"
+          ],
+          "unknown_count": 0,
+          "word": "bachpan"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.4,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            38,
+            14,
+            68,
+            18,
+            41
+          ],
+          "tokens": [
+            "y",
+            "a",
+            "ad",
+            "e",
+            "in"
+          ],
+          "unknown_count": 0,
+          "word": "yaadein"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.75,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            102,
+            26,
+            61,
+            102
+          ],
+          "tokens": [
+            "ha",
+            "m",
+            "es",
+            "ha"
+          ],
+          "unknown_count": 0,
+          "word": "hamesha"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            17,
+            151
+          ],
+          "tokens": [
+            "d",
+            "il"
+          ],
+          "unknown_count": 0,
+          "word": "dil"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            24,
+            127,
+            18,
+            15
+          ],
+          "tokens": [
+            "k",
+            "are",
+            "e",
+            "b"
+          ],
+          "unknown_count": 0,
+          "word": "kareeb"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            46,
+            21,
+            78
+          ],
+          "tokens": [
+            "re",
+            "h",
+            "ti"
+          ],
+          "unknown_count": 0,
+          "word": "rehti"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.4,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            26,
+            142,
+            24,
+            14,
+            43
+          ],
+          "tokens": [
+            "m",
+            "us",
+            "k",
+            "a",
+            "an"
+          ],
+          "unknown_count": 0,
+          "word": "muskaan"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            25,
+            14,
+            48,
+            22
+          ],
+          "tokens": [
+            "l",
+            "a",
+            "at",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "laati"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.75,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            29,
+            14,
+            116,
+            47
+          ],
+          "tokens": [
+            "p",
+            "a",
+            "had",
+            "on"
+          ],
+          "unknown_count": 0,
+          "word": "pahadon"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            32,
+            121,
+            14,
+            23
+          ],
+          "tokens": [
+            "s",
+            "ur",
+            "a",
+            "j"
+          ],
+          "unknown_count": 0,
+          "word": "suraj"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            17,
+            21,
+            56,
+            111
+          ],
+          "tokens": [
+            "d",
+            "h",
+            "al",
+            "ne"
+          ],
+          "unknown_count": 0,
+          "word": "dhalne"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            40,
+            53,
+            22
+          ],
+          "tokens": [
+            "th",
+            "and",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "thandi"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            102,
+            36,
+            14
+          ],
+          "tokens": [
+            "ha",
+            "w",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "hawa"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            25,
+            143,
+            78
+          ],
+          "tokens": [
+            "l",
+            "ag",
+            "ti"
+          ],
+          "unknown_count": 0,
+          "word": "lagti"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            174,
+            126
+          ],
+          "tokens": [
+            "co",
+            "de"
+          ],
+          "unknown_count": 0,
+          "word": "code"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            46,
+            35,
+            236,
+            36
+          ],
+          "tokens": [
+            "re",
+            "v",
+            "ie",
+            "w"
+          ],
+          "unknown_count": 0,
+          "word": "review"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            21,
+            231,
+            111
+          ],
+          "tokens": [
+            "h",
+            "um",
+            "ne"
+          ],
+          "unknown_count": 0,
+          "word": "humne"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            19,
+            22,
+            37
+          ],
+          "tokens": [
+            "f",
+            "i",
+            "x"
+          ],
+          "unknown_count": 0,
+          "word": "fix"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            26,
+            137
+          ],
+          "tokens": [
+            "m",
+            "ain"
+          ],
+          "unknown_count": 0,
+          "word": "main"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            243,
+            43,
+            71
+          ],
+          "tokens": [
+            "br",
+            "an",
+            "ch"
+          ],
+          "unknown_count": 0,
+          "word": "branch"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            26,
+            44,
+            112
+          ],
+          "tokens": [
+            "m",
+            "er",
+            "ge"
+          ],
+          "unknown_count": 0,
+          "word": "merge"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            17,
+            22,
+            38,
+            14
+          ],
+          "tokens": [
+            "d",
+            "i",
+            "y",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "diya"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            58,
+            19,
+            91,
+            18
+          ],
+          "tokens": [
+            "of",
+            "f",
+            "ic",
+            "e"
+          ],
+          "unknown_count": 0,
+          "word": "office"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            66,
+            49,
+            102
+          ],
+          "tokens": [
+            "se",
+            "ed",
+            "ha"
+          ],
+          "unknown_count": 0,
+          "word": "seedha"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.4,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            14,
+            98,
+            29,
+            57,
+            33
+          ],
+          "tokens": [
+            "a",
+            "ir",
+            "p",
+            "or",
+            "t"
+          ],
+          "unknown_count": 0,
+          "word": "airport"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            75,
+            220
+          ],
+          "tokens": [
+            "li",
+            "ye"
+          ],
+          "unknown_count": 0,
+          "word": "liye"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            27,
+            22,
+            24,
+            56
+          ],
+          "tokens": [
+            "n",
+            "i",
+            "k",
+            "al"
+          ],
+          "unknown_count": 0,
+          "word": "nikal"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.2,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            23,
+            14,
+            97,
+            20,
+            14
+          ],
+          "tokens": [
+            "j",
+            "a",
+            "un",
+            "g",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "jaunga"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            32,
+            44,
+            90
+          ],
+          "tokens": [
+            "s",
+            "er",
+            "ver"
+          ],
+          "unknown_count": 0,
+          "word": "server"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            16,
+            31,
+            55,
+            21
+          ],
+          "tokens": [
+            "c",
+            "r",
+            "as",
+            "h"
+          ],
+          "unknown_count": 0,
+          "word": "crash"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            21,
+            110
+          ],
+          "tokens": [
+            "h",
+            "one"
+          ],
+          "unknown_count": 0,
+          "word": "hone"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            33,
+            121,
+            159
+          ],
+          "tokens": [
+            "t",
+            "ur",
+            "ant"
+          ],
+          "unknown_count": 0,
+          "word": "turant"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            44,
+            31,
+            57
+          ],
+          "tokens": [
+            "er",
+            "r",
+            "or"
+          ],
+          "unknown_count": 0,
+          "word": "error"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            99,
+            20
+          ],
+          "tokens": [
+            "lo",
+            "g"
+          ],
+          "unknown_count": 0,
+          "word": "log"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            16,
+            62,
+            197
+          ],
+          "tokens": [
+            "c",
+            "he",
+            "ck"
+          ],
+          "unknown_count": 0,
+          "word": "check"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.4,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            39,
+            59,
+            28,
+            57,
+            22
+          ],
+          "tokens": [
+            "z",
+            "ar",
+            "o",
+            "or",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "zaroori"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.75,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            100,
+            18,
+            24,
+            204
+          ],
+          "tokens": [
+            "we",
+            "e",
+            "k",
+            "end"
+          ],
+          "unknown_count": 0,
+          "word": "weekend"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            24,
+            14,
+            14,
+            19,
+            22
+          ],
+          "tokens": [
+            "k",
+            "a",
+            "a",
+            "f",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "kaafi"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            27,
+            88,
+            18
+          ],
+          "tokens": [
+            "n",
+            "ay",
+            "e"
+          ],
+          "unknown_count": 0,
+          "word": "naye"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            183,
+            132
+          ],
+          "tokens": [
+            "ca",
+            "fe"
+          ],
+          "unknown_count": 0,
+          "word": "cafe"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            243,
+            97,
+            71
+          ],
+          "tokens": [
+            "br",
+            "un",
+            "ch"
+          ],
+          "unknown_count": 0,
+          "word": "brunch"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            14,
+            186
+          ],
+          "tokens": [
+            "a",
+            "ate"
+          ],
+          "unknown_count": 0,
+          "word": "aate"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 2,
+          "chars_per_token": 2.0,
+          "fragmented": false,
+          "token_count": 1,
+          "token_ids": [
+            62
+          ],
+          "tokens": [
+            "he"
+          ],
+          "unknown_count": 0,
+          "word": "he"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 2,
+          "chars_per_token": 2.0,
+          "fragmented": false,
+          "token_count": 1,
+          "token_ids": [
+            125
+          ],
+          "tokens": [
+            "my"
+          ],
+          "unknown_count": 0,
+          "word": "my"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            28,
+            79,
+            218
+          ],
+          "tokens": [
+            "o",
+            "ld",
+            "est"
+          ],
+          "unknown_count": 0,
+          "word": "oldest"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.75,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            174,
+            25,
+            64,
+            112
+          ],
+          "tokens": [
+            "co",
+            "l",
+            "le",
+            "ge"
+          ],
+          "unknown_count": 0,
+          "word": "college"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            29,
+            56
+          ],
+          "tokens": [
+            "p",
+            "al"
+          ],
+          "unknown_count": 0,
+          "word": "pal"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            17,
+            47,
+            28
+          ],
+          "tokens": [
+            "d",
+            "on",
+            "o"
+          ],
+          "unknown_count": 0,
+          "word": "dono"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            150,
+            14,
+            40
+          ],
+          "tokens": [
+            "sa",
+            "a",
+            "th"
+          ],
+          "unknown_count": 0,
+          "word": "saath"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            21,
+            28,
+            63,
+            249
+          ],
+          "tokens": [
+            "h",
+            "o",
+            "st",
+            "el"
+          ],
+          "unknown_count": 0,
+          "word": "hostel"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            46,
+            21,
+            136
+          ],
+          "tokens": [
+            "re",
+            "h",
+            "te"
+          ],
+          "unknown_count": 0,
+          "word": "rehte"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 3.0,
+          "fragmented": false,
+          "token_count": 1,
+          "token_ids": [
+            42
+          ],
+          "tokens": [
+            "the"
+          ],
+          "unknown_count": 0,
+          "word": "the"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 2,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            18,
+            24
+          ],
+          "tokens": [
+            "e",
+            "k"
+          ],
+          "unknown_count": 0,
+          "word": "ek"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            31,
+            34,
+            24,
+            28
+          ],
+          "tokens": [
+            "r",
+            "u",
+            "k",
+            "o"
+          ],
+          "unknown_count": 0,
+          "word": "ruko"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            26,
+            34,
+            23,
+            62
+          ],
+          "tokens": [
+            "m",
+            "u",
+            "j",
+            "he"
+          ],
+          "unknown_count": 0,
+          "word": "mujhe"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            155,
+            27,
+            14
+          ],
+          "tokens": [
+            "ap",
+            "n",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "apna"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            25,
+            155,
+            51,
+            29
+          ],
+          "tokens": [
+            "l",
+            "ap",
+            "to",
+            "p"
+          ],
+          "unknown_count": 0,
+          "word": "laptop"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.75,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            71,
+            59,
+            20,
+            44
+          ],
+          "tokens": [
+            "ch",
+            "ar",
+            "g",
+            "er"
+          ],
+          "unknown_count": 0,
+          "word": "charger"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 8,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            95,
+            136,
+            165,
+            166
+          ],
+          "tokens": [
+            "no",
+            "te",
+            "bo",
+            "ok"
+          ],
+          "unknown_count": 0,
+          "word": "notebook"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            15,
+            143
+          ],
+          "tokens": [
+            "b",
+            "ag"
+          ],
+          "unknown_count": 0,
+          "word": "bag"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            31,
+            213,
+            21,
+            111
+          ],
+          "tokens": [
+            "r",
+            "ak",
+            "h",
+            "ne"
+          ],
+          "unknown_count": 0,
+          "word": "rakhne"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.75,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            15,
+            56,
+            135,
+            38
+          ],
+          "tokens": [
+            "b",
+            "al",
+            "con",
+            "y"
+          ],
+          "unknown_count": 0,
+          "word": "balcony"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            109,
+            21,
+            22
+          ],
+          "tokens": [
+            "ab",
+            "h",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "abhi"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            66,
+            33
+          ],
+          "tokens": [
+            "se",
+            "t"
+          ],
+          "unknown_count": 0,
+          "word": "set"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            36,
+            56,
+            14
+          ],
+          "tokens": [
+            "w",
+            "al",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "wala"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            35,
+            236,
+            36
+          ],
+          "tokens": [
+            "v",
+            "ie",
+            "w"
+          ],
+          "unknown_count": 0,
+          "word": "view"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.75,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            122,
+            14,
+            39,
+            52
+          ],
+          "tokens": [
+            "am",
+            "a",
+            "z",
+            "ing"
+          ],
+          "unknown_count": 0,
+          "word": "amazing"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            25,
+            143
+          ],
+          "tokens": [
+            "l",
+            "ag"
+          ],
+          "unknown_count": 0,
+          "word": "lag"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            59,
+            46
+          ],
+          "tokens": [
+            "ar",
+            "re"
+          ],
+          "unknown_count": 0,
+          "word": "arre"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            38,
+            14,
+            59
+          ],
+          "tokens": [
+            "y",
+            "a",
+            "ar"
+          ],
+          "unknown_count": 0,
+          "word": "yaar"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            124,
+            21,
+            64
+          ],
+          "tokens": [
+            "pe",
+            "h",
+            "le"
+          ],
+          "unknown_count": 0,
+          "word": "pehle"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            139,
+            57,
+            22
+          ],
+          "tokens": [
+            "po",
+            "or",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "poori"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            15,
+            14,
+            48
+          ],
+          "tokens": [
+            "b",
+            "a",
+            "at"
+          ],
+          "unknown_count": 0,
+          "word": "baat"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            142,
+            93
+          ],
+          "tokens": [
+            "us",
+            "ke"
+          ],
+          "unknown_count": 0,
+          "word": "uske"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            19,
+            41,
+            56
+          ],
+          "tokens": [
+            "f",
+            "in",
+            "al"
+          ],
+          "unknown_count": 0,
+          "word": "final"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 8,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            126,
+            16,
+            54,
+            107
+          ],
+          "tokens": [
+            "de",
+            "c",
+            "is",
+            "ion"
+          ],
+          "unknown_count": 0,
+          "word": "decision"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            25,
+            50,
+            14
+          ],
+          "tokens": [
+            "l",
+            "en",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "lena"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.4,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            144,
+            14,
+            19,
+            19,
+            91
+          ],
+          "tokens": [
+            "tr",
+            "a",
+            "f",
+            "f",
+            "ic"
+          ],
+          "unknown_count": 0,
+          "word": "traffic"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            60,
+            27,
+            14
+          ],
+          "tokens": [
+            "it",
+            "n",
+            "a"
+          ],
+          "unknown_count": 0,
+          "word": "itna"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.25,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            62,
+            14,
+            35,
+            38
+          ],
+          "tokens": [
+            "he",
+            "a",
+            "v",
+            "y"
+          ],
+          "unknown_count": 0,
+          "word": "heavy"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 9,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 6,
+          "token_ids": [
+            29,
+            14,
+            21,
+            97,
+            71,
+            136
+          ],
+          "tokens": [
+            "p",
+            "a",
+            "h",
+            "un",
+            "ch",
+            "te"
+          ],
+          "unknown_count": 0,
+          "word": "pahunchte"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 8,
+          "chars_per_token": 2.6666666666666665,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            165,
+            177,
+            52
+          ],
+          "tokens": [
+            "bo",
+            "ard",
+            "ing"
+          ],
+          "unknown_count": 0,
+          "word": "boarding"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            56,
+            115,
+            63
+          ],
+          "tokens": [
+            "al",
+            "mo",
+            "st"
+          ],
+          "unknown_count": 0,
+          "word": "almost"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            16,
+            99,
+            66
+          ],
+          "tokens": [
+            "c",
+            "lo",
+            "se"
+          ],
+          "unknown_count": 0,
+          "word": "close"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 2,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            21,
+            28
+          ],
+          "tokens": [
+            "h",
+            "o"
+          ],
+          "unknown_count": 0,
+          "word": "ho"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            20,
+            88,
+            22
+          ],
+          "tokens": [
+            "g",
+            "ay",
+            "i"
+          ],
+          "unknown_count": 0,
+          "word": "gayi"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 8,
+          "chars_per_token": 1.6,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            178,
+            88,
+            25,
+            54,
+            33
+          ],
+          "tokens": [
+            "pl",
+            "ay",
+            "l",
+            "is",
+            "t"
+          ],
+          "unknown_count": 0,
+          "word": "playlist"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            32,
+            102,
+            46
+          ],
+          "tokens": [
+            "s",
+            "ha",
+            "re"
+          ],
+          "unknown_count": 0,
+          "word": "share"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            36,
+            28,
+            21
+          ],
+          "tokens": [
+            "w",
+            "o",
+            "h"
+          ],
+          "unknown_count": 0,
+          "word": "woh"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            17,
+            101,
+            76
+          ],
+          "tokens": [
+            "d",
+            "ri",
+            "ve"
+          ],
+          "unknown_count": 0,
+          "word": "drive"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            78,
+            80
+          ],
+          "tokens": [
+            "ti",
+            "me"
+          ],
+          "unknown_count": 0,
+          "word": "time"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 7,
+          "chars_per_token": 1.75,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            205,
+            132,
+            16,
+            33
+          ],
+          "tokens": [
+            "per",
+            "fe",
+            "c",
+            "t"
+          ],
+          "unknown_count": 0,
+          "word": "perfect"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            35,
+            22,
+            67
+          ],
+          "tokens": [
+            "v",
+            "i",
+            "be"
+          ],
+          "unknown_count": 0,
+          "word": "vibe"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 2,
+          "chars_per_token": 2.0,
+          "fragmented": false,
+          "token_count": 1,
+          "token_ids": [
+            126
+          ],
+          "tokens": [
+            "de"
+          ],
+          "unknown_count": 0,
+          "word": "de"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 12,
+          "chars_per_token": 3.0,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            29,
+            175,
+            86,
+            158
+          ],
+          "tokens": [
+            "p",
+            "res",
+            "ent",
+            "ation"
+          ],
+          "unknown_count": 0,
+          "word": "presentation"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            32,
+            75,
+            17,
+            61
+          ],
+          "tokens": [
+            "s",
+            "li",
+            "d",
+            "es"
+          ],
+          "unknown_count": 0,
+          "word": "slides"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            46,
+            68,
+            38
+          ],
+          "tokens": [
+            "re",
+            "ad",
+            "y"
+          ],
+          "unknown_count": 0,
+          "word": "ready"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            15,
+            55
+          ],
+          "tokens": [
+            "b",
+            "as"
+          ],
+          "unknown_count": 0,
+          "word": "bas"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            15,
+            14,
+            59
+          ],
+          "tokens": [
+            "b",
+            "a",
+            "ar"
+          ],
+          "unknown_count": 0,
+          "word": "baar"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            19,
+            47,
+            33
+          ],
+          "tokens": [
+            "f",
+            "on",
+            "t"
+          ],
+          "unknown_count": 0,
+          "word": "font"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            212,
+            39,
+            18
+          ],
+          "tokens": [
+            "si",
+            "z",
+            "e"
+          ],
+          "unknown_count": 0,
+          "word": "size"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            71,
+            59,
+            192
+          ],
+          "tokens": [
+            "ch",
+            "ar",
+            "ts"
+          ],
+          "unknown_count": 0,
+          "word": "charts"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            17,
+            45,
+            15,
+            64
+          ],
+          "tokens": [
+            "d",
+            "ou",
+            "b",
+            "le"
+          ],
+          "unknown_count": 0,
+          "word": "double"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            64,
+            136
+          ],
+          "tokens": [
+            "le",
+            "te"
+          ],
+          "unknown_count": 0,
+          "word": "lete"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 10,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            46,
+            63,
+            14,
+            121,
+            159
+          ],
+          "tokens": [
+            "re",
+            "st",
+            "a",
+            "ur",
+            "ant"
+          ],
+          "unknown_count": 0,
+          "word": "restaurant"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            19,
+            151,
+            114
+          ],
+          "tokens": [
+            "f",
+            "il",
+            "ter"
+          ],
+          "unknown_count": 0,
+          "word": "filter"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 4,
+          "token_ids": [
+            16,
+            58,
+            132,
+            18
+          ],
+          "tokens": [
+            "c",
+            "of",
+            "fe",
+            "e"
+          ],
+          "unknown_count": 0,
+          "word": "coffee"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 6,
+          "chars_per_token": 1.2,
+          "fragmented": true,
+          "token_count": 5,
+          "token_ids": [
+            16,
+            31,
+            54,
+            29,
+            38
+          ],
+          "tokens": [
+            "c",
+            "r",
+            "is",
+            "p",
+            "y"
+          ],
+          "unknown_count": 0,
+          "word": "crispy"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            134,
+            150
+          ],
+          "tokens": [
+            "do",
+            "sa"
+          ],
+          "unknown_count": 0,
+          "word": "dosa"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 3,
+          "chars_per_token": 1.5,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            144,
+            38
+          ],
+          "tokens": [
+            "tr",
+            "y"
+          ],
+          "unknown_count": 0,
+          "word": "try"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 1.3333333333333333,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            24,
+            59,
+            28
+          ],
+          "tokens": [
+            "k",
+            "ar",
+            "o"
+          ],
+          "unknown_count": 0,
+          "word": "karo"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 4,
+          "chars_per_token": 2.0,
+          "fragmented": true,
+          "token_count": 2,
+          "token_ids": [
+            150,
+            71
+          ],
+          "tokens": [
+            "sa",
+            "ch"
+          ],
+          "unknown_count": 0,
+          "word": "sach"
+        },
+        {
+          "byte_token_count": 0,
+          "char_count": 5,
+          "chars_per_token": 1.6666666666666667,
+          "fragmented": true,
+          "token_count": 3,
+          "token_ids": [
+            33,
+            55,
+            210
+          ],
+          "tokens": [
+            "t",
+            "as",
+            "ty"
+          ],
+          "unknown_count": 0,
+          "word": "tasty"
+        }
+      ],
+      "subword_fragmentation_rate": 0.9595588235294118,
+      "total_chars": 1326,
+      "total_tokens": 893,
+      "unknown_token_rate": 0.0,
+      "word_count": 272
+    },
+    "tokenizer_path": "/home/users/ntu/veer001/phonocode_frozen/chatterbox_base/tokenizer.json",
+    "unk_token": "[UNK]",
+    "vocab_size": 704
+  },
+  "cache_path": "/scratch/users/ntu/veer001/phonocode/runs/stage0_probe_t3/t3/t3_probe_cache.npz",
+  "checksum_after": "e061083de2cbf29de4d79392b35cf5fc170670ce6aa88b2bc5d7a141a254fb53",
+  "checksum_before": "e061083de2cbf29de4d79392b35cf5fc170670ce6aa88b2bc5d7a141a254fb53",
+  "contrast_pairs": [
+    {
+      "id": "default_contrast_0",
+      "layers": [
+        {
+          "attn_diff_l2": 0.9243351280176179,
+          "attn_pair_cosine": 0.7712439587164535,
+          "block_aligned_diff_l2": 1.1982517152208334,
+          "block_diff_l2": 1.001856891297352,
+          "block_pair_cosine": 0.8205333441342103,
+          "ffn_diff_l2": 0.41375339799305927,
+          "ffn_pair_cosine": 0.79199129904869,
+          "layer_index": 0
+        },
+        {
+          "attn_diff_l2": 0.6702338694299437,
+          "attn_pair_cosine": 0.8091348236614592,
+          "block_aligned_diff_l2": 1.3149989982342438,
+          "block_diff_l2": 1.0781613599962745,
+          "block_pair_cosine": 0.834517363060697,
+          "ffn_diff_l2": 0.33569029106689785,
+          "ffn_pair_cosine": 0.6515280278325992,
+          "layer_index": 1
+        },
+        {
+          "attn_diff_l2": 0.8033271350467257,
+          "attn_pair_cosine": 0.9088511562391623,
+          "block_aligned_diff_l2": 3.47033074801523,
+          "block_diff_l2": 3.3257557207388606,
+          "block_pair_cosine": 0.9534158033211518,
+          "ffn_diff_l2": 2.7250522879654,
+          "ffn_pair_cosine": 0.9923275047252603,
+          "layer_index": 2
+        },
+        {
+          "attn_diff_l2": 0.3301718522552258,
+          "attn_pair_cosine": 0.8665687327689937,
+          "block_aligned_diff_l2": 725.3236699988901,
+          "block_diff_l2": 725.3224425685892,
+          "block_pair_cosine": 0.9999966040718775,
+          "ffn_diff_l2": 723.7246250637293,
+          "ffn_pair_cosine": 0.99999903422258,
+          "layer_index": 3
+        },
+        {
+          "attn_diff_l2": 0.5602892744539046,
+          "attn_pair_cosine": 0.1994358845621416,
+          "block_aligned_diff_l2": 726.1761474239271,
+          "block_diff_l2": 726.1748287987747,
+          "block_pair_cosine": 0.9999963247017072,
+          "ffn_diff_l2": 0.863258825449192,
+          "ffn_pair_cosine": 0.9991090342990335,
+          "layer_index": 4
+        },
+        {
+          "attn_diff_l2": 0.5631123117046233,
+          "attn_pair_cosine": 0.018111220354290688,
+          "block_aligned_diff_l2": 726.3555296574615,
+          "block_diff_l2": 726.3540397089768,
+          "block_pair_cosine": 0.9999958038659637,
+          "ffn_diff_l2": 0.24109597572513888,
+          "ffn_pair_cosine": 0.8447624224577087,
+          "layer_index": 5
+        },
+        {
+          "attn_diff_l2": 0.8907401595306655,
+          "attn_pair_cosine": 0.08642146950407929,
+          "block_aligned_diff_l2": 726.3666764922676,
+          "block_diff_l2": 726.3649172018033,
+          "block_pair_cosine": 0.9999944672042951,
+          "ffn_diff_l2": 0.19082953229817862,
+          "ffn_pair_cosine": 0.8695458013542198,
+          "layer_index": 6
+        },
+        {
+          "attn_diff_l2": 0.7423212592920619,
+          "attn_pair_cosine": -0.08879129292273868,
+          "block_aligned_diff_l2": 726.4112873385415,
+          "block_diff_l2": 726.4091587570489,
+          "block_pair_cosine": 0.9999933921589432,
+          "ffn_diff_l2": 0.2383121923392656,
+          "ffn_pair_cosine": 0.7596545984381394,
+          "layer_index": 7
+        },
+        {
+          "attn_diff_l2": 0.8726510482139462,
+          "attn_pair_cosine": -0.21908075427594756,
+          "block_aligned_diff_l2": 726.489193838267,
+          "block_diff_l2": 726.4865886898566,
+          "block_pair_cosine": 0.9999913807846461,
+          "ffn_diff_l2": 0.3030283611624127,
+          "ffn_pair_cosine": 0.5452982041374481,
+          "layer_index": 8
+        },
+        {
+          "attn_diff_l2": 0.7840241947123245,
+          "attn_pair_cosine": 0.06574127944971808,
+          "block_aligned_diff_l2": 726.5328833288792,
+          "block_diff_l2": 726.5299218786422,
+          "block_pair_cosine": 0.9999903414853645,
+          "ffn_diff_l2": 0.2802596549309615,
+          "ffn_pair_cosine": 0.8278259960401739,
+          "layer_index": 9
+        },
+        {
+          "attn_diff_l2": 0.8648849383351797,
+          "attn_pair_cosine": -0.06824118722453587,
+          "block_aligned_diff_l2": 726.6019964813638,
+          "block_diff_l2": 726.5983849184457,
+          "block_pair_cosine": 0.9999881839046353,
+          "ffn_diff_l2": 0.26641317453133334,
+          "ffn_pair_cosine": 0.887356464973804,
+          "layer_index": 10
+        },
+        {
+          "attn_diff_l2": 0.8846729191511395,
+          "attn_pair_cosine": 0.11631608464335859,
+          "block_aligned_diff_l2": 726.6482098919063,
+          "block_diff_l2": 726.6440315305321,
+          "block_pair_cosine": 0.9999864072764015,
+          "ffn_diff_l2": 0.3083860468146856,
+          "ffn_pair_cosine": 0.8905043740656705,
+          "layer_index": 11
+        },
+        {
+          "attn_diff_l2": 0.9856374631845367,
+          "attn_pair_cosine": 0.00959976073973362,
+          "block_aligned_diff_l2": 726.6198198739966,
+          "block_diff_l2": 726.6146199711596,
+          "block_pair_cosine": 0.99998305963238,
+          "ffn_diff_l2": 0.2954401019329851,
+          "ffn_pair_cosine": 0.8124048511880557,
+          "layer_index": 12
+        },
+        {
+          "attn_diff_l2": 1.2866138070639197,
+          "attn_pair_cosine": 0.043184917413783185,
+          "block_aligned_diff_l2": 726.5624960505334,
+          "block_diff_l2": 726.5563194411263,
+          "block_pair_cosine": 0.9999786381230569,
+          "ffn_diff_l2": 0.36778184409057696,
+          "ffn_pair_cosine": 0.7956018844059218,
+          "layer_index": 13
+        },
+        {
+          "attn_diff_l2": 1.1613537961196487,
+          "attn_pair_cosine": -0.03965198612832917,
+          "block_aligned_diff_l2": 726.5502937362728,
+          "block_diff_l2": 726.5429290949204,
+          "block_pair_cosine": 0.9999748646334756,
+          "ffn_diff_l2": 0.38633197557284027,
+          "ffn_pair_cosine": 0.7935241829143392,
+          "layer_index": 14
+        },
+        {
+          "attn_diff_l2": 1.2522084656054249,
+          "attn_pair_cosine": 0.06532497083867461,
+          "block_aligned_diff_l2": 726.5708756123408,
+          "block_diff_l2": 726.5624074930053,
+          "block_pair_cosine": 0.9999697796096787,
+          "ffn_diff_l2": 0.3973673660106435,
+          "ffn_pair_cosine": 0.849192038490522,
+          "layer_index": 15
+        },
+        {
+          "attn_diff_l2": 1.1784556063479208,
+          "attn_pair_cosine": 0.0710614385597965,
+          "block_aligned_diff_l2": 726.581067894999,
+          "block_diff_l2": 726.5715048641376,
+          "block_pair_cosine": 0.9999663094979185,
+          "ffn_diff_l2": 0.45165769442312215,
+          "ffn_pair_cosine": 0.866639406692998,
+          "layer_index": 16
+        },
+        {
+          "attn_diff_l2": 1.377579026802253,
+          "attn_pair_cosine": 0.029285197599064772,
+          "block_aligned_diff_l2": 726.5446718457288,
+          "block_diff_l2": 726.5336894411183,
+          "block_pair_cosine": 0.999960523910039,
+          "ffn_diff_l2": 0.5049737704675398,
+          "ffn_pair_cosine": 0.8723873981252652,
+          "layer_index": 17
+        },
+        {
+          "attn_diff_l2": 1.1565383180365643,
+          "attn_pair_cosine": 0.07050419490678962,
+          "block_aligned_diff_l2": 726.5136662179931,
+          "block_diff_l2": 726.5010307265126,
+          "block_pair_cosine": 0.9999555033356134,
+          "ffn_diff_l2": 0.5637889600817632,
+          "ffn_pair_cosine": 0.9102182493197052,
+          "layer_index": 18
+        },
+        {
+          "attn_diff_l2": 1.1503160735609805,
+          "attn_pair_cosine": 0.18873229714692288,
+          "block_aligned_diff_l2": 726.527235348001,
+          "block_diff_l2": 726.5131026925551,
+          "block_pair_cosine": 0.9999513393727181,
+          "ffn_diff_l2": 0.5793531594837433,
+          "ffn_pair_cosine": 0.9242653574546732,
+          "layer_index": 19
+        },
+        {
+          "attn_diff_l2": 1.4925651955131183,
+          "attn_pair_cosine": 0.058239439701291036,
+          "block_aligned_diff_l2": 726.5548855872582,
+          "block_diff_l2": 726.5386092614415,
+          "block_pair_cosine": 0.9999451833570717,
+          "ffn_diff_l2": 0.698896148688027,
+          "ffn_pair_cosine": 0.9140169812847945,
+          "layer_index": 20
+        },
+        {
+          "attn_diff_l2": 1.6476815845615178,
+          "attn_pair_cosine": 0.1455664640961,
+          "block_aligned_diff_l2": 726.5216281781695,
+          "block_diff_l2": 726.5025057570524,
+          "block_pair_cosine": 0.9999340488495193,
+          "ffn_diff_l2": 0.8335708557946447,
+          "ffn_pair_cosine": 0.9638997641984992,
+          "layer_index": 21
+        },
+        {
+          "attn_diff_l2": 1.361602742772627,
+          "attn_pair_cosine": 0.3052347353470944,
+          "block_aligned_diff_l2": 726.5008506125362,
+          "block_diff_l2": 726.4789132050589,
+          "block_pair_cosine": 0.9999257289527703,
+          "ffn_diff_l2": 0.8136139905118576,
+          "ffn_pair_cosine": 0.9337417153160401,
+          "layer_index": 22
+        },
+        {
+          "attn_diff_l2": 1.6595948301943866,
+          "attn_pair_cosine": 0.282389863123146,
+          "block_aligned_diff_l2": 726.5049896959906,
+          "block_diff_l2": 726.4807041465666,
+          "block_pair_cosine": 0.9999131901264987,
+          "ffn_diff_l2": 0.8117941570096974,
+          "ffn_pair_cosine": 0.927433191032429,
+          "layer_index": 23
+        },
+        {
+          "attn_diff_l2": 1.7320430559176088,
+          "attn_pair_cosine": 0.3569100214044646,
+          "block_aligned_diff_l2": 726.4447341969953,
+          "block_diff_l2": 726.4177858910974,
+          "block_pair_cosine": 0.9999018242753804,
+          "ffn_diff_l2": 0.9963722859383126,
+          "ffn_pair_cosine": 0.8976533902592072,
+          "layer_index": 24
+        },
+        {
+          "attn_diff_l2": 2.8607031609496008,
+          "attn_pair_cosine": 0.023563743352792675,
+          "block_aligned_diff_l2": 726.412330349431,
+          "block_diff_l2": 726.3814650901812,
+          "block_pair_cosine": 0.9998833316773094,
+          "ffn_diff_l2": 1.1568848666005163,
+          "ffn_pair_cosine": 0.8582617265379789,
+          "layer_index": 25
+        },
+        {
+          "attn_diff_l2": 2.6360349060771324,
+          "attn_pair_cosine": 0.2013231184787456,
+          "block_aligned_diff_l2": 726.4479914131714,
+          "block_diff_l2": 726.4126924591625,
+          "block_pair_cosine": 0.9998681590178425,
+          "ffn_diff_l2": 1.2979627738423756,
+          "ffn_pair_cosine": 0.8526492563455726,
+          "layer_index": 26
+        },
+        {
+          "attn_diff_l2": 2.3096777561842017,
+          "attn_pair_cosine": 0.5672773513681962,
+          "block_aligned_diff_l2": 726.3696543579257,
+          "block_diff_l2": 726.3285561650483,
+          "block_pair_cosine": 0.9998456957772758,
+          "ffn_diff_l2": 1.677362069182834,
+          "ffn_pair_cosine": 0.9058138008828012,
+          "layer_index": 27
+        },
+        {
+          "attn_diff_l2": 3.781248077830675,
+          "attn_pair_cosine": 0.11343813461475076,
+          "block_aligned_diff_l2": 726.4379434625952,
+          "block_diff_l2": 726.3914264918271,
+          "block_pair_cosine": 0.9998175217976938,
+          "ffn_diff_l2": 1.8688501531936117,
+          "ffn_pair_cosine": 0.8187366541848905,
+          "layer_index": 28
+        },
+        {
+          "attn_diff_l2": 4.183113927794015,
+          "attn_pair_cosine": 0.2196682505183398,
+          "block_aligned_diff_l2": 726.8920765733719,
+          "block_diff_l2": 726.8384238715227,
+          "block_pair_cosine": 0.9997567222060095,
+          "ffn_diff_l2": 2.8591093738248827,
+          "ffn_pair_cosine": 0.864580331282703,
+          "layer_index": 29
+        }
+      ],
+      "len_a": 4,
+      "len_b": 4
+    }
+  ],
+  "embedding_layer": {
+    "dtype": "torch.float32",
+    "frobenius_norm": 1.7919379959250363,
+    "name": "tfmr.embed_tokens",
+    "shape": [
+      8,
+      1024
+    ]
+  },
+  "inference_mode": true,
+  "layers": [
+    {
+      "attn_ffn_cosine": 0.18272013394033404,
+      "attn_l2_norm": 1.537658485781286,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 1.9894300011586348,
+      "block_name": "tfmr.layers.0",
+      "contrast_attn_cosine": 0.7712439587164535,
+      "contrast_attn_diff_l2": 0.9243351280176179,
+      "contrast_block_aligned_diff_l2": 1.1982517152208334,
+      "contrast_block_cosine": 0.8205333441342103,
+      "contrast_block_diff_l2": 1.001856891297352,
+      "contrast_ffn_cosine": 0.79199129904869,
+      "contrast_ffn_diff_l2": 0.41375339799305927,
+      "ffn_l2_norm": 0.7497558085774259,
+      "ffn_submodule": "mlp",
+      "layer_index": 0
+    },
+    {
+      "attn_ffn_cosine": -0.10453829203867518,
+      "attn_l2_norm": 1.1738509358998164,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 2.2101543866951907,
+      "block_name": "tfmr.layers.1",
+      "contrast_attn_cosine": 0.8091348236614592,
+      "contrast_attn_diff_l2": 0.6702338694299437,
+      "contrast_block_aligned_diff_l2": 1.3149989982342438,
+      "contrast_block_cosine": 0.834517363060697,
+      "contrast_block_diff_l2": 1.0781613599962745,
+      "contrast_ffn_cosine": 0.6515280278325992,
+      "contrast_ffn_diff_l2": 0.33569029106689785,
+      "ffn_l2_norm": 0.5465573469457318,
+      "ffn_submodule": "mlp",
+      "layer_index": 1
+    },
+    {
+      "attn_ffn_cosine": 0.5795371121313113,
+      "attn_l2_norm": 1.7159357564382,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 5.590742304533356,
+      "block_name": "tfmr.layers.2",
+      "contrast_attn_cosine": 0.9088511562391623,
+      "contrast_attn_diff_l2": 0.8033271350467257,
+      "contrast_block_aligned_diff_l2": 3.47033074801523,
+      "contrast_block_cosine": 0.9534158033211518,
+      "contrast_block_diff_l2": 3.3257557207388606,
+      "contrast_ffn_cosine": 0.9923275047252603,
+      "contrast_ffn_diff_l2": 2.7250522879654,
+      "ffn_l2_norm": 4.365058532949561,
+      "ffn_submodule": "mlp",
+      "layer_index": 2
+    },
+    {
+      "attn_ffn_cosine": -0.16036175305146783,
+      "attn_l2_norm": 0.6822796568516769,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 854.401473644808,
+      "block_name": "tfmr.layers.3",
+      "contrast_attn_cosine": 0.8665687327689937,
+      "contrast_attn_diff_l2": 0.3301718522552258,
+      "contrast_block_aligned_diff_l2": 725.3236699988901,
+      "contrast_block_cosine": 0.9999966040718775,
+      "contrast_block_diff_l2": 725.3224425685892,
+      "contrast_ffn_cosine": 0.99999903422258,
+      "contrast_ffn_diff_l2": 723.7246250637293,
+      "ffn_l2_norm": 851.5536195496843,
+      "ffn_submodule": "mlp",
+      "layer_index": 3
+    },
+    {
+      "attn_ffn_cosine": 0.02722866361515569,
+      "attn_l2_norm": 0.4305311767312189,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 856.8793193053741,
+      "block_name": "tfmr.layers.4",
+      "contrast_attn_cosine": 0.1994358845621416,
+      "contrast_attn_diff_l2": 0.5602892744539046,
+      "contrast_block_aligned_diff_l2": 726.1761474239271,
+      "contrast_block_cosine": 0.9999963247017072,
+      "contrast_block_diff_l2": 726.1748287987747,
+      "contrast_ffn_cosine": 0.9991090342990335,
+      "contrast_ffn_diff_l2": 0.863258825449192,
+      "ffn_l2_norm": 2.584196228315068,
+      "ffn_submodule": "mlp",
+      "layer_index": 4
+    },
+    {
+      "attn_ffn_cosine": 0.09472169392547847,
+      "attn_l2_norm": 0.4419355693144663,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 857.1751229922565,
+      "block_name": "tfmr.layers.5",
+      "contrast_attn_cosine": 0.018111220354290688,
+      "contrast_attn_diff_l2": 0.5631123117046233,
+      "contrast_block_aligned_diff_l2": 726.3555296574615,
+      "contrast_block_cosine": 0.9999958038659637,
+      "contrast_block_diff_l2": 726.3540397089768,
+      "contrast_ffn_cosine": 0.8447624224577087,
+      "contrast_ffn_diff_l2": 0.24109597572513888,
+      "ffn_l2_norm": 0.4118241173589934,
+      "ffn_submodule": "mlp",
+      "layer_index": 5
+    },
+    {
+      "attn_ffn_cosine": 0.09781739249546026,
+      "attn_l2_norm": 0.5829548052688001,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 857.2747526923031,
+      "block_name": "tfmr.layers.6",
+      "contrast_attn_cosine": 0.08642146950407929,
+      "contrast_attn_diff_l2": 0.8907401595306655,
+      "contrast_block_aligned_diff_l2": 726.3666764922676,
+      "contrast_block_cosine": 0.9999944672042951,
+      "contrast_block_diff_l2": 726.3649172018033,
+      "contrast_ffn_cosine": 0.8695458013542198,
+      "contrast_ffn_diff_l2": 0.19082953229817862,
+      "ffn_l2_norm": 0.41908826959212075,
+      "ffn_submodule": "mlp",
+      "layer_index": 6
+    },
+    {
+      "attn_ffn_cosine": 0.027718136856013837,
+      "attn_l2_norm": 0.5213579623694479,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 857.3695826836753,
+      "block_name": "tfmr.layers.7",
+      "contrast_attn_cosine": -0.08879129292273868,
+      "contrast_attn_diff_l2": 0.7423212592920619,
+      "contrast_block_aligned_diff_l2": 726.4112873385415,
+      "contrast_block_cosine": 0.9999933921589432,
+      "contrast_block_diff_l2": 726.4091587570489,
+      "contrast_ffn_cosine": 0.7596545984381394,
+      "contrast_ffn_diff_l2": 0.2383121923392656,
+      "ffn_l2_norm": 0.41744755626891117,
+      "ffn_submodule": "mlp",
+      "layer_index": 7
+    },
+    {
+      "attn_ffn_cosine": -0.02656867712828745,
+      "attn_l2_norm": 0.5915552925479755,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 857.4337743164326,
+      "block_name": "tfmr.layers.8",
+      "contrast_attn_cosine": -0.21908075427594756,
+      "contrast_attn_diff_l2": 0.8726510482139462,
+      "contrast_block_aligned_diff_l2": 726.489193838267,
+      "contrast_block_cosine": 0.9999913807846461,
+      "contrast_block_diff_l2": 726.4865886898566,
+      "contrast_ffn_cosine": 0.5452982041374481,
+      "contrast_ffn_diff_l2": 0.3030283611624127,
+      "ffn_l2_norm": 0.3908894398771644,
+      "ffn_submodule": "mlp",
+      "layer_index": 8
+    },
+    {
+      "attn_ffn_cosine": 0.027262414905235302,
+      "attn_l2_norm": 0.5422937065144,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 857.5083039134802,
+      "block_name": "tfmr.layers.9",
+      "contrast_attn_cosine": 0.06574127944971808,
+      "contrast_attn_diff_l2": 0.7840241947123245,
+      "contrast_block_aligned_diff_l2": 726.5328833288792,
+      "contrast_block_cosine": 0.9999903414853645,
+      "contrast_block_diff_l2": 726.5299218786422,
+      "contrast_ffn_cosine": 0.8278259960401739,
+      "contrast_ffn_diff_l2": 0.2802596549309615,
+      "ffn_l2_norm": 0.5553867714875499,
+      "ffn_submodule": "mlp",
+      "layer_index": 9
+    },
+    {
+      "attn_ffn_cosine": -0.06413352134805939,
+      "attn_l2_norm": 0.6562814172339277,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 857.6214134947417,
+      "block_name": "tfmr.layers.10",
+      "contrast_attn_cosine": -0.06824118722453587,
+      "contrast_attn_diff_l2": 0.8648849383351797,
+      "contrast_block_aligned_diff_l2": 726.6019964813638,
+      "contrast_block_cosine": 0.9999881839046353,
+      "contrast_block_diff_l2": 726.5983849184457,
+      "contrast_ffn_cosine": 0.887356464973804,
+      "contrast_ffn_diff_l2": 0.26641317453133334,
+      "ffn_l2_norm": 0.6127200356827152,
+      "ffn_submodule": "mlp",
+      "layer_index": 10
+    },
+    {
+      "attn_ffn_cosine": 0.04125076373484413,
+      "attn_l2_norm": 0.6759927981609334,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 857.7130169372074,
+      "block_name": "tfmr.layers.11",
+      "contrast_attn_cosine": 0.11631608464335859,
+      "contrast_attn_diff_l2": 0.8846729191511395,
+      "contrast_block_aligned_diff_l2": 726.6482098919063,
+      "contrast_block_cosine": 0.9999864072764015,
+      "contrast_block_diff_l2": 726.6440315305321,
+      "contrast_ffn_cosine": 0.8905043740656705,
+      "contrast_ffn_diff_l2": 0.3083860468146856,
+      "ffn_l2_norm": 0.7127101227805941,
+      "ffn_submodule": "mlp",
+      "layer_index": 11
+    },
+    {
+      "attn_ffn_cosine": 0.020034461676907426,
+      "attn_l2_norm": 0.6723060870381095,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 857.7798590758555,
+      "block_name": "tfmr.layers.12",
+      "contrast_attn_cosine": 0.00959976073973362,
+      "contrast_attn_diff_l2": 0.9856374631845367,
+      "contrast_block_aligned_diff_l2": 726.6198198739966,
+      "contrast_block_cosine": 0.99998305963238,
+      "contrast_block_diff_l2": 726.6146199711596,
+      "contrast_ffn_cosine": 0.8124048511880557,
+      "contrast_ffn_diff_l2": 0.2954401019329851,
+      "ffn_l2_norm": 0.5687923946540778,
+      "ffn_submodule": "mlp",
+      "layer_index": 12
+    },
+    {
+      "attn_ffn_cosine": 0.03986623460043392,
+      "attn_l2_norm": 0.8645335385267477,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 857.9394150650232,
+      "block_name": "tfmr.layers.13",
+      "contrast_attn_cosine": 0.043184917413783185,
+      "contrast_attn_diff_l2": 1.2866138070639197,
+      "contrast_block_aligned_diff_l2": 726.5624960505334,
+      "contrast_block_cosine": 0.9999786381230569,
+      "contrast_block_diff_l2": 726.5563194411263,
+      "contrast_ffn_cosine": 0.7956018844059218,
+      "contrast_ffn_diff_l2": 0.36778184409057696,
+      "ffn_l2_norm": 0.6836331973118884,
+      "ffn_submodule": "mlp",
+      "layer_index": 13
+    },
+    {
+      "attn_ffn_cosine": -0.020008284333082788,
+      "attn_l2_norm": 0.7924044301952331,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 857.9965511907913,
+      "block_name": "tfmr.layers.14",
+      "contrast_attn_cosine": -0.03965198612832917,
+      "contrast_attn_diff_l2": 1.1613537961196487,
+      "contrast_block_aligned_diff_l2": 726.5502937362728,
+      "contrast_block_cosine": 0.9999748646334756,
+      "contrast_block_diff_l2": 726.5429290949204,
+      "contrast_ffn_cosine": 0.7935241829143392,
+      "contrast_ffn_diff_l2": 0.38633197557284027,
+      "ffn_l2_norm": 0.7170769176139244,
+      "ffn_submodule": "mlp",
+      "layer_index": 14
+    },
+    {
+      "attn_ffn_cosine": 0.053524919020084875,
+      "attn_l2_norm": 0.8293948240181277,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 858.1219752632172,
+      "block_name": "tfmr.layers.15",
+      "contrast_attn_cosine": 0.06532497083867461,
+      "contrast_attn_diff_l2": 1.2522084656054249,
+      "contrast_block_aligned_diff_l2": 726.5708756123408,
+      "contrast_block_cosine": 0.9999697796096787,
+      "contrast_block_diff_l2": 726.5624074930053,
+      "contrast_ffn_cosine": 0.849192038490522,
+      "contrast_ffn_diff_l2": 0.3973673660106435,
+      "ffn_l2_norm": 0.8286615310995743,
+      "ffn_submodule": "mlp",
+      "layer_index": 15
+    },
+    {
+      "attn_ffn_cosine": 0.020677274900264983,
+      "attn_l2_norm": 0.822444191884953,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 858.2117821085701,
+      "block_name": "tfmr.layers.16",
+      "contrast_attn_cosine": 0.0710614385597965,
+      "contrast_attn_diff_l2": 1.1784556063479208,
+      "contrast_block_aligned_diff_l2": 726.581067894999,
+      "contrast_block_cosine": 0.9999663094979185,
+      "contrast_block_diff_l2": 726.5715048641376,
+      "contrast_ffn_cosine": 0.866639406692998,
+      "contrast_ffn_diff_l2": 0.45165769442312215,
+      "ffn_l2_norm": 0.9760663153504545,
+      "ffn_submodule": "mlp",
+      "layer_index": 16
+    },
+    {
+      "attn_ffn_cosine": 0.008734591398403244,
+      "attn_l2_norm": 0.9602665965529622,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 858.2820464265692,
+      "block_name": "tfmr.layers.17",
+      "contrast_attn_cosine": 0.029285197599064772,
+      "contrast_attn_diff_l2": 1.377579026802253,
+      "contrast_block_aligned_diff_l2": 726.5446718457288,
+      "contrast_block_cosine": 0.999960523910039,
+      "contrast_block_diff_l2": 726.5336894411183,
+      "contrast_ffn_cosine": 0.8723873981252652,
+      "contrast_ffn_diff_l2": 0.5049737704675398,
+      "ffn_l2_norm": 1.1220496557754296,
+      "ffn_submodule": "mlp",
+      "layer_index": 17
+    },
+    {
+      "attn_ffn_cosine": 0.02048836777206201,
+      "attn_l2_norm": 0.8749183660132251,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 858.3560241374819,
+      "block_name": "tfmr.layers.18",
+      "contrast_attn_cosine": 0.07050419490678962,
+      "contrast_attn_diff_l2": 1.1565383180365643,
+      "contrast_block_aligned_diff_l2": 726.5136662179931,
+      "contrast_block_cosine": 0.9999555033356134,
+      "contrast_block_diff_l2": 726.5010307265126,
+      "contrast_ffn_cosine": 0.9102182493197052,
+      "contrast_ffn_diff_l2": 0.5637889600817632,
+      "ffn_l2_norm": 1.3684741150189805,
+      "ffn_submodule": "mlp",
+      "layer_index": 18
+    },
+    {
+      "attn_ffn_cosine": -0.027974685522323038,
+      "attn_l2_norm": 0.9800015740435578,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 858.3905070440517,
+      "block_name": "tfmr.layers.19",
+      "contrast_attn_cosine": 0.18873229714692288,
+      "contrast_attn_diff_l2": 1.1503160735609805,
+      "contrast_block_aligned_diff_l2": 726.527235348001,
+      "contrast_block_cosine": 0.9999513393727181,
+      "contrast_block_diff_l2": 726.5131026925551,
+      "contrast_ffn_cosine": 0.9242653574546732,
+      "contrast_ffn_diff_l2": 0.5793531594837433,
+      "ffn_l2_norm": 1.495817347700902,
+      "ffn_submodule": "mlp",
+      "layer_index": 19
+    },
+    {
+      "attn_ffn_cosine": -0.09756674827413059,
+      "attn_l2_norm": 1.0862658045425888,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 858.3566495528785,
+      "block_name": "tfmr.layers.20",
+      "contrast_attn_cosine": 0.058239439701291036,
+      "contrast_attn_diff_l2": 1.4925651955131183,
+      "contrast_block_aligned_diff_l2": 726.5548855872582,
+      "contrast_block_cosine": 0.9999451833570717,
+      "contrast_block_diff_l2": 726.5386092614415,
+      "contrast_ffn_cosine": 0.9140169812847945,
+      "contrast_ffn_diff_l2": 0.698896148688027,
+      "ffn_l2_norm": 1.7084499790568088,
+      "ffn_submodule": "mlp",
+      "layer_index": 20
+    },
+    {
+      "attn_ffn_cosine": -0.02792176702833894,
+      "attn_l2_norm": 1.1977241637815719,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 858.3518230922936,
+      "block_name": "tfmr.layers.21",
+      "contrast_attn_cosine": 0.1455664640961,
+      "contrast_attn_diff_l2": 1.6476815845615178,
+      "contrast_block_aligned_diff_l2": 726.5216281781695,
+      "contrast_block_cosine": 0.9999340488495193,
+      "contrast_block_diff_l2": 726.5025057570524,
+      "contrast_ffn_cosine": 0.9638997641984992,
+      "contrast_ffn_diff_l2": 0.8335708557946447,
+      "ffn_l2_norm": 2.5482239441615926,
+      "ffn_submodule": "mlp",
+      "layer_index": 21
+    },
+    {
+      "attn_ffn_cosine": -0.11668790464453181,
+      "attn_l2_norm": 1.0785582797109792,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 858.3937300711656,
+      "block_name": "tfmr.layers.22",
+      "contrast_attn_cosine": 0.3052347353470944,
+      "contrast_attn_diff_l2": 1.361602742772627,
+      "contrast_block_aligned_diff_l2": 726.5008506125362,
+      "contrast_block_cosine": 0.9999257289527703,
+      "contrast_block_diff_l2": 726.4789132050589,
+      "contrast_ffn_cosine": 0.9337417153160401,
+      "contrast_ffn_diff_l2": 0.8136139905118576,
+      "ffn_l2_norm": 2.1568689995167736,
+      "ffn_submodule": "mlp",
+      "layer_index": 22
+    },
+    {
+      "attn_ffn_cosine": -0.10209561617929205,
+      "attn_l2_norm": 1.4715150367540855,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 858.4682339795087,
+      "block_name": "tfmr.layers.23",
+      "contrast_attn_cosine": 0.282389863123146,
+      "contrast_attn_diff_l2": 1.6595948301943866,
+      "contrast_block_aligned_diff_l2": 726.5049896959906,
+      "contrast_block_cosine": 0.9999131901264987,
+      "contrast_block_diff_l2": 726.4807041465666,
+      "contrast_ffn_cosine": 0.927433191032429,
+      "contrast_ffn_diff_l2": 0.8117941570096974,
+      "ffn_l2_norm": 2.2174708487036834,
+      "ffn_submodule": "mlp",
+      "layer_index": 23
+    },
+    {
+      "attn_ffn_cosine": -0.05639089595228958,
+      "attn_l2_norm": 1.4585314617468113,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 858.4894431050857,
+      "block_name": "tfmr.layers.24",
+      "contrast_attn_cosine": 0.3569100214044646,
+      "contrast_attn_diff_l2": 1.7320430559176088,
+      "contrast_block_aligned_diff_l2": 726.4447341969953,
+      "contrast_block_cosine": 0.9999018242753804,
+      "contrast_block_diff_l2": 726.4177858910974,
+      "contrast_ffn_cosine": 0.8976533902592072,
+      "contrast_ffn_diff_l2": 0.9963722859383126,
+      "ffn_l2_norm": 2.388529625621659,
+      "ffn_submodule": "mlp",
+      "layer_index": 24
+    },
+    {
+      "attn_ffn_cosine": -0.06348758240283184,
+      "attn_l2_norm": 1.994654445947098,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 858.5124280458945,
+      "block_name": "tfmr.layers.25",
+      "contrast_attn_cosine": 0.023563743352792675,
+      "contrast_attn_diff_l2": 2.8607031609496008,
+      "contrast_block_aligned_diff_l2": 726.412330349431,
+      "contrast_block_cosine": 0.9998833316773094,
+      "contrast_block_diff_l2": 726.3814650901812,
+      "contrast_ffn_cosine": 0.8582617265379789,
+      "contrast_ffn_diff_l2": 1.1568848666005163,
+      "ffn_l2_norm": 2.497732103764643,
+      "ffn_submodule": "mlp",
+      "layer_index": 25
+    },
+    {
+      "attn_ffn_cosine": -0.07521888405194119,
+      "attn_l2_norm": 2.0706734456284424,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 858.5454456033465,
+      "block_name": "tfmr.layers.26",
+      "contrast_attn_cosine": 0.2013231184787456,
+      "contrast_attn_diff_l2": 2.6360349060771324,
+      "contrast_block_aligned_diff_l2": 726.4479914131714,
+      "contrast_block_cosine": 0.9998681590178425,
+      "contrast_block_diff_l2": 726.4126924591625,
+      "contrast_ffn_cosine": 0.8526492563455726,
+      "contrast_ffn_diff_l2": 1.2979627738423756,
+      "ffn_l2_norm": 2.756419893593507,
+      "ffn_submodule": "mlp",
+      "layer_index": 26
+    },
+    {
+      "attn_ffn_cosine": -0.0625205416947576,
+      "attn_l2_norm": 2.310808774041817,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 858.7695098192503,
+      "block_name": "tfmr.layers.27",
+      "contrast_attn_cosine": 0.5672773513681962,
+      "contrast_attn_diff_l2": 2.3096777561842017,
+      "contrast_block_aligned_diff_l2": 726.3696543579257,
+      "contrast_block_cosine": 0.9998456957772758,
+      "contrast_block_diff_l2": 726.3285561650483,
+      "contrast_ffn_cosine": 0.9058138008828012,
+      "contrast_ffn_diff_l2": 1.677362069182834,
+      "ffn_l2_norm": 4.065441525389447,
+      "ffn_submodule": "mlp",
+      "layer_index": 27
+    },
+    {
+      "attn_ffn_cosine": 0.015055606321517584,
+      "attn_l2_norm": 2.708230836481118,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 858.631911560462,
+      "block_name": "tfmr.layers.28",
+      "contrast_attn_cosine": 0.11343813461475076,
+      "contrast_attn_diff_l2": 3.781248077830675,
+      "contrast_block_aligned_diff_l2": 726.4379434625952,
+      "contrast_block_cosine": 0.9998175217976938,
+      "contrast_block_diff_l2": 726.3914264918271,
+      "contrast_ffn_cosine": 0.8187366541848905,
+      "contrast_ffn_diff_l2": 1.8688501531936117,
+      "ffn_l2_norm": 3.637958817055682,
+      "ffn_submodule": "mlp",
+      "layer_index": 28
+    },
+    {
+      "attn_ffn_cosine": 0.04480902759762287,
+      "attn_l2_norm": 3.2515576594045834,
+      "attn_submodule": "self_attn",
+      "block_l2_norm": 859.0978691666432,
+      "block_name": "tfmr.layers.29",
+      "contrast_attn_cosine": 0.2196682505183398,
+      "contrast_attn_diff_l2": 4.183113927794015,
+      "contrast_block_aligned_diff_l2": 726.8920765733719,
+      "contrast_block_cosine": 0.9997567222060095,
+      "contrast_block_diff_l2": 726.8384238715227,
+      "contrast_ffn_cosine": 0.864580331282703,
+      "contrast_ffn_diff_l2": 2.8591093738248827,
+      "ffn_l2_norm": 6.398662512045878,
+      "ffn_submodule": "mlp",
+      "layer_index": 29
+    }
+  ],
+  "num_blocks": 30,
+  "probe": "t3",
+  "read_only": true
+}

@@ -18,7 +18,7 @@ env/
 # Git worktrees
 .worktrees/
 
-# Audio, checkpoints, caches, and run outputs
+# Audio, checkpoints, caches, and heavy run artifacts
 *.wav
 *.flac
 *.mp3
@@ -27,8 +27,9 @@ env/
 *.safetensors
 *.bin
 *.npz
+runs/*/wavs/
+runs/*/*.done.json
 outputs/
-runs/
 logs/
 cache/
 *.log

@@ -11,7 +11,7 @@ Implements:
     ``openai/whisper-large-v3`` (``task="transcribe"`` + silent-translation guard) AND
     ``vasista22/whisper-hindi-large-v2`` scored against ``devanagari_ref``, PLUS LM-free
     CTC acoustic scorers (``facebook/wav2vec2-xlsr-53-espeak-cv-ft`` IPA PER against
-    ``expected_ipa_targets`` and ``ai4bharat/indicwav2vec-hindi`` Devanagari CER against
+    ``expected_ipa_targets`` and ``Harveenchadha/vakyansh-wav2vec2-hindi-him-4200`` Devanagari CER against
     ``devanagari_ref``).
 - Injectable mock transcribers/CTC scorers for offline CPU testing.
 """
@@ -34,7 +34,7 @@ except ImportError:  # pragma: no cover - tested via fallback locally
 WHISPER_LARGE_V3_ID = "openai/whisper-large-v3"
 WHISPER_HINDI_LARGE_V2_ID = "vasista22/whisper-hindi-large-v2"
 CTC_IPA_MODEL_ID = "facebook/wav2vec2-xlsr-53-espeak-cv-ft"
-CTC_HINDI_MODEL_ID = "ai4bharat/indicwav2vec-hindi"
+CTC_HINDI_MODEL_ID = "Harveenchadha/vakyansh-wav2vec2-hindi-him-4200"
 
 ENGLISH_MILESTONES = frozenset({"M1_accent", "R0_us_english_regression"})
 HINDI_HINGLISH_MILESTONES = frozenset(
@@ -500,6 +500,22 @@ class HFWhisperTranscriber:
             self.model_id,
             torch_dtype=dtype,
         ).to(resolved_device)
+        gen_cfg = getattr(self._model, "generation_config", None)
+        if gen_cfg is not None:
+            if getattr(gen_cfg, "forced_decoder_ids", None) is not None:
+                gen_cfg.forced_decoder_ids = None
+            if getattr(gen_cfg, "suppress_tokens", None) == []:
+                gen_cfg.suppress_tokens = None
+            if getattr(gen_cfg, "begin_suppress_tokens", None) == []:
+                gen_cfg.begin_suppress_tokens = None
+        cfg_obj = getattr(self._model, "config", None)
+        if cfg_obj is not None:
+            if getattr(cfg_obj, "forced_decoder_ids", None) is not None:
+                cfg_obj.forced_decoder_ids = None
+            if getattr(cfg_obj, "suppress_tokens", None) == []:
+                cfg_obj.suppress_tokens = None
+            if getattr(cfg_obj, "begin_suppress_tokens", None) == []:
+                cfg_obj.begin_suppress_tokens = None
         self._model.eval()
         self._device = resolved_device
         self._dtype = dtype
@@ -522,9 +538,17 @@ class HFWhisperTranscriber:
             return_tensors="pt",
         )
         input_features = inputs.input_features.to(self._device, dtype=self._dtype)
-        gen_kwargs: dict[str, Any] = {"task": task}
-        if language is not None:
-            gen_kwargs["language"] = language
+        gen_cfg = getattr(self._model, "generation_config", None)
+        supports_lang_kwarg = bool(getattr(gen_cfg, "lang_to_id", None))
+        gen_kwargs: dict[str, Any] = {}
+        if supports_lang_kwarg or gen_cfg is None:
+            gen_kwargs["task"] = task
+            if language is not None:
+                gen_kwargs["language"] = language
+        elif language is not None and hasattr(self._processor, "get_decoder_prompt_ids"):
+            gen_kwargs["forced_decoder_ids"] = self._processor.get_decoder_prompt_ids(
+                language=language, task=task
+            )
         with torch.inference_mode():
             pred_ids = self._model.generate(input_features, **gen_kwargs)
         decoded = self._processor.batch_decode(pred_ids, skip_special_tokens=True)
@@ -549,10 +573,23 @@ class HFCTCScorer:
         if self._model is not None:
             return
         import torch
-        from transformers import AutoModelForCTC, AutoProcessor
+        from transformers import (
+            AutoModelForCTC,
+            AutoProcessor,
+            Wav2Vec2CTCTokenizer,
+            Wav2Vec2FeatureExtractor,
+            Wav2Vec2Processor,
+        )
 
         resolved_device = self.device or ("cuda" if torch.cuda.is_available() else "cpu")
-        self._processor = AutoProcessor.from_pretrained(self.model_id)
+        try:
+            self._processor = AutoProcessor.from_pretrained(
+                self.model_id, do_phonemize=False
+            )
+        except Exception:
+            fe = Wav2Vec2FeatureExtractor.from_pretrained(self.model_id)
+            tok = Wav2Vec2CTCTokenizer.from_pretrained(self.model_id)
+            self._processor = Wav2Vec2Processor(feature_extractor=fe, tokenizer=tok)
         self._model = AutoModelForCTC.from_pretrained(self.model_id).to(resolved_device)
         self._model.eval()
         self._device = resolved_device

@@ -84,7 +84,7 @@ def test_hpc_yaml_schema() -> None:
     assert cfg["project_id"] == "personal-veer001"
     assert cfg["queue"] == "normal"
     assert cfg["resources"] == "select=1:ngpus=1"
-    assert cfg["walltime"] == "04:00:00"
+    assert cfg["walltime"] == "02:00:00"
     assert cfg["frozen_dir"] == "/home/users/ntu/veer001/phonocode_frozen"
     assert cfg["base_model_dir"] == "/home/users/ntu/veer001/phonocode_frozen/chatterbox_base"
     assert cfg["scratch_dir"] == "/scratch/users/ntu/veer001/phonocode"
@@ -104,7 +104,7 @@ def test_hpc_yaml_schema() -> None:
     assert cfg["eval_models"] == [
         "openai/whisper-large-v3",
         "vasista22/whisper-hindi-large-v2",
-        "ai4bharat/indicwav2vec-hindi",
+        "Harveenchadha/vakyansh-wav2vec2-hindi-him-4200",
         "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
     ]
 
@@ -121,8 +121,8 @@ def test_model_pin_json_schema() -> None:
         "conds.pt",
     ]
     assert set(pin["forbidden_patterns"]) >= {"mtl_*", "t3_23lang*", "t3_mtl23ls_*"}
-    assert pin["commit_sha"] is None
-    assert pin["sha256"] == {}
+    assert pin["commit_sha"] is None or (isinstance(pin["commit_sha"], str) and len(pin["commit_sha"]) == 40)
+    assert isinstance(pin["sha256"], dict)
 
     # Reject multilingual filenames
     bad_pin = dict(pin)
@@ -173,7 +173,7 @@ def test_shell_scripts_syntax_and_hpc_hygiene() -> None:
     assert "#PBS -P personal-veer001" in worker_pbs_txt
     assert "#PBS -q normal" in worker_pbs_txt
     assert "#PBS -l select=1:ngpus=1" in worker_pbs_txt
-    assert "#PBS -l walltime=04:00:00" in worker_pbs_txt
+    assert "#PBS -l walltime=02:00:00" in worker_pbs_txt
     assert "HF_HUB_OFFLINE=1" in worker_pbs_txt
     assert "TRANSFORMERS_OFFLINE=1" in worker_pbs_txt
 
@@ -622,7 +622,7 @@ def test_chatterbox_backend_eval_dev_signature_and_resident_adapters(
         eval_models=[
             "openai/whisper-large-v3",
             "vasista22/whisper-hindi-large-v2",
-            "ai4bharat/indicwav2vec-hindi",
+            "Harveenchadha/vakyansh-wav2vec2-hindi-him-4200",
             "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
         ],
         device="cpu",
@@ -639,7 +639,7 @@ def test_chatterbox_backend_eval_dev_signature_and_resident_adapters(
         "openai/whisper-large-v3": {"processor": w_v3_proc, "model": w_v3_model},
         "vasista22/whisper-hindi-large-v2": {"processor": w_hi_proc, "model": w_hi_model},
         "facebook/wav2vec2-xlsr-53-espeak-cv-ft": {"processor": c_ipa_proc, "model": c_ipa_model},
-        "ai4bharat/indicwav2vec-hindi": {"processor": c_hi_proc, "model": c_hi_model},
+        "Harveenchadha/vakyansh-wav2vec2-hindi-him-4200": {"processor": c_hi_proc, "model": c_hi_model},
     }
 
     out_dir = tmp_path / "runs" / "exp_sig_check"

@@ -35,6 +35,7 @@ FORBIDDEN_MULTILINGUAL_PATTERNS: Final[tuple[str, ...]] = (
     "mtl_",
     "t3_23lang",
     "t3_mtl23ls",
+    "s3gen_v3",
     "grapheme_mtl",
     "multilingual",
 )

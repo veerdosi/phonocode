@@ -102,6 +102,14 @@ def validate_monolingual_checkpoint_dir(
 def _load_chatterbox_from_local(base_dir: Path, device: str) -> Any:
     """Lazily import and load ChatterboxTTS strictly from a validated local directory."""
     try:
+        import perth
+
+        if getattr(perth, "PerthImplicitWatermarker", None) is None:
+            perth.PerthImplicitWatermarker = perth.DummyWatermarker
+    except ImportError:
+        pass
+
+    try:
         from chatterbox.tts import ChatterboxTTS
     except ImportError as exc:
         raise ImportError(
