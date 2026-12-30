@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Git worktrees
+.worktrees/
+
+# Audio, checkpoints, caches, and run outputs
+*.wav
+*.flac
+*.mp3
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.npz
+outputs/
+runs/
+logs/
+cache/
+*.log
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Strict boundary: never track any held-out data
+*heldout*
