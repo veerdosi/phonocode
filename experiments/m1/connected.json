@@ -1,0 +1,14 @@
+{
+  "operation": "trace",
+  "target": "m1",
+  "lines": {
+    "liquid": "Drink water from a bottle while visiting the city.",
+    "count": "Thirty, forty, fifty, sixty, seventy, eighty, ninety.",
+    "carry": "The little girl is writing a letter to her daughter.",
+    "noise": "Black cats picked fresh fruit and sweet peaches.",
+    "reader": "Read the paper and take a train to the main station.",
+    "slow": "We drove home on a local road in the cold.",
+    "names": "Anita and Deepak are travelling to Mumbai tomorrow.",
+    "time": "We should get there at about a quarter to ten."
+  }
+}
