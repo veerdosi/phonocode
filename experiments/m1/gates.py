@@ -13,6 +13,16 @@ def main(backend, payload, out):
     for name in ("m1_trace_aligned","m1_vowels","m1_connected"):
         examples.update(json.loads((ROOT/"runs"/name/"trace.json").read_text()))
     keys = ["weak","strong","cluster","link","liquid","count","face","dress","ay","goat","oh","noise","reader","slow"]
+    # First closing frames by ear, phone neighbors, and the LPC trajectory.
+    closing = {
+        "ay": (8, 9, 22, 23, 36, 37, 48, 49, 71, 81, 89),
+        "oh": (11,12,13,23,24,25,26,27,45,46,52,65,66),
+        "face": (6,7,21,22,32,33,42,57,58,68,69,81,82,94),
+        "goat": (4,5,20,21,36,37,53,54,61,68,69),
+        "reader": (11,12,25,26,33,42,50), "slow": (8,12,21,29,30)
+    } if payload.get("closing") else {}
+    if closing:
+        keys = ["face","dress","ay","ee","goat","oh","oo","thought","noise","reader","slow"]
     labels = []
     activations = defaultdict(list)
     residual = []
@@ -48,15 +58,22 @@ def main(backend, payload, out):
         residual.append(torch.stack(values["h"][:n]))
         phones = {f//2:p for f,p in example["phones"]}
         for j,t in enumerate(example["tokens"]):
-            labels.append((key,j,phones.get(j,""),t))
+            p = phones.get(j,"")
+            if j in closing.get(key,()):
+                p = "E" if key in ("ay","face","reader") else "O"
+            labels.append((key,j,p,t))
         print("gate probe",key,n,flush=True)
 
     result = {}
     for target, keys_train, positive in [
         ("tap", ["weak","link"], {"ɾ"}), ("face",["face","ay"],{"eɪ"}),
         ("goat",["goat","oh"],{"oʊ"}), ("stop",["strong","cluster"],{"t"})]:
+        if closing:
+            if target not in ("face","goat"):
+                continue
+            positive = {"E" if target=="face" else "O"}
         foreground = [i for i,(k,j,p,t) in enumerate(labels) if k in keys_train and p in positive]
-        context = [i for i,(k,j,p,t) in enumerate(labels) if k in keys_train+["strong","cluster","dress","noise"] and p not in positive]
+        context = [i for i,(k,j,p,t) in enumerate(labels) if k in keys_train+["strong","cluster","dress","noise","ee","oo","thought"] and p not in positive]
         scores = []
         for layer, pieces in activations.items():
             x = torch.cat(pieces)

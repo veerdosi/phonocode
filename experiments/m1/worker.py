@@ -7,7 +7,28 @@ ROOT = Path("/scratch/users/ntu/veer001/phonocode")
 
 def run(backend, payload, out):
     operation = payload["operation"]
-    if operation not in {"gates", "timing", "trajectory", "trial", "lens", "trace", "build", "diagnose", "acoustic", "check"}:
+    if operation not in {
+        "acoustic",
+        "build",
+        "check",
+        "comparison",
+        "condition",
+        "diagnose",
+        "directions",
+        "flow_axis",
+        "flow_features",
+        "gates",
+        "identity",
+        "measure",
+        "native",
+        "lens",
+        "text_basis",
+        "text_units",
+        "timing",
+        "trace",
+        "trajectory",
+        "trial",
+    }:
         raise ValueError(operation)
     fn = runpy.run_module("experiments.m1." + operation)["main"]
     return fn(backend, payload, out)

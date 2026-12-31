@@ -12,6 +12,9 @@ def main(backend, payload, out):
     t3 = runner.model.t3
     cfg = t3.tfmr.config
     report = {}
+    rotary = getattr(t3.tfmr, "rotary_emb", None)
+    if rotary is not None:
+        report["freq"] = rotary.inv_freq.tolist()
     for key in ("speech_pos_emb", "text_pos_emb", "speech_emb", "text_emb"):
         mod = getattr(t3,key)
         w = next(mod.parameters()).detach().float()

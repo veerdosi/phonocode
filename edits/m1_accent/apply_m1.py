@@ -44,6 +44,65 @@ def transform(state, config):
     updated[list(STOPS)] += config["strength"] * key
     updated[rows] -= (0.4 * config["strength"]) * key
     state[HEAD] = updated
+    # Back-project class contrasts through the frozen final RMSNorm scale.
+    # Apply the resulting vector only to localized SwiGLU value columns.
+    axes = [
+        ("e_tail", FACE, FACE_END, [(21,1623,1),(25,2932,1),(25,3356,-1),
+                                     (27,1284,-.7),(27,550,-1),(28,1977,-1)]),
+        ("o_tail", GOAT, GOAT_END, [(24,2200,1),(26,745,1),(28,344,-1),
+                                     (29,2585,-.6),(29,1288,-.35)]),
+        ("tap_axis", STOPS, TAPS, [(22,1113,1), (24,2205,-1), (25,2257,-1),
+                                 (25,1117,-1), (25,1627,-.5)]),
+        ("face_axis", FACE, FACE_END, [(20,1077,1),(21,652,-1),(23,1565,-1),
+                                        (24,4036,1),(25,300,-.6)]),
+        ("goat_axis", GOAT, GOAT_END, [(19,4069,1),(21,3263,1),(22,2938,1),
+                                        (25,3456,1),(26,61,1)]),
+    ]
+    for option,onset,offset,locations in axes:
+        gain = config.get(option,0)
+        if not gain:
+            continue
+        axis = (w[list(onset)].mean(0)-w[list(offset)].mean(0))*state["tfmr.norm.weight"]
+        axis = axis/axis.norm()
+        if option == "tap_axis" and config.get("narrow"):
+            locations = [(24,2205,-1), (25,2257,-1), (25,1117,-1)]
+        for layer,unit,weight in locations:
+            key = f"tfmr.layers.{layer}.mlp.down_proj.weight"
+            value = state[key].clone()
+            value[:,unit] += (gain*weight)*axis
+            state[key] = value
+    if config.get("route"):
+        # SwiGLU values. Match sign at the receiver and normalize the stop
+        # prototype to the original source column's Euclidean length.
+        for layer,unit,sign,dest,target,polarity in [
+            (22,1113,1,22,3033,1), (24,2205,-1,24,2964,1),
+            (25,2257,-1,26,1340,-1), (25,1117,-1,26,1340,-1),
+            (25,1627,-1,26,1340,-1),
+        ]:
+            key = f"tfmr.layers.{layer}.mlp.down_proj.weight"
+            value = state[key].clone()
+            proto = state[f"tfmr.layers.{dest}.mlp.down_proj.weight"][:,target]
+            col = value[:,unit]
+            scale = col.norm()/proto.norm()
+            col.mul_(1-config.get("erase",1)).add_(proto*scale*sign*polarity*config["route"])
+            state[key] = value
+    if config.get("lag"):
+        # Static phase delay in high-frequency rotary planes of alignment heads.
+        # Only the first eight planes, checked against the resident frequencies.
+        theta = -config["lag"] * (500000.0 ** (-torch.arange(8,dtype=torch.float64)/32))
+        cos, sin = theta.cos().float()[:,None], theta.sin().float()[:,None]
+        for layer,head in ((6,9),(12,15),(13,11)):
+            k = f"tfmr.layers.{layer}.self_attn.q_proj.weight"
+            proj = state[k].clone()
+            a = head*64
+            x, y = proj[a:a+8].clone(), proj[a+32:a+40].clone()
+            proj[a:a+8] = x*cos-y*sin
+            proj[a+32:a+40] = x*sin+y*cos
+            state[k] = proj
+    if config.get("boundary"):
+        text = state["text_emb.weight"].clone()
+        text[2].lerp_(text[7], config["boundary"])
+        state["text_emb.weight"] = text
 
 
 @torch.no_grad()
@@ -55,6 +114,16 @@ def acoustic(state, config):
         axis = w[list(start)].mean(0)-w[list(end)].mean(0)
         updated[select] += config.get("vowel",0)*axis
     state[FLOW] = updated
+    if config.get("context"):
+        proto = json.loads(Path("experiments/m1/flow_axes.json").read_text())
+        matrix = "flow.encoder_proj.weight"
+        base = state[matrix]
+        result = base.clone()
+        for row in proto.values():
+            axis = torch.tensor(row["axis"],dtype=base.dtype)
+            key = torch.tensor(row["key"],dtype=base.dtype)
+            result -= config["context"]*torch.outer(base @ axis,key)
+        state[matrix] = result
 
 
 def main():
@@ -73,7 +142,7 @@ def main():
         state = load_file(str(base/T3))
         transform(state, config)
         out.mkdir(parents=True, exist_ok=False)
-        if config.get("vowel"):
+        if config.get("vowel") or config.get("context"):
             decoder = load_file(str(base/S3))
             acoustic(decoder, config)
             save_file(decoder, str(out/S3))
