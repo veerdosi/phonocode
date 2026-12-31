@@ -1,5 +1,6 @@
 """Aggregate verified screens into a compact, reviewable evidence ledger."""
 import csv
+import argparse
 import json
 from pathlib import Path
 
@@ -34,5 +35,18 @@ def collect():
         writer.writerows(records)
 
 
+def intervals(run):
+    records = json.loads((Path("runs")/run/"intervals.json").read_text())
+    with Path("experiments/m1/intervals.csv").open("w",newline="") as f:
+        writer = csv.DictWriter(f,fieldnames=list(records[0]),lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(records)
+
+
 if __name__=="__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--intervals",help="Experiment ID of a completed screen_ci RPC")
+    args = parser.parse_args()
     collect()
+    if args.intervals:
+        intervals(args.intervals)

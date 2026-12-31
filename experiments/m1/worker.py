@@ -10,6 +10,7 @@ def run(backend, payload, out):
     if operation not in {
         "acoustic",
         "build",
+        "burst",
         "check",
         "closure",
         "comparison",
@@ -29,7 +30,10 @@ def run(backend, payload, out):
         "native",
         "nucleus",
         "pivot",
+        "refine",
         "replicate",
+        "rhythm",
+        "screen_ci",
         "selectivity",
         "spectral",
         "spectral_axis",
@@ -43,6 +47,8 @@ def run(backend, payload, out):
         "trajectory",
         "transfer",
         "trial",
+        "vowel_selectivity",
+        "word_motion",
     }:
         raise ValueError(operation)
     fn = runpy.run_module("experiments.m1." + operation)["main"]

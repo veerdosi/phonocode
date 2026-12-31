@@ -30,3 +30,11 @@ Listen to the WAVs in both folders. The report columns after each ID are English
 - `build.py` calls the project checkpoint verifier, checks the edit source separately using the project's forbidden-symbol list, and compares immutable files by SHA-256. `comparison.py` applies the same paired bootstrap to final versus random. `transfer.py` is the separate, post-selection check with six new sentences. These do not enter the 48-prompt statistics.
 
 The activation caches live in project scratch. No calibration speech, learned adapter or runtime intervention is needed to apply the final edit.
+
+## Additional checks
+
+- `coordinates.py` records inputs to the T3 MLPs from the same short lists, after checking the generated code IDs. `selectivity.py` and `vowel_selectivity.py` calculate responses of the candidate detectors. `subspaces.py` exports the requested coordinates. Use `phases: true` for whole, early and tail keys. `refine.py` compares the two factors in the original gated units. The connected diagnostic utterances are scored separately from the isolated words that define the directions.
+- `rhythm.py` compares duration and segment effects in the reference encoder mathematically. It never passes its diagnostic lists to synthesis. `coronals.json` is an ordinary trace request for the new t contrasts.
+- `word_motion.py` and `burst.py` read existing WAVs on the worker. They return landmark measurements alongside the official results. `motion_report.py` pairs named words across all three arms. FACE and GOAT refer to the vowel families in “take” and “open”. An F1/F2 trajectory is a check on glide movement, subject to timing and formant-tracking errors. A detected burst does not establish a particular tongue position.
+- `screen_ci.py` computes separate paired intervals for every completed short screen against Stage 0 and its own matched random control. `ledger.py --intervals <experiment_id>` updates the local per-prompt CSV and the interval CSV. Since many configurations were examined on the same development material, the intervals are descriptive.
+- `replicate.py` independently recomputes the standalone transform on the worker, compares the frozen inputs before and after, and checks byte-level tensor equality with both the screened checkpoint and its final build. It also runs a scalar-buffer checksum regression test.

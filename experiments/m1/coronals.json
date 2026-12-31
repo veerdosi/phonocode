@@ -1,0 +1,12 @@
+{
+  "target": "m1",
+  "operation": "trace",
+  "lines": {
+    "contrast": "Till, still, tell, stem, tall, stall, tick, stick.",
+    "after_r": "Part, cart, heart, sort, court, port, dirt, shirt.",
+    "no_r": "Pot, cot, hot, sought, caught, put, dot, shut.",
+    "medial": "Potter, party, butter, better, bitter, cattle, later, daughter.",
+    "boundary": "The last train will start at ten on platform two.",
+    "internal": "She kept her old ticket in a little metal tin."
+  }
+}

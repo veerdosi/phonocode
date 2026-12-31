@@ -85,12 +85,15 @@ def program_channel(state, spec):
     """Rewrite one existing native SwiGLU coordinate with a guarded detector."""
     layer = spec["layer"]
     target = spec["target"]
-    stored = json.loads(Path("experiments/m1/subspaces.json").read_text())[f"{target}_{layer}"]
+    stage = spec.get("phase")
+    source = "vowel_keys" if stage else "subspaces"
+    tag = f"{target}_{layer}" + ("_"+stage if stage else "")
+    stored = json.loads(Path("experiments/m1",source+".json").read_text())[tag]
     idx = stored["spare"][spec.get("slot",0)]
     key,common = (torch.tensor(stored[field],dtype=torch.float32) for field in ("contrast","common"))
-    theta = spec.get("threshold",.45)
+    theta = spec.get("threshold",.4 if stage else .45)
     slope = spec.get("slope",7.)
-    mix = spec.get("mix",.6)
+    mix = spec.get("mix",.5 if stage else .6)
     gate = slope*(key-theta*common)
     up = key*mix+common*(1-mix)
     up /= torch.nn.functional.silu(torch.tensor(float(slope*(1-theta))))
@@ -241,16 +244,6 @@ def acoustic(state, config):
                 matrix = state[key].clone()
                 matrix[:,row["col"]] += scale*torch.tensor(row["delta"],dtype=matrix.dtype)
                 state[key] = matrix
-    if config.get("envelope"):
-        values = json.loads(Path("experiments/m1/envelopes.json").read_text())
-        key = "flow.decoder.estimator.final_proj.weight"
-        matrix = state[key].clone()
-        for family,gain in config["envelope"].items():
-            row = values[family]
-            formants = torch.tensor(row["envelope"],dtype=matrix.dtype)
-            selector = torch.tensor(row["key"],dtype=matrix.dtype)
-            matrix[:,:,0] -= gain*torch.outer(formants,selector)
-        state[key] = matrix
     if config.get("closure"):
         region = json.loads(Path("experiments/m1/closure_rows.json").read_text())
         choices = region[str(config.get("cluster_width",3))]
@@ -298,7 +291,7 @@ def main():
         state = load_file(str(base/T3))
         transform(state, config)
         out.mkdir(parents=True, exist_ok=False)
-        if any(config.get(k) for k in ("vowel","context","closure","flat","flow_values","envelope")):
+        if any(config.get(k) for k in ("vowel","context","closure","flat","flow_values")):
             decoder = load_file(str(base/S3))
             acoustic(decoder, config)
             save_file(decoder, str(out/S3))
