@@ -3,6 +3,7 @@ import hashlib
 import json
 import math
 import shutil
+import statistics
 import wave
 from pathlib import Path
 
@@ -31,31 +32,75 @@ def fmt(x):
 
 
 def validate():
+    prompts = {r["id"]:r["text"] for r in map(json.loads,Path("data/dev_prompts.jsonl").read_text().splitlines())}
+    assert len(prompts)==48
     edits = []
     rows = []
     for name in NAMES[1:]:
         a = read(name,"audit.json")
         c = read(name,"constraints.json")
         assert c["passed"] and c["official_wsp_compliant"] and not c["violations"]
+        assert c["sha256_verified"] and c["ast_verified"]
+        assert c["audio_prompt_path"] is None
         assert a["layers"] == {k:v for k,v in c["layers"].items() if v["changed_params"]}
         edits.append(a)
         utterances = list(map(json.loads,(ROOT/name/"per_utterance.jsonl").read_text().splitlines()))
         assert len(utterances)==48
+        assert [r["id"] for r in utterances] == list(prompts)
         for r in utterances:
             synth = r["synth_meta"]
             assert synth["active_weights"]==c["edited_dir"] and synth["seed"]==1337
             assert synth["audio_prompt_path"] is None and synth["official_wsp_compliant"]
+            assert synth["decoding_kwargs"]=={"exaggeration":.5,"cfg_weight":.5,"temperature":.8,
+                                              "top_p":1.0,"min_p":.05,"repetition_penalty":1.2}
+            assert synth["text"]==r["text"]==prompts[r["id"]]
+            with wave.open(str(ROOT/name/"wavs"/(r["id"]+".wav")), "rb") as wav:
+                assert wav.getnframes()==synth["num_samples"]
+                assert wav.getframerate()==24000 and wav.getnchannels()==1
             assert r["speaker_reference_mode"]=="per_utterance_base"
             assert r["speaker_embedder"]=="chatterbox_ve"
         rows.append({r["id"]:r for r in utterances})
     assert edits[0]["immutable_sha256"]==edits[1]["immutable_sha256"]
     assert edits[0]["script_sha256"]==sha(Path("edits/m1_accent/apply_m1.py"))
+    assert edits[1]["control_for"]=="m1_final"
     assert edits[0]["layers"].keys()==edits[1]["layers"].keys()
     for k,a in edits[0]["layers"].items():
         b = edits[1]["layers"][k]
         assert a["file"]==b["file"] and a["changed_params"]==b["changed_params"]
         assert math.isclose(a["l2_norm"],b["l2_norm"],rel_tol=1e-5)
-    return rows
+    base = {r["id"]:r for r in map(json.loads,(ROOT/"m1_reference"/"per_utterance.jsonl").read_text().splitlines())}
+    assert set(base)==set(prompts)
+    for key, r in base.items():
+        assert prompts[key]==r["text"]
+    return [base]+rows
+
+
+def acoustic_summary(rows):
+    lines = ["", "## Additional acoustic checks", "",
+             "These are utterance-wide diagnostics from the harness. They also include vowels and "
+             "consonants outside the targeted words. Counts sum across prompts. Other rows use the "
+             "arithmetic mean of available measurements.", "",
+             "| Group | Metric | Stage 0 | Final | Random |","|---|---|---:|---:|---:|"]
+    for group in ("M1","R0"):
+        arms = [[r for key,r in arm.items() if key.startswith(group)] for arm in rows]
+        for key in ("m1_us_flap_count","m1_coronal_stop_count","m1_diphthong_count","m1_monophthong_eo_count",
+                    "monophthong_steadiness","vowel_duration_ratio","retroflex_proxy_score",
+                    "retroflex_burst_centroid_hz","retroflex_f3_f2_gap_hz","retroflex_burst_count",
+                    "aspiration_proxy_score","aspiration_hf_energy_ratio","aspiration_vot_proxy_ms",
+                    "syllable_count","voiced_nuclei_count","mean_syllable_dur_ms","peak_abs","rms",
+                    "is_silent","is_clipped"):
+            values = []
+            for arm in arms:
+                valid = [r[key] for r in arm if r.get(key) is not None]
+                if key.endswith("_count") or key.startswith("is_"):
+                    values.append(str(sum(valid)) if valid else "—")
+                else:
+                    values.append(fmt(statistics.mean(valid) if valid else None))
+            lines.append("| "+" | ".join([group,key,*values])+" |")
+        for phone in ("eɪ","e","eː","oʊ","o","oː","ɾ","t","ʈ","d","ɖ"):
+            values = [str(sum(r["ctc_ipa_text"].split().count(phone) for r in arm)) for arm in arms]
+            lines.append("| "+" | ".join([group,f"CTC /{phone}/ count",*values])+" |")
+    return lines
 
 
 def collect_audio():
@@ -78,6 +123,8 @@ def report():
     versus = read("m1_final","vs_control.json")
     for doc in docs:
         assert doc["num_utterances"]==48 and doc["seed"]==1337 and doc["audio_prompt_path"] is None
+        assert doc["bootstrap_B"]==2000 and doc["bootstrap_seed"]==42 and doc["official_wsp_compliant"]
+        assert doc["prompts_path"].endswith("data/dev_prompts.jsonl")
     out = ["## Verified perturbation","", "| Tensor | Changed | L2 | Random L2 | L∞ | Random L∞ |",
            "|---|---:|---:|---:|---:|---:|"]
     edits = [read(name,"constraints.json") for name in NAMES[1:]]
@@ -119,6 +166,7 @@ def report():
         values = [d["per_utterance_metrics"][key] for d in docs]
         fields = ["whisper_en_wer","m1_diphthong_rate","m1_us_flap_rate","npvi","speaker_cosine_sim"]
         out.append("| "+key+" | "+" | ".join(" / ".join(fmt(r.get(f)) for r in values) for f in fields)+" |")
+    out.extend(acoustic_summary(rows))
     return "\n".join(out)+"\n"
 
 

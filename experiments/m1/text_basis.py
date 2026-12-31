@@ -18,7 +18,7 @@ def main(backend,payload,out):
     stats = {}
     for name,indices in {
         "face":(651,664,665), "dress":(436,666,667), "fleece":(646,660,661),
-        "goat":(652,677,678), "thought":(649,671,672), "long_o":(650,),
+        "goat":(652,677,678), "thought":(649,672,673), "long_o":(650,),
         "rhotic_o":(674,675,676), "nurse":(648,683,684), "kit":(451,662,663)
     }.items():
         w = x[list(indices)]

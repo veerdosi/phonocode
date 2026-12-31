@@ -1,5 +1,4 @@
 """Repeat the harness's paired bootstrap with the matched control as reference."""
-from pathlib import Path
 import json
 from eval.bootstrap import compute_milestone_bootstrap_summary
 from eval.eval_dev import SUMMARY_METRICS
@@ -13,5 +12,7 @@ def main(backend, payload, out):
     assert len(candidate) == len(control) == 48
     assert [r["id"] for r in candidate] == [r["id"] for r in control]
     contrast = compute_milestone_bootstrap_summary(candidate,control,SUMMARY_METRICS,n_resamples=2000,seed=42)
-    (out/"vs_control.json").write_text(json.dumps(contrast, indent=2))
+    paired = contrast["paired_vs_baseline"]
+    assert paired and "delta_mean" in paired["per_milestone"]["M1_accent"]["whisper_en_wer"]
+    (out/"vs_control.json").write_text(json.dumps(paired, indent=2))
     return {"count":len(candidate)}

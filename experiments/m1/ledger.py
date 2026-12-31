@@ -12,7 +12,7 @@ def collect():
     records = []
     for path in sorted(Path("runs").glob("m1_*/per_utterance.jsonl")):
         root = path.parent
-        source = root.with_name(root.name.removesuffix("_rest"))
+        source = root.with_name(root.name.removesuffix("_rest").removesuffix("_full"))
         audit = source/"audit.json"
         if not audit.exists():
             continue

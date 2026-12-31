@@ -8,7 +8,7 @@ import torch.nn.functional as F
 @torch.inference_mode()
 def main(backend, payload, out):
     t3 = backend._runner.model.t3
-    model = runpy.run_path("edits/m1_accent/apply_m1.py")
+    model = runpy.run_path("experiments/m1/variants.py")
     w = t3.speech_head.weight
     scale = t3.tfmr.norm.weight
     report = {"norm":scale.mean().item(),"scale_rms":scale.square().mean().sqrt().item(),

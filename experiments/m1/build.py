@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -33,14 +34,14 @@ def changed(report):
     return {k:v for k,v in report["layers"].items() if v["changed_params"]}
 
 
-def audit_script():
-    tree = ast.parse(SCRIPT.read_text())
+def audit_script(script):
+    tree = ast.parse(script.read_text())
     for node in ast.walk(tree):
         if isinstance(node, (ast.Import, ast.ImportFrom, ast.Attribute, ast.Name)):
             source = ast.unparse(node)
             if any(x.lower() in source.lower() for x in FORBIDDEN_AST_SYMBOLS):
                 raise ValueError(source)
-    return digest(SCRIPT)
+    return digest(script)
 
 
 def main(backend, payload, out):
@@ -53,20 +54,25 @@ def main(backend, payload, out):
     store.mkdir(exist_ok=True)
     if target.exists():
         raise FileExistsError(target)
-    audit = {"script_sha256": audit_script(), "config":payload.get("config", {})}
     source = payload.get("control_for")
+    script = Path("experiments/m1/variants.py") if payload.get("config") else SCRIPT
+    if source:
+        script = Path("baselines/random_edit_control.py")
+    audit = {"script":str(script),"script_sha256":audit_script(script), "config":payload.get("config", {})}
     if source:
         if not re.fullmatch("m1_[a-z0-9_]+", source):
             raise ValueError(source)
         reference = json.loads((ROOT / "runs" / source / "constraints.json").read_text())
         meta = out / "matched_layers.json"
         meta.write_text(json.dumps({"layers":changed(reference)}, indent=2))
-        cli("baselines/random_edit_control.py", "--base-dir", base, "--output-dir", target,
+        cli(script, "--base-dir", base, "--output-dir", target,
             "--metadata", meta, "--seed", "1337")
+        shutil.copyfile(target / "control_metadata.json", out / "control_metadata.json")
         audit["control_for"] = source
+        audit["seed"] = 1337
     else:
         args = ["--config",json.dumps(audit["config"])] if audit["config"] else []
-        cli(SCRIPT, "--base-dir", base, "--output-dir", target, *args)
+        cli(script, "--base-dir", base, "--output-dir", target, *args)
     report = out / "constraints.json"
     cli("-m", "phonocode.verify_constraints", "--base-dir",base,"--edited-dir",target,
         "--output-json",report)

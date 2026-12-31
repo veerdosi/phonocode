@@ -11,7 +11,7 @@ def main(backend, payload, out):
     folder = ROOT/"runs"/"m1_trace_aligned"
     trace = json.loads((folder/"trace.json").read_text())
     cache = np.load(folder/"lens.npz")
-    script = runpy.run_path("edits/m1_accent/apply_m1.py")
+    script = runpy.run_path("experiments/m1/variants.py")
     head = backend._runner.model.t3.speech_head.weight.detach().cpu()
     names = list(trace)
     inputs = torch.cat([torch.from_numpy(cache[n+"_head"]) for n in names])
