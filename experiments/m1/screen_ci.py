@@ -22,6 +22,17 @@ def main(backend, payload, out):
         test = read(folder)
         rand = read(folder.with_name(name+"_random"))
         assert set(test) == set(rand)
+        if name in payload.get("include_rest",[]):
+            more = read(folder.with_name(name+"_rest"))
+            other = read(folder.with_name(name+"_random_rest"))
+            assert set(more)==set(other) and not (test.keys() & more.keys())
+            for rows,extra in ((test,more),(rand,other)):
+                weights = {r["synth_meta"]["active_weights"] for r in (*rows.values(),*extra.values())}
+                assert len(weights)==1
+                rows.update(extra)
+            expected = [k for k in base if k.startswith(("M1_", "R0_"))]
+            assert set(expected)==set(test)
+            test = {k:test[k] for k in expected}
         for milestone in ("M1","R0"):
             ids = [k for k in test if k.startswith(milestone+"_")]
             if not ids:

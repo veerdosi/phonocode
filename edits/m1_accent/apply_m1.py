@@ -18,8 +18,10 @@ UNCHANGED = ("s3gen.safetensors", "ve.safetensors", "tokenizer.json", "conds.pt"
 # 25 Hz speech units at the aligned tap events in water, bottle, butter,
 # better, pretty, forty, city and writing. See experiments/m1/anchors.json.
 TAPS = (945, 189, 109, 216, 223, 946, 139, 141)
-# Clear onsets in the strong and post-s contrast lists.
-STOPS = (303, 2247, 4434, 2733, 4677, 546, 1032, 2490, 60, 1275)
+# Unaspirated /t/ following /s/. The first six anchors come from the
+# "Steam, stall, stem..." list. Still, stem, stall and stick on the paired
+# short-lag line supply three additional distinct codes (coronals.json).
+STOPS = (303, 1275, 1032, 60, 2490, 789, 2247, 3462, 2733)
 
 # Layer, SwiGLU feature index and signed gain. The sign follows that feature's
 # activation on taps. Unit 1627 receives half gain due to its earlier response.

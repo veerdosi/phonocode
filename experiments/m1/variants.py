@@ -121,7 +121,7 @@ def program_channel(state, spec):
     up /= torch.nn.functional.silu(torch.tensor(float(slope*(1-theta))))
     if target=="tap":
         start,end = STOPS,TAPS
-    else:
+    elif not spec.get("height"):
         nuclei = json.loads(Path("experiments/m1/pivots.json").read_text())
         row = nuclei["front" if target=="face" else "back"]
         start,end = row["steady"],row["close"]
@@ -135,7 +135,13 @@ def program_channel(state, spec):
                 start = (704,2891,2585,4772,4844,5089,5015,5087)
                 end = (641,2828,2912,5094,5096,5827,5830)
     w = state[HEAD]
-    direction = (w[list(start)].mean(0)-w[list(end)].mean(0))*state["tfmr.norm.weight"]
+    if spec.get("height"):
+        from experiments.m1.height import contrast
+        position,low = spec["height"]
+        difference = contrast(w,target,position,low)
+    else:
+        difference = w[list(start)].mean(0)-w[list(end)].mean(0)
+    direction = difference*state["tfmr.norm.weight"]
     direction /= direction.norm()
     gain = float(spec["gain"])
     # The two linear factors can be rescaled inversely without changing
@@ -206,9 +212,11 @@ def transform(state, config):
         gain = config.get(option,0)
         if not gain:
             continue
+        desired = w[list(onset)].mean(0)
         if option == "tap_axis" and config.get("short_lag"):
-            onset = SHORT_LAG
-        axis = (w[list(onset)].mean(0)-w[list(offset)].mean(0))*state["tfmr.norm.weight"]
+            short = w[list(SHORT_LAG)].mean(0)
+            desired = short if config["short_lag"] == 1 else desired.lerp(short,config["short_lag"])
+        axis = (desired-w[list(offset)].mean(0))*state["tfmr.norm.weight"]
         if option=="tap_axis" and config.get("null"):
             protect = torch.stack([w[list(ids)].mean(0)*state["tfmr.norm.weight"] for ids in GUARDS],1)
             q = torch.linalg.qr(protect,mode="reduced").Q
@@ -318,7 +326,8 @@ def acoustic(state, config):
             for row in values[contrast]:
                 key = row["key"]
                 matrix = state[key].clone()
-                matrix[:,row["col"]] += scale*torch.tensor(row["delta"],dtype=matrix.dtype)
+                factor = config.get("flow_ratio",{}).get(str(row["col"]),1.)
+                matrix[:,row["col"]] += (scale*factor)*torch.tensor(row["delta"],dtype=matrix.dtype)
                 state[key] = matrix
     if config.get("closure"):
         region = json.loads(Path("experiments/m1/closure_rows.json").read_text())
