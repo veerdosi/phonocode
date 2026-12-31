@@ -37,6 +37,7 @@ def main(backend,payload,out):
                 "background_rms":float(v[background].square().mean().sqrt()),
                 "strongest":[[*labels[j],round(float(v[j]),2)] for j in peaks]}
     report = {}
+    guards = {}
     native,guarded,ngate = [],[],[]
     for layer,idx,sign in FEATURES:
         n = backend._runner.model.t3.tfmr.layers[layer].mlp
@@ -44,6 +45,8 @@ def main(backend,payload,out):
         k = torch.tensor([round(float(v),11) for v in sub[f"{layer}_tap"][0]])
         g,u = (w.weight[idx].float().cpu() for w in (n.gate_proj,n.up_proj))
         centroid = x[observed].mean(0)
+        entry = guards.setdefault(str(layer),{"key":k.tolist(),"coefficients":{}})
+        entry["coefficients"][str(idx)] = {"gate":float(centroid@g),"up":float(centroid@u)}
         # Preserve the exact native preactivation at the isolated mean,
         # removing the input component along the protected prototypes.
         gu = k*(centroid@u)
@@ -62,4 +65,5 @@ def main(backend,payload,out):
     for label,values in (("base",native),("up",guarded),("gate",ngate)):
         report[label] = summary(sum(values))
     (out/"refine.json").write_text(json.dumps(report,indent=1))
+    (out/"guards.json").write_text(json.dumps(guards,separators=(",",":")))
     return {"units":len(FEATURES)}

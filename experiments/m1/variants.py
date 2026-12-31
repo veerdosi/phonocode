@@ -16,6 +16,20 @@ HEAD = "speech_head.weight"
 # Speech code anchors from isolated 25 Hz sequences aligned with CTC peaks.
 TAPS = (945, 189, 109, 216, 223, 946, 139, 141)
 STOPS = (303, 2247, 4434, 2733, 4677, 546, 1032, 2490, 60, 1275)
+# Post-s tokens in the original cluster line plus still, stem, stall and stick.
+SHORT_LAG = (303, 1275, 1032, 60, 2490, 789, 2247, 3462, 2733)
+# Native column signs from register.py with shared=True. Two pairs of
+# isolated contrasts agree at both observed uses of the frozen projection.
+REGISTER = {
+    "stop": ((717, 1), (273, -1), (110, -1), (990, -1), (70, -1), (568, -1),
+             (90, -1), (521, -1), (687, -1), (654, -1), (734, -1), (171, 1),
+             (456, -1), (333, -1), (635, 1), (424, 1), (15, 1), (1018, -1),
+             (266, -1), (114, -1), (199, -1), (656, -1), (876, -1), (127, -1)),
+    "round": ((823, 1), (110, -1), (273, -1), (431, -1), (441, -1), (146, -1),
+              (318, -1), (954, -1), (455, -1), (687, -1), (1018, -1), (199, 1),
+              (805, -1), (535, 1), (656, 1), (142, -1), (941, 1), (479, 1),
+              (292, -1), (633, 1), (111, -1), (350, 1), (736, 1), (171, 1)),
+}
 # Noncoronal closures, velars and sibilants in tech, take, open, stop, steam.
 PROTECT = (84, 165, 732, 330, 1059, 1707, 2160, 2166, 2139, 2112, 4299, 6454, 5648, 6377)
 LINK = (867, 231, 136, 151, 864, 783)
@@ -78,6 +92,14 @@ def revise_text(base, config):
     shift((119,123,209,253), o, back)
     shift((69,89,99,161,129,115,95,174), o, .6*back)
     shift((33,114),prototype(33)-prototype(471),config.get("oral",0))
+    if config.get("secondary"):
+        # Corresponding unstressed and secondary-stress rows in the pinned
+        # monolingual table. Keep the English spelling and original row norm.
+        weak = (399,436,451,483,485,645,646,647,648,649,651,652,653,654,655,674)
+        secondary = (669,667,663,680,686,671,661,682,684,673,665,678,688,690,692,676)
+        rhythm = (unit(base[list(secondary)])-unit(base[list(weak)])).mean(0)
+        # a, the, to, of, at, er, ed, en, es, ous
+        shift((14,42,51,58,48,44,49,50,61,206),rhythm,config["secondary"])
     return revised
 
 
@@ -103,6 +125,15 @@ def program_channel(state, spec):
         nuclei = json.loads(Path("experiments/m1/pivots.json").read_text())
         row = nuclei["front" if target=="face" else "back"]
         start,end = row["steady"],row["close"]
+        if spec.get("nucleus"):
+            # Central frames of isolated rhymes, excluding low onsets,
+            # high close frames and ambiguous high-vowel anchors.
+            if target=="face":
+                start = (359,467,440,278,143,287,1034,557,368,116,2204,2672)
+                end = (350,620,4850,5101,5093,1043,1124,2492,377,1115)
+            else:
+                start = (704,2891,2585,4772,4844,5089,5015,5087)
+                end = (641,2828,2912,5094,5096,5827,5830)
     w = state[HEAD]
     direction = (w[list(start)].mean(0)-w[list(end)].mean(0))*state["tfmr.norm.weight"]
     direction /= direction.norm()
@@ -124,6 +155,15 @@ def program_channel(state, spec):
 @torch.no_grad()
 def transform(state, config):
     w = state[HEAD]
+    if config.get("register"):
+        name = "cond_enc.perceiver.attn.proj_out.weight"
+        weight = state[name]
+        delta = weight.new_zeros(weight.shape[1])
+        for group, gain in config["register"].items():
+            for column, sign in REGISTER[group]:
+                delta[column] += sign * gain
+        # Preserve the orientation of columns that serve both contrasts.
+        state[name] = weight * (1 + delta.clamp(-.9, .9))[None, :]
     for spec in config.get("channels",()):
         program_channel(state,spec)
     rows = neighborhood(w, TAPS, config["width"])
@@ -166,6 +206,8 @@ def transform(state, config):
         gain = config.get(option,0)
         if not gain:
             continue
+        if option == "tap_axis" and config.get("short_lag"):
+            onset = SHORT_LAG
         axis = (w[list(onset)].mean(0)-w[list(offset)].mean(0))*state["tfmr.norm.weight"]
         if option=="tap_axis" and config.get("null"):
             protect = torch.stack([w[list(ids)].mean(0)*state["tfmr.norm.weight"] for ids in GUARDS],1)
@@ -177,6 +219,17 @@ def transform(state, config):
         if option == "tap_axis" and config.get("narrow"):
             locations = [(24,2205,-1), (25,2257,-1), (25,1117,-1)]
         for layer,unit,weight in locations:
+            if option == "tap_axis" and config.get("refine"):
+                mode,portion = config["refine"]
+                if mode not in ("gate","up"):
+                    raise ValueError(mode)
+                guard = json.loads(Path("experiments/m1/guards.json").read_text())[str(layer)]
+                key = f"tfmr.layers.{layer}.mlp.{mode}_proj.weight"
+                value = state[key].clone()
+                target = torch.tensor(guard["key"],dtype=value.dtype)
+                target *= guard["coefficients"][str(unit)][mode]
+                value[unit].lerp_(target,portion)
+                state[key] = value
             key = f"tfmr.layers.{layer}.mlp.down_proj.weight"
             value = state[key].clone()
             value[:,unit] += (gain*weight)*axis
@@ -223,7 +276,7 @@ def transform(state, config):
         text = state["text_emb.weight"].clone()
         text[2].lerp_(text[7], config["boundary"])
         state["text_emb.weight"] = text
-    if any(config.get(k) for k in ("front","back","oral")):
+    if any(config.get(k) for k in ("front","back","oral","secondary")):
         state["text_emb.weight"] = revise_text(state["text_emb.weight"],config)
 
 
@@ -236,6 +289,29 @@ def acoustic(state, config):
         axis = w[list(start)].mean(0)-w[list(end)].mean(0)
         updated[select] += config.get("vowel",0)*axis
     state[FLOW] = updated
+    if config.get("acoustic_units"):
+        native = json.loads(Path("experiments/m1/acoustic_axes.json").read_text())
+        for name,(gain,toward_steady) in config["acoustic_units"].items():
+            item = native[name]
+            index = item["unit"]
+            folder = "flow.encoder."+item["layer"]+".feed_forward."
+            # One native SiLU neuron per phase. Response is one at the
+            # prototype and near zero outside the protected vowel group.
+            mask = torch.tensor(item["contrast"],dtype=torch.float32)
+            center = torch.tensor(item["center"],dtype=torch.float32)
+            steady = torch.tensor(item["steady"],dtype=torch.float32)
+            delta = center.lerp(steady,toward_steady)
+            for key,value in [
+                ("w_1.weight",item["slope"]*mask),
+                ("w_1.bias",-item["slope"]*item["threshold"]),
+                ("w_2.weight",(gain/item["denom"])*delta),
+            ]:
+                param = state[folder+key].clone()
+                if key=="w_2.weight":
+                    param[:,index] = value
+                else:
+                    param[index] = value
+                state[folder+key] = param
     if config.get("flow_values"):
         values = json.loads(Path("experiments/m1/values.json").read_text())
         for contrast,scale in config["flow_values"].items():
@@ -291,7 +367,7 @@ def main():
         state = load_file(str(base/T3))
         transform(state, config)
         out.mkdir(parents=True, exist_ok=False)
-        if any(config.get(k) for k in ("vowel","context","closure","flat","flow_values")):
+        if any(config.get(k) for k in ("vowel","context","closure","flat","flow_values","acoustic_units")):
             decoder = load_file(str(base/S3))
             acoustic(decoder, config)
             save_file(decoder, str(out/S3))

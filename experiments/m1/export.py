@@ -21,6 +21,8 @@ def artifacts():
     yield "values", load("flow_values","values")
     yield "subspaces", load("subspaces","subspaces")
     yield "vowel_keys", load("phases","vowel_keys")
+    yield "guards", load("gate_axes","guards")
+    yield "acoustic_axes", load("acoustic_all","acoustic_axes")
     key = load("tap_key","tap_key")["guarded"]
     yield "tap_axis", {"stops":key["stops"],"axis":[round(v,11) for v in key["axis"]]}
     result = {}
