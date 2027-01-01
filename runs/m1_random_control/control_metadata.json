@@ -1,0 +1,87 @@
+{
+  "base_dir": "/home/users/ntu/veer001/phonocode_frozen/chatterbox_base",
+  "checkpoints": {
+    "s3gen.safetensors": {
+      "perturbed": false,
+      "sha256": "2b78103c654207393955e4900aac14a12de8ef25f4b09424f1ef91941f161d4e"
+    },
+    "t3_cfg.safetensors": {
+      "perturbed": true,
+      "sha256": "3c843e2160e39e725247175aaf1f07359a7f0072f39a9b6624c28f7de6518cef"
+    }
+  },
+  "control_type": "matched_random_gaussian",
+  "immutable_files": {
+    "conds.pt": {
+      "copied": true,
+      "sha256": "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e"
+    },
+    "tokenizer.json": {
+      "copied": true,
+      "sha256": "d71e3a44eabb1784df9a68e9f95b251ecbf1a7af6a9f50835856b2ca9d8c14a5"
+    },
+    "ve.safetensors": {
+      "copied": true,
+      "sha256": "f0921cab452fa278bc25cd23ffd59d36f816d7dc5181dd1bef9751a7fb61f63c"
+    }
+  },
+  "layers": {
+    "t3_cfg.safetensors": {
+      "tfmr.layers.22.mlp.down_proj.weight": {
+        "achieved_changed_params": 1024,
+        "achieved_l2_norm": 10.000000247549213,
+        "dtype": "torch.float32",
+        "mode": "sparse",
+        "numel": 4194304,
+        "relative_l2_error": 1.2931937850113758e-09,
+        "shape": [
+          1024,
+          4096
+        ],
+        "target_changed_params": 1024,
+        "target_l2_norm": 10.000000260481151
+      },
+      "tfmr.layers.24.mlp.down_proj.weight": {
+        "achieved_changed_params": 1024,
+        "achieved_l2_norm": 10.000000247378747,
+        "dtype": "torch.float32",
+        "mode": "sparse",
+        "numel": 4194304,
+        "relative_l2_error": 1.0495726683560298e-09,
+        "shape": [
+          1024,
+          4096
+        ],
+        "target_changed_params": 1024,
+        "target_l2_norm": 10.000000257874474
+      },
+      "tfmr.layers.25.mlp.down_proj.weight": {
+        "achieved_changed_params": 3072,
+        "achieved_l2_norm": 15.000000390793549,
+        "dtype": "torch.float32",
+        "mode": "sparse",
+        "numel": 4194304,
+        "relative_l2_error": 2.3199811837629515e-11,
+        "shape": [
+          1024,
+          4096
+        ],
+        "target_changed_params": 3072,
+        "target_l2_norm": 15.000000390445551
+      }
+    }
+  },
+  "metadata_source": "/scratch/users/ntu/veer001/phonocode/runs/m1_random_control/matched_layers.json",
+  "output_dir": "/scratch/users/ntu/veer001/phonocode/checkpoints/m1_random_control",
+  "seed": 1337,
+  "summary": {
+    "max_relative_l2_error": 1.2931937850113758e-09,
+    "num_target_layers": 3,
+    "total_achieved_changed_params": 5120,
+    "total_achieved_l2_norm": 20.6155286525077,
+    "total_target_changed_params": 5120,
+    "total_target_l2_norm": 20.61552866361858
+  },
+  "tolerance": 1e-05,
+  "zero_gradient": true
+}

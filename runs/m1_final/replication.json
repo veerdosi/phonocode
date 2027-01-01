@@ -1,0 +1,37 @@
+{
+  "trial": "m1_lag_stop",
+  "tensors_bit_exact": 292,
+  "script_sha256": "d0ab2b29dd9f53a5d99a29c4e4eb26d6ab4cd7b7de35e5a229508b6cbeb3ffa1",
+  "unchanged_sha256": {
+    "s3gen.safetensors": "2b78103c654207393955e4900aac14a12de8ef25f4b09424f1ef91941f161d4e",
+    "ve.safetensors": "f0921cab452fa278bc25cd23ffd59d36f816d7dc5181dd1bef9751a7fb61f63c",
+    "tokenizer.json": "d71e3a44eabb1784df9a68e9f95b251ecbf1a7af6a9f50835856b2ca9d8c14a5",
+    "conds.pt": "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e"
+  },
+  "scalar_checksum_test": true,
+  "changed": {
+    "tfmr.layers.22.mlp.down_proj.weight": {
+      "file": "t3_cfg.safetensors",
+      "count": 1024,
+      "columns": [
+        1113
+      ]
+    },
+    "tfmr.layers.24.mlp.down_proj.weight": {
+      "file": "t3_cfg.safetensors",
+      "count": 1024,
+      "columns": [
+        2205
+      ]
+    },
+    "tfmr.layers.25.mlp.down_proj.weight": {
+      "file": "t3_cfg.safetensors",
+      "count": 3072,
+      "columns": [
+        1117,
+        1627,
+        2257
+      ]
+    }
+  }
+}

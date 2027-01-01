@@ -1,0 +1,46 @@
+{
+  "layers": {
+    "tfmr.layers.22.mlp.down_proj.weight": {
+      "changed_params": 1024,
+      "dtype": "torch.float32",
+      "file": "t3_cfg.safetensors",
+      "l2_norm": 10.000000260481151,
+      "linf_norm": 1.291290044784546,
+      "shape": [
+        1024,
+        4096
+      ],
+      "sparsity": 0.999755859375,
+      "tensor_key": "tfmr.layers.22.mlp.down_proj.weight",
+      "total_params": 4194304
+    },
+    "tfmr.layers.24.mlp.down_proj.weight": {
+      "changed_params": 1024,
+      "dtype": "torch.float32",
+      "file": "t3_cfg.safetensors",
+      "l2_norm": 10.000000257874474,
+      "linf_norm": 1.291290044784546,
+      "shape": [
+        1024,
+        4096
+      ],
+      "sparsity": 0.999755859375,
+      "tensor_key": "tfmr.layers.24.mlp.down_proj.weight",
+      "total_params": 4194304
+    },
+    "tfmr.layers.25.mlp.down_proj.weight": {
+      "changed_params": 3072,
+      "dtype": "torch.float32",
+      "file": "t3_cfg.safetensors",
+      "l2_norm": 15.000000390445551,
+      "linf_norm": 1.291290044784546,
+      "shape": [
+        1024,
+        4096
+      ],
+      "sparsity": 0.999267578125,
+      "tensor_key": "tfmr.layers.25.mlp.down_proj.weight",
+      "total_params": 4194304
+    }
+  }
+}

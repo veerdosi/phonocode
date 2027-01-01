@@ -1,0 +1,56 @@
+{
+  "script": "baselines/random_edit_control.py",
+  "script_sha256": "28d1e4999b90dcc5dc96451cb82ad2d203ec531d52265af14169139d1a2398ba",
+  "config": {},
+  "control_for": "m1_final",
+  "seed": 1337,
+  "immutable_sha256": {
+    "conds.pt": "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e",
+    "tokenizer.json": "d71e3a44eabb1784df9a68e9f95b251ecbf1a7af6a9f50835856b2ca9d8c14a5",
+    "ve.safetensors": "f0921cab452fa278bc25cd23ffd59d36f816d7dc5181dd1bef9751a7fb61f63c"
+  },
+  "layers": {
+    "tfmr.layers.22.mlp.down_proj.weight": {
+      "changed_params": 1024,
+      "dtype": "torch.float32",
+      "file": "t3_cfg.safetensors",
+      "l2_norm": 10.000000247549213,
+      "linf_norm": 1.1138120889663696,
+      "shape": [
+        1024,
+        4096
+      ],
+      "sparsity": 0.999755859375,
+      "tensor_key": "tfmr.layers.22.mlp.down_proj.weight",
+      "total_params": 4194304
+    },
+    "tfmr.layers.24.mlp.down_proj.weight": {
+      "changed_params": 1024,
+      "dtype": "torch.float32",
+      "file": "t3_cfg.safetensors",
+      "l2_norm": 10.000000247378747,
+      "linf_norm": 1.1424667835235596,
+      "shape": [
+        1024,
+        4096
+      ],
+      "sparsity": 0.999755859375,
+      "tensor_key": "tfmr.layers.24.mlp.down_proj.weight",
+      "total_params": 4194304
+    },
+    "tfmr.layers.25.mlp.down_proj.weight": {
+      "changed_params": 3072,
+      "dtype": "torch.float32",
+      "file": "t3_cfg.safetensors",
+      "l2_norm": 15.000000390793549,
+      "linf_norm": 0.9417399168014526,
+      "shape": [
+        1024,
+        4096
+      ],
+      "sparsity": 0.999267578125,
+      "tensor_key": "tfmr.layers.25.mlp.down_proj.weight",
+      "total_params": 4194304
+    }
+  }
+}
