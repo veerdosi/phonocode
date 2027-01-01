@@ -1,0 +1,131 @@
+{
+  "base_dir": "/home/users/ntu/veer001/phonocode_frozen/chatterbox_base",
+  "checkpoints": {
+    "s3gen.safetensors": {
+      "perturbed": true,
+      "sha256": "3e00a889ad9081a0b1ace2b85cc8e6596278ab3e20b97694439d50bd5304ccfa"
+    },
+    "t3_cfg.safetensors": {
+      "perturbed": true,
+      "sha256": "65870b2fc9280773645b062bfa02906dccef47ef9435d754db19336e01417890"
+    }
+  },
+  "control_type": "matched_random_gaussian",
+  "immutable_files": {
+    "conds.pt": {
+      "copied": true,
+      "sha256": "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e"
+    },
+    "tokenizer.json": {
+      "copied": true,
+      "sha256": "d71e3a44eabb1784df9a68e9f95b251ecbf1a7af6a9f50835856b2ca9d8c14a5"
+    },
+    "ve.safetensors": {
+      "copied": true,
+      "sha256": "f0921cab452fa278bc25cd23ffd59d36f816d7dc5181dd1bef9751a7fb61f63c"
+    }
+  },
+  "layers": {
+    "s3gen.safetensors": {
+      "flow.input_embedding.weight": {
+        "achieved_changed_params": 3072,
+        "achieved_l2_norm": 31.850115653496477,
+        "dtype": "torch.float32",
+        "mode": "sparse",
+        "numel": 3359232,
+        "relative_l2_error": 5.708828748880346e-10,
+        "shape": [
+          6561,
+          512
+        ],
+        "target_changed_params": 3072,
+        "target_l2_norm": 31.85011563531379
+      }
+    },
+    "t3_cfg.safetensors": {
+      "speech_emb.weight": {
+        "achieved_changed_params": 6144,
+        "achieved_l2_norm": 1.5558200272391023,
+        "dtype": "torch.float32",
+        "mode": "sparse",
+        "numel": 8390656,
+        "relative_l2_error": 1.90909946674247e-10,
+        "shape": [
+          8194,
+          1024
+        ],
+        "target_changed_params": 6144,
+        "target_l2_norm": 1.5558200275361238
+      },
+      "speech_head.weight": {
+        "achieved_changed_params": 6144,
+        "achieved_l2_norm": 8.611531631450015,
+        "dtype": "torch.float32",
+        "mode": "sparse",
+        "numel": 8390656,
+        "relative_l2_error": 4.815492522525027e-10,
+        "shape": [
+          8194,
+          1024
+        ],
+        "target_changed_params": 6144,
+        "target_l2_norm": 8.611531635596892
+      },
+      "tfmr.layers.16.mlp.down_proj.weight": {
+        "achieved_changed_params": 2048,
+        "achieved_l2_norm": 0.9433238271844421,
+        "dtype": "torch.float32",
+        "mode": "sparse",
+        "numel": 4194304,
+        "relative_l2_error": 2.017847934950665e-10,
+        "shape": [
+          1024,
+          4096
+        ],
+        "target_changed_params": 2048,
+        "target_l2_norm": 0.9433238273747905
+      },
+      "tfmr.layers.16.mlp.gate_proj.weight": {
+        "achieved_changed_params": 2048,
+        "achieved_l2_norm": 10.835678191727009,
+        "dtype": "torch.float32",
+        "mode": "sparse",
+        "numel": 4194304,
+        "relative_l2_error": 6.844876989182749e-10,
+        "shape": [
+          4096,
+          1024
+        ],
+        "target_changed_params": 2048,
+        "target_l2_norm": 10.835678199143898
+      },
+      "tfmr.layers.16.mlp.up_proj.weight": {
+        "achieved_changed_params": 2048,
+        "achieved_l2_norm": 1.0809672048197791,
+        "dtype": "torch.float32",
+        "mode": "sparse",
+        "numel": 4194304,
+        "relative_l2_error": 2.2167769536951988e-10,
+        "shape": [
+          4096,
+          1024
+        ],
+        "target_changed_params": 2048,
+        "target_l2_norm": 1.0809672050594055
+      }
+    }
+  },
+  "metadata_source": "/scratch/users/ntu/veer001/phonocode/runs/m4_random_control/matched_layers.json",
+  "output_dir": "/scratch/users/ntu/veer001/phonocode/checkpoints/m4_random_control",
+  "seed": 1337,
+  "summary": {
+    "max_relative_l2_error": 6.844876989182749e-10,
+    "num_target_layers": 6,
+    "total_achieved_changed_params": 21504,
+    "total_achieved_l2_norm": 34.79194148007871,
+    "total_target_changed_params": 21504,
+    "total_target_l2_norm": 34.79194146679569
+  },
+  "tolerance": 1e-05,
+  "zero_gradient": true
+}

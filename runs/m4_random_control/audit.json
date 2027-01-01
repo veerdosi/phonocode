@@ -1,0 +1,105 @@
+{
+  "script": "baselines/random_edit_control.py",
+  "script_sha256": "28d1e4999b90dcc5dc96451cb82ad2d203ec531d52265af14169139d1a2398ba",
+  "config": {},
+  "control_for": "m4_final",
+  "seed": 1337,
+  "layers": {
+    "flow.input_embedding.weight": {
+      "changed_params": 3072,
+      "dtype": "torch.float32",
+      "file": "s3gen.safetensors",
+      "l2_norm": 31.850115653496477,
+      "linf_norm": 2.1309916973114014,
+      "shape": [
+        6561,
+        512
+      ],
+      "sparsity": 0.9990855052583447,
+      "tensor_key": "flow.input_embedding.weight",
+      "total_params": 3359232
+    },
+    "speech_emb.weight": {
+      "changed_params": 6144,
+      "dtype": "torch.float32",
+      "file": "t3_cfg.safetensors",
+      "l2_norm": 1.5558200272391023,
+      "linf_norm": 0.07105480507016182,
+      "shape": [
+        8194,
+        1024
+      ],
+      "sparsity": 0.9992677568952892,
+      "tensor_key": "speech_emb.weight",
+      "total_params": 8390656
+    },
+    "speech_head.weight": {
+      "changed_params": 6144,
+      "dtype": "torch.float32",
+      "file": "t3_cfg.safetensors",
+      "l2_norm": 8.611531631450015,
+      "linf_norm": 0.38796067237854004,
+      "shape": [
+        8194,
+        1024
+      ],
+      "sparsity": 0.9992677568952892,
+      "tensor_key": "speech_head.weight",
+      "total_params": 8390656
+    },
+    "tfmr.layers.16.mlp.down_proj.weight": {
+      "changed_params": 2048,
+      "dtype": "torch.float32",
+      "file": "t3_cfg.safetensors",
+      "l2_norm": 0.9433238271844421,
+      "linf_norm": 0.07560668885707855,
+      "shape": [
+        1024,
+        4096
+      ],
+      "sparsity": 0.99951171875,
+      "tensor_key": "tfmr.layers.16.mlp.down_proj.weight",
+      "total_params": 4194304
+    },
+    "tfmr.layers.16.mlp.gate_proj.weight": {
+      "changed_params": 2048,
+      "dtype": "torch.float32",
+      "file": "t3_cfg.safetensors",
+      "l2_norm": 10.835678191727009,
+      "linf_norm": 0.8869125843048096,
+      "shape": [
+        4096,
+        1024
+      ],
+      "sparsity": 0.99951171875,
+      "tensor_key": "tfmr.layers.16.mlp.gate_proj.weight",
+      "total_params": 4194304
+    },
+    "tfmr.layers.16.mlp.up_proj.weight": {
+      "changed_params": 2048,
+      "dtype": "torch.float32",
+      "file": "t3_cfg.safetensors",
+      "l2_norm": 1.0809672048197791,
+      "linf_norm": 0.08255568519234657,
+      "shape": [
+        4096,
+        1024
+      ],
+      "sparsity": 0.99951171875,
+      "tensor_key": "tfmr.layers.16.mlp.up_proj.weight",
+      "total_params": 4194304
+    }
+  },
+  "sha256": {
+    "ve.safetensors": "f0921cab452fa278bc25cd23ffd59d36f816d7dc5181dd1bef9751a7fb61f63c",
+    "t3_cfg.safetensors": "65870b2fc9280773645b062bfa02906dccef47ef9435d754db19336e01417890",
+    "s3gen.safetensors": "3e00a889ad9081a0b1ace2b85cc8e6596278ab3e20b97694439d50bd5304ccfa",
+    "tokenizer.json": "d71e3a44eabb1784df9a68e9f95b251ecbf1a7af6a9f50835856b2ca9d8c14a5",
+    "conds.pt": "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e"
+  },
+  "immutable_sha256": {
+    "conds.pt": "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e",
+    "tokenizer.json": "d71e3a44eabb1784df9a68e9f95b251ecbf1a7af6a9f50835856b2ca9d8c14a5",
+    "ve.safetensors": "f0921cab452fa278bc25cd23ffd59d36f816d7dc5181dd1bef9751a7fb61f63c"
+  }
+}

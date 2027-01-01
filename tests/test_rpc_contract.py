@@ -155,7 +155,7 @@ def test_shell_scripts_syntax_and_hpc_hygiene() -> None:
     common_txt = (SCRIPTS_DIR / "hpc_common.sh").read_text(encoding="utf-8")
     assert "ssh -o BatchMode=yes aspire2a" in common_txt
     assert 'rsync -az -e "ssh -o BatchMode=yes"' in common_txt
-    assert "ssh -O check aspire2a" in common_txt
+    assert "ssh -o BatchMode=yes -O check aspire2a" in common_txt
     assert "qstat -u" in common_txt
     assert "qstat -fx" in common_txt
 
@@ -269,7 +269,8 @@ def test_rpc_lifecycle_and_reload_weights_keeps_asr_and_ve_resident(tmp_path: Pa
         assert backend.speaker_encoder_load_count == 1
         assert backend.tts_load_count == 1
         assert backend.weight_reload_count == 1
-        assert read_json_file(dirs["status_file"])["loaded_weights"] == edited_weights
+        # The worker writes the response before publishing its new idle status.
+        assert _wait_for_state(dirs["status_file"], "idle")["loaded_weights"] == edited_weights
 
         # Restore base weights
         req_restore = make_request(
@@ -284,6 +285,7 @@ def test_rpc_lifecycle_and_reload_weights_keeps_asr_and_ve_resident(tmp_path: Pa
         assert backend.asr_load_count == 1
         assert backend.speaker_encoder_load_count == 1
         assert backend.weight_reload_count == 2
+        assert _wait_for_state(dirs["status_file"], "idle")["loaded_weights"] == "base"
 
         # 6. shutdown
         req_shut = make_request("shutdown", payload={"reason": "test_complete"}, job_id="job_shutdown_01")

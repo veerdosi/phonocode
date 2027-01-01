@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:">
+<title>PhonoCode · Listen to Hinglish</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d302e;--muted:#546967;--wire:#d3dbd5;--accent:#00675d;--teal:#cdebe0;--paper:#f6f7f3;--pale:#e8eeea;--bright:#e7fa92}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+button,select,textarea{font:inherit;color:inherit;border:1px solid var(--wire);border-radius:8px;background:#fff;padding:.55rem .85rem}
+select,button{cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #c87018;outline-offset:3px}
+button:hover,select:hover{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+header{background:var(--ink);color:#fff}
+.bar,.row,.actions,.player,.label,.tabs,.controls{display:flex;align-items:center;gap:12px}
+.bar,.row,.controls{justify-content:space-between}
+.bar,main{width:min(1040px,calc(100% - 44px));margin:auto}
+.bar{padding:17px 0}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;letter-spacing:-.5px}
+.brand svg{stroke:var(--bright);stroke-width:2.5;stroke-linecap:round}
+small,.help,footer{font-size:13px;color:var(--muted)}
+.actions{gap:8px;flex-wrap:wrap}
+.actions button{background:none;color:white;border-color:#647472;font-weight:520;font-size:14px}
+.actions button:hover{background:#374d49}
+main{padding:30px 0 40px}
+.tabs{border-bottom:1px solid var(--wire);gap:24px}
+.tabs button{padding:0 0 12px;font-size:15px;border:0;border-radius:0;background:none;color:var(--muted);border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:650}
+.tabs button span{font-size:12px;background:var(--pale);padding:2px 6px;border-radius:6px;margin-left:6px;font-weight:500}
+#saved{margin-left:auto;font-size:13px;color:var(--muted);text-align:right}
+.top{margin:22px 0;scroll-margin-top:14px}
+.top select{font-size:14px;background:none;padding:6px 10px}
+.kicker{font:600 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px;color:var(--accent)}
+#identity{background:#f9deb3;color:#754c0f;border-radius:4px;padding:3px 6px;letter-spacing:.2px}
+h1{font:500 clamp(26px,3.1vw,36px)/1.25 Georgia,serif;letter-spacing:-.5px;margin:16px 0 12px;text-wrap:pretty;max-width:940px}
+h2{font-size:16px;font-weight:650;margin:0}
+mark{background:#dcf577;color:inherit;border-radius:4px;padding:0 .06em}
+p{margin:0}
+#prompt{margin:0 0 24px}
+#instruction{font-size:15px;color:var(--muted)}
+#players{border:1px solid var(--wire);border-radius:14px;overflow:hidden;background:white}
+.player{gap:18px;padding:16px 20px}
+.player+.player{border-top:1px solid #dde3df}
+.player.playing{background:#edf8f3}
+.player .label{flex:0 0 42px;font-size:23px;font-weight:590;justify-content:center}
+.play{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;padding:0;color:white;background:var(--accent);border:0}
+.play:hover,.next:hover{background:#084c45}
+.play svg{width:20px;height:20px;fill:currentColor}
+.seek{position:relative;flex:1;min-width:0;height:42px}
+.seek svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.seek input{position:absolute;inset:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;width:100%;margin:0}
+.seek input::-webkit-slider-thumb{appearance:none;width:3px;height:42px;border-radius:3px;background:var(--accent)}
+.seek input::-moz-range-thumb{width:3px;height:42px;border:0;background:var(--accent)}
+.time{font:13px ui-monospace,monospace;color:var(--muted);min-width:86px;text-align:center}
+.rating{flex:0 0 194px;font-size:14px;min-width:0}
+.key{display:none;min-width:116px;font-size:14px;color:var(--accent);font-weight:600}
+.revealed .key{display:block}
+.controls{margin:10px 0 24px}
+.controls select{font-size:13px;padding:4px 8px}
+kbd{font:12px ui-monospace,monospace;background:#fff;border:1px solid var(--wire);border-radius:4px;padding:1px 5px}
+#picks{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+#picks button{font-size:14px;font-weight:550;min-width:62px}
+#picks [aria-pressed=true]{background:var(--teal);border-color:var(--accent);color:#00594d}
+textarea{width:100%;resize:vertical;height:70px;display:block;font-size:15px;margin-top:6px}
+.nav{margin-top:23px}
+.nav button{min-width:100px}
+.next{background:var(--accent);color:#fff;border-color:var(--accent)}
+#jump{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
+#jump button{border-radius:6px;background:#e5eae6;border:1px solid transparent;min-width:31px;padding:6px 4px;font-size:13px}
+#jump .done{background:var(--teal);color:var(--accent)}
+#jump .here{color:#fff;background:var(--ink);border-color:var(--ink)}
+footer{border-top:1px solid var(--wire);margin-top:26px;padding-top:14px;line-height:1.65}
+#warning{color:#a12d14;font-weight:600}
+@media(max-width:850px){
+.player{display:grid;grid-template-columns:24px 42px minmax(60px,1fr) auto;gap:8px 13px}
+.rating{grid-column:3/-1;width:100%;padding:6px 10px}
+.revealed .key{grid-row:3;grid-column:3/-1}
+#jump button{min-width:25px}
+}
+@media(max-width:680px){
+.bar,main{width:calc(100% - 26px)}
+main{padding:18px 0}.bar{padding:12px 0;flex-wrap:wrap}
+.brand{font-size:17px}.actions button{font-size:12px;padding:6px}
+.tabs{gap:16px;flex-wrap:wrap}.tabs button{font-size:14px}
+#saved{font-size:12px}.top{margin:14px 0}.top select{max-width:48%}
+#prompt{margin-bottom:18px}.player{padding:12px 10px}
+.player .label{font-size:20px}.time{font-size:11px;min-width:74px}
+.help{display:none}.controls{justify-content:flex-end;margin:10px 0 16px}
+.nav{display:grid;grid-template-columns:1fr 1fr}.nav #jump{grid-area:1/1/2/3;margin-bottom:8px}
+#jump button{min-width:23px;font-size:12px}.nav button{min-width:0}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 28 24" width="29" height="26" aria-hidden="true"><path d="M2 10v4M8 5v14M14 2v20M20 6v12M26 9v6"/></svg>PhonoCode</div>
+<div class="actions"><button id="export">Save ratings</button><button id="reveal">Reveal labels</button></div>
+</div></header>
+<main>
+<div class="tabs"><button id="dev">Dev &amp; English <span>11</span></button><button id="test">New contexts <span>12</span></button><div id="saved" aria-live="polite"></div></div>
+<div class="row top"><div class="kicker">M4 &nbsp;·&nbsp; <span id="number"></span> &nbsp;<span id="identity" hidden>Revealed</span></div><select id="chooser" aria-label="Go to prompt"></select></div>
+<section id="prompt">
+<h1 id="sentence" lang="en" aria-live="polite"></h1>
+<p id="instruction"></p>
+</section>
+<p id="warning" role="alert"></p>
+<section id="players" aria-label="Compare three recordings"></section>
+<div class="controls">
+<p class="help"><kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> play or pause &nbsp; · &nbsp; <kbd>←</kbd> <kbd>→</kbd> change prompt</p>
+<label><small>Playback speed &nbsp;</small><select id="speed"><option value="1">1×</option><option value=".85">0.85×</option><option value=".7">0.7×</option></select></label>
+</div>
+<h2 id="chooseTitle">Which clip sounds most natural in this sentence?</h2>
+<div id="picks" role="group" aria-labelledby="chooseTitle"></div>
+<label for="notes"><small>Listening notes</small></label>
+<textarea id="notes" placeholder="Vowel, word ending, pace or voice changes…"></textarea>
+<div class="row nav"><button id="prev">← Previous</button><div id="jump" aria-label="Prompts"></div><button class="next" id="next">Next →</button></div>
+<footer>Clip order is shuffled separately for each prompt. You can mark a tie or reject all three. The new contexts are separate from the 48-prompt dev evaluation. Ratings stay in this browser when storage is available. Save ratings to keep a JSON copy. No audio or notes are sent anywhere.</footer>
+</main>
+<script>
+"use strict";
+const items=__REVIEW_ITEMS__;
+const token="phonocode-m4-__FINGERPRINT__";
+const byId=id=>document.getElementById(id);
+const make=(tag,cls,text)=>{
+  const node=document.createElement(tag);
+  if(cls)node.className=cls;
+  if(text!==undefined)node.textContent=text;
+  return node;
+};
+const letters="ABC", speech=["English","Hindi","Other","Unclear"], english=["Clear","Changed","Unclear"];
+const playIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12L7 20Z"/></svg>';
+const pauseIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+let index=0, notes={}, reveal=false, players=[], persist=true;
+try{notes=JSON.parse(localStorage.getItem(token)||"{}")||{}}catch{persist=false}
+const key=()=>JSON.parse(atob("__BLIND_KEY__"));
+const entries=()=>items.map((item,i)=>({...item,i})).filter(a=>a.group===items[index].group);
+// Supplementary IDs end in E or H. Keep that cue hidden during listening.
+const promptId=i=>(items[i].group&&!reveal)?items[i].text.split(" ").slice(0,3).join(" ")+"…":items[i].id;
+const get=()=>notes[items[index].id]??={};
+function status(){
+  const list=entries(), n=list.filter(item=>notes[item.id]?.pick).length;
+  byId("saved").textContent=n+" / "+list.length+" rated"+(persist?"":" · session only");
+  [...byId("jump").children].forEach((el,j)=>el.classList.toggle("done",!!notes[list[j].id]?.pick));
+}
+function save(){
+  try{localStorage.setItem(token,JSON.stringify(notes))}catch{persist=false}
+  status();
+}
+function toggle(j){
+  const now=players[j];
+  if(!now)return;
+  if(!now.paused){now.pause();return}
+  players.forEach((p,i)=>{if(i!==j){p.pause();p.currentTime=0}});
+  now.playbackRate=Number(byId("speed").value);
+  now.play().catch(e=>{if(e.name!=="AbortError")byId("warning").textContent="Cannot play clip "+letters[j]+". Keep the audio folder beside this page."});
+}
+function player(entry,j){
+  const item=items[index],letter=letters[j],audio=new Audio(),row=make("div","player");
+  players.push(audio);
+  row.append(make("div","label",letter));
+  const play=make("button","play");play.innerHTML=playIcon;play.setAttribute("aria-label","Play "+letter);
+  play.onclick=()=>toggle(j);
+  const seek=make("div","seek"), bar=make("input");
+  bar.type="range";bar.min=0;bar.max=1000;bar.value=0;
+  bar.setAttribute("aria-label","Seek in clip "+letter);
+  const path=entry.peaks.map((amp,i)=>"M"+(i*4+2)+" "+(50-amp/2)+"v"+amp).join("");
+  seek.innerHTML='<svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 '+entry.peaks.length*4+' 100"><path stroke="#a4bdb4" stroke-width="2.5" d="'+path+'"/><clipPath id="mask'+j+'"><rect id="cursor'+j+'" width="0" height="100"/></clipPath><path clip-path="url(#mask'+j+')" stroke="#00675d" stroke-width="2.5" d="'+path+'"/></svg>';
+  const cursor=seek.querySelector("rect");
+  seek.append(bar);
+  const time=make("div","time","0.0 / – s");
+  function paint(){
+    if(!Number.isFinite(audio.duration)||audio.duration<=0)return;
+    const f=audio.currentTime/audio.duration;
+    bar.value=Math.round(f*1000);
+    cursor.setAttribute("width",f*entry.peaks.length*4);
+    time.textContent=audio.currentTime.toFixed(1)+" / "+audio.duration.toFixed(1)+" s";
+    bar.setAttribute("aria-valuetext",time.textContent);
+  }
+  bar.oninput=()=>{if(Number.isFinite(audio.duration)){audio.currentTime=audio.duration*Number(bar.value)/1000;paint()}};
+  audio.onloadedmetadata=paint;audio.ontimeupdate=paint;
+  audio.onplay=()=>{row.classList.add("playing");play.innerHTML=pauseIcon;play.setAttribute("aria-label","Pause "+letter)};
+  audio.onpause=()=>{row.classList.remove("playing");play.innerHTML=playIcon;play.setAttribute("aria-label","Play "+letter)};
+  audio.onended=()=>{audio.currentTime=0;paint()};
+  audio.onerror=()=>{byId("warning").textContent="Audio file missing. Keep the audio folder beside this page."};
+  audio.preload="metadata";audio.src=entry.file;
+  const rating=make("select","rating");
+  rating.setAttribute("aria-label",letter+(item.target?" pronunciation":" clarity"));
+  rating.add(new Option(item.target?"What did you hear?":"English clarity",""));
+  (item.target?speech:english).forEach(s=>rating.add(new Option(s,s)));
+  rating.value=get()[letter]||"";
+  rating.onchange=()=>{get()[letter]=rating.value;save()};
+  row.append(play,seek,time,rating,make("span","key",reveal?key()[index][j]:""));
+  byId("players").append(row);
+}
+function go(next){
+  if(next<0||next>=items.length)return;
+  players.forEach(p=>p.pause());players=[];index=next;
+  const item=items[index], list=entries(),local=list.findIndex(it=>it.i===index);
+  byId("warning").textContent="";
+  byId("identity").hidden=!reveal;
+  byId("dev").setAttribute("aria-pressed",item.group===0);byId("test").setAttribute("aria-pressed",item.group===1);
+  byId("number").textContent=(local+1)+" of "+list.length+(item.group&&!reveal?"":"  ·  "+item.id);
+  const title=byId("sentence");title.replaceChildren();
+  if(item.target){
+    const m=item.text.match(new RegExp("\\b"+item.target+"\\b","i"));
+    title.append(item.text.slice(0,m.index),make("mark","",m[0]),item.text.slice(m.index+m[0].length));
+  }else title.textContent=item.text;
+  byId("instruction").textContent=item.target?"Listen to the highlighted word. Rate which language it sounds like in each clip, then choose the best reading in context.":"Check the English for missing words, unnatural sounds and changes in the speaker’s voice.";
+  byId("players").replaceChildren();byId("players").classList.toggle("revealed",reveal);
+  item.files.forEach(player);
+  const picks=byId("picks");picks.replaceChildren();
+  ["A","B","C","Tie","None"].forEach(label=>{
+    const btn=make("button","",label);btn.setAttribute("aria-pressed",get().pick===label);
+    btn.onclick=()=>{
+      get().pick=get().pick===label?"":label;
+      [...picks.children].forEach(el=>el.setAttribute("aria-pressed",get().pick===el.textContent));
+      save();
+    };picks.append(btn);
+  });
+  byId("notes").value=get().notes||"";
+  byId("prev").disabled=index===0;
+  byId("next").disabled=index===items.length-1;
+  byId("next").textContent=local===list.length-1&&item.group===0?"New contexts →":"Next →";
+  byId("jump").replaceChildren();byId("chooser").replaceChildren();
+  list.forEach(({i},j)=>{
+    const id=promptId(i);
+    const b=make("button",i===index?"here":"",j+1);
+    b.onclick=()=>go(i);b.title=id;b.setAttribute("aria-label","Go to "+(j+1)+" · "+id);
+    if(i===index)b.setAttribute("aria-current","step");
+    byId("jump").append(b);
+    byId("chooser").add(new Option((j+1)+" · "+id,i,false,i===index));
+  });
+  status();
+  // Navigation is below the players. Keep the new sentence in view.
+  if(title.getBoundingClientRect().top<12)document.querySelector(".top").scrollIntoView();
+}
+byId("prev").onclick=()=>go(index-1);byId("next").onclick=()=>go(index+1);
+byId("dev").onclick=()=>go(0);byId("test").onclick=()=>go(items.findIndex(a=>a.group===1));
+byId("chooser").onchange=e=>go(Number(e.target.value));
+byId("speed").onchange=e=>players.forEach(p=>p.playbackRate=Number(e.target.value));
+byId("notes").oninput=e=>{get().notes=e.target.value;save()};
+byId("reveal").onclick=()=>{
+  if(!reveal&&!confirm("Reveal all three labels? Save your blind ratings first if needed."))return;
+  reveal=!reveal;
+  if(reveal){notes.labelsRevealed=true;save()}
+  byId("reveal").textContent=reveal?"Hide labels":"Reveal labels";go(index);
+};
+byId("export").onclick=()=>{
+  const data={packet:token,labelsVisible:reveal,labelsEverRevealed:!!notes.labelsRevealed,
+    ratings:items.map((x,i)=>({id:x.id,...notes[x.id],...(reveal?{key:key()[i]}:{})}))};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const link=make("a");link.href=URL.createObjectURL(blob);link.download=token+".json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+document.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName))return;
+  const k=letters.indexOf(e.key.toUpperCase());
+  if(k>=0)toggle(k);
+  if(e.key==="ArrowLeft")go(index-1);
+  if(e.key==="ArrowRight")go(index+1);
+});
+go(0);
+</script>
+</body>
+</html>

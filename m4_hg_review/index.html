@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:">
+<title>PhonoCode · Listen to Hinglish</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d302e;--muted:#546967;--wire:#d3dbd5;--accent:#00675d;--teal:#cdebe0;--paper:#f6f7f3;--pale:#e8eeea;--bright:#e7fa92}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+button,select,textarea{font:inherit;color:inherit;border:1px solid var(--wire);border-radius:8px;background:#fff;padding:.55rem .85rem}
+select,button{cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #c87018;outline-offset:3px}
+button:hover,select:hover{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+header{background:var(--ink);color:#fff}
+.bar,.row,.actions,.player,.label,.tabs,.controls{display:flex;align-items:center;gap:12px}
+.bar,.row,.controls{justify-content:space-between}
+.bar,main{width:min(1040px,calc(100% - 44px));margin:auto}
+.bar{padding:17px 0}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;letter-spacing:-.5px}
+.brand svg{stroke:var(--bright);stroke-width:2.5;stroke-linecap:round}
+small,.help,footer{font-size:13px;color:var(--muted)}
+.actions{gap:8px;flex-wrap:wrap}
+.actions button{background:none;color:white;border-color:#647472;font-weight:520;font-size:14px}
+.actions button:hover{background:#374d49}
+main{padding:30px 0 40px}
+.tabs{border-bottom:1px solid var(--wire);gap:24px}
+.tabs button{padding:0 0 12px;font-size:15px;border:0;border-radius:0;background:none;color:var(--muted);border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:650}
+.tabs button span{font-size:12px;background:var(--pale);padding:2px 6px;border-radius:6px;margin-left:6px;font-weight:500}
+#saved{margin-left:auto;font-size:13px;color:var(--muted);text-align:right}
+.top{margin:22px 0;scroll-margin-top:14px}
+.top select{font-size:14px;background:none;padding:6px 10px}
+.kicker{font:600 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px;color:var(--accent)}
+#identity{background:#f9deb3;color:#754c0f;border-radius:4px;padding:3px 6px;letter-spacing:.2px}
+h1{font:500 clamp(26px,3.1vw,36px)/1.25 Georgia,serif;letter-spacing:-.5px;margin:16px 0 12px;text-wrap:pretty;max-width:940px}
+h2{font-size:16px;font-weight:650;margin:0}
+mark{background:#dcf577;color:inherit;border-radius:4px;padding:0 .06em}
+p{margin:0}
+#prompt{margin:0 0 24px}
+#instruction{font-size:15px;color:var(--muted)}
+#players{border:1px solid var(--wire);border-radius:14px;overflow:hidden;background:white}
+.player{gap:18px;padding:16px 20px}
+.player+.player{border-top:1px solid #dde3df}
+.player.playing{background:#edf8f3}
+.player .label{flex:0 0 42px;font-size:23px;font-weight:590;justify-content:center}
+.play{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;padding:0;color:white;background:var(--accent);border:0}
+.play:hover,.next:hover{background:#084c45}
+.play svg{width:20px;height:20px;fill:currentColor}
+.seek{position:relative;flex:1;min-width:0;height:42px}
+.seek svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.seek input{position:absolute;inset:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;width:100%;margin:0}
+.seek input::-webkit-slider-thumb{appearance:none;width:3px;height:42px;border-radius:3px;background:var(--accent)}
+.seek input::-moz-range-thumb{width:3px;height:42px;border:0;background:var(--accent)}
+.time{font:13px ui-monospace,monospace;color:var(--muted);min-width:86px;text-align:center}
+.rating{flex:0 0 194px;font-size:14px;min-width:0}
+.key{display:none;min-width:116px;font-size:14px;color:var(--accent);font-weight:600}
+.revealed .key{display:block}
+.controls{margin:10px 0 24px}
+.controls select{font-size:13px;padding:4px 8px}
+kbd{font:12px ui-monospace,monospace;background:#fff;border:1px solid var(--wire);border-radius:4px;padding:1px 5px}
+#picks{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+#picks button{font-size:14px;font-weight:550;min-width:62px}
+#picks [aria-pressed=true]{background:var(--teal);border-color:var(--accent);color:#00594d}
+textarea{width:100%;resize:vertical;height:70px;display:block;font-size:15px;margin-top:6px}
+.nav{margin-top:23px}
+.nav button{min-width:100px}
+.next{background:var(--accent);color:#fff;border-color:var(--accent)}
+#jump{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
+#jump button{border-radius:6px;background:#e5eae6;border:1px solid transparent;min-width:31px;padding:6px 4px;font-size:13px}
+#jump .done{background:var(--teal);color:var(--accent)}
+#jump .here{color:#fff;background:var(--ink);border-color:var(--ink)}
+footer{border-top:1px solid var(--wire);margin-top:26px;padding-top:14px;line-height:1.65}
+#warning{color:#a12d14;font-weight:600}
+@media(max-width:850px){
+.player{display:grid;grid-template-columns:24px 42px minmax(60px,1fr) auto;gap:8px 13px}
+.rating{grid-column:3/-1;width:100%;padding:6px 10px}
+.revealed .key{grid-row:3;grid-column:3/-1}
+#jump button{min-width:25px}
+}
+@media(max-width:680px){
+.bar,main{width:calc(100% - 26px)}
+main{padding:18px 0}.bar{padding:12px 0;flex-wrap:wrap}
+.brand{font-size:17px}.actions button{font-size:12px;padding:6px}
+.tabs{gap:16px;flex-wrap:wrap}.tabs button{font-size:14px}
+#saved{font-size:12px}.top{margin:14px 0}.top select{max-width:48%}
+#prompt{margin-bottom:18px}.player{padding:12px 10px}
+.player .label{font-size:20px}.time{font-size:11px;min-width:74px}
+.help{display:none}.controls{justify-content:flex-end;margin:10px 0 16px}
+.nav{display:grid;grid-template-columns:1fr 1fr}.nav #jump{grid-area:1/1/2/3;margin-bottom:8px}
+#jump button{min-width:23px;font-size:12px}.nav button{min-width:0}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 28 24" width="29" height="26" aria-hidden="true"><path d="M2 10v4M8 5v14M14 2v20M20 6v12M26 9v6"/></svg>PhonoCode</div>
+<div class="actions"><button id="export">Save ratings</button><button id="reveal">Reveal labels</button></div>
+</div></header>
+<main>
+<div class="tabs"><button id="dev">Dev &amp; English <span>11</span></button><button id="test">New contexts <span>12</span></button><div id="saved" aria-live="polite"></div></div>
+<div class="row top"><div class="kicker">M4 &nbsp;·&nbsp; <span id="number"></span> &nbsp;<span id="identity" hidden>Revealed</span></div><select id="chooser" aria-label="Go to prompt"></select></div>
+<section id="prompt">
+<h1 id="sentence" lang="en" aria-live="polite"></h1>
+<p id="instruction"></p>
+</section>
+<p id="warning" role="alert"></p>
+<section id="players" aria-label="Compare three recordings"></section>
+<div class="controls">
+<p class="help"><kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> play or pause &nbsp; · &nbsp; <kbd>←</kbd> <kbd>→</kbd> change prompt</p>
+<label><small>Playback speed &nbsp;</small><select id="speed"><option value="1">1×</option><option value=".85">0.85×</option><option value=".7">0.7×</option></select></label>
+</div>
+<h2 id="chooseTitle">Which clip sounds most natural in this sentence?</h2>
+<div id="picks" role="group" aria-labelledby="chooseTitle"></div>
+<label for="notes"><small>Listening notes</small></label>
+<textarea id="notes" placeholder="Vowel, word ending, pace or voice changes…"></textarea>
+<div class="row nav"><button id="prev">← Previous</button><div id="jump" aria-label="Prompts"></div><button class="next" id="next">Next →</button></div>
+<footer>Clip order is shuffled separately for each prompt. You can mark a tie or reject all three. The new contexts are separate from the 48-prompt dev evaluation. Ratings stay in this browser when storage is available. Save ratings to keep a JSON copy. No audio or notes are sent anywhere.</footer>
+</main>
+<script>
+"use strict";
+const items=[{"id": "R0_03", "group": 0, "text": "A brisk autumn wind scattered maple leaves across the wooden porch.", "target": null, "files": [{"file": "audio/01-A.wav", "peaks": [4, 4, 61, 64, 40, 53, 100, 98, 66, 61, 27, 23, 9, 66, 82, 91, 74, 82, 82, 71, 70, 86, 83, 80, 75, 73, 53, 46, 45, 11, 80, 91, 67, 80, 79, 69, 72, 81, 82, 44, 34, 86, 74, 55, 61, 61, 59, 41, 48, 51, 47, 20, 24, 74, 79, 72, 57, 26, 24, 72, 49, 71, 78, 53, 73, 71, 36, 23, 59, 79, 76, 64, 37, 19, 20, 56, 55, 42, 24, 11, 4, 4, 4, 4]}, {"file": "audio/01-B.wav", "peaks": [4, 4, 61, 64, 40, 53, 100, 98, 66, 61, 27, 23, 9, 66, 82, 91, 74, 82, 82, 71, 70, 86, 83, 80, 75, 73, 53, 46, 45, 11, 80, 91, 67, 80, 79, 69, 72, 81, 82, 44, 34, 86, 74, 55, 61, 61, 59, 41, 48, 51, 47, 20, 24, 74, 79, 72, 57, 26, 24, 72, 49, 71, 78, 53, 73, 71, 36, 23, 59, 79, 76, 64, 37, 19, 20, 56, 55, 42, 24, 11, 4, 4, 4, 4]}, {"file": "audio/01-C.wav", "peaks": [4, 4, 63, 78, 50, 51, 99, 100, 62, 50, 31, 22, 9, 72, 85, 78, 79, 82, 79, 77, 80, 85, 81, 72, 70, 76, 63, 36, 24, 40, 51, 15, 70, 91, 82, 59, 84, 74, 45, 69, 79, 81, 65, 25, 70, 76, 60, 79, 78, 78, 57, 57, 65, 45, 25, 50, 89, 80, 60, 41, 15, 69, 60, 50, 70, 57, 66, 64, 31, 22, 25, 61, 51, 35, 22, 6, 36, 53, 46, 22, 7, 4, 4, 4]}]}, {"id": "M4_04", "group": 0, "text": "Weekend par kaafi log is naye cafe mein brunch karne aate hain.", "target": "log", "files": [{"file": "audio/02-A.wav", "peaks": [41, 96, 87, 39, 90, 87, 80, 68, 40, 12, 70, 92, 72, 21, 72, 62, 84, 82, 37, 58, 63, 61, 74, 68, 64, 47, 27, 9, 64, 80, 54, 48, 84, 83, 92, 77, 83, 74, 21, 84, 68, 28, 82, 91, 79, 75, 61, 34, 48, 78, 90, 80, 74, 69, 70, 53, 4, 4, 72, 82, 75, 67, 18, 33, 91, 80, 90, 100, 99, 62, 58, 81, 50, 64, 70, 44, 71, 74, 54, 42, 33, 28, 4, 5]}, {"file": "audio/02-B.wav", "peaks": [4, 8, 54, 87, 73, 66, 92, 80, 72, 37, 11, 79, 85, 45, 27, 78, 55, 78, 63, 26, 80, 75, 79, 75, 64, 46, 24, 13, 72, 74, 56, 82, 90, 77, 78, 86, 49, 58, 100, 38, 69, 78, 68, 64, 58, 54, 52, 53, 61, 42, 9, 6, 4, 4, 4, 48, 78, 80, 86, 87, 59, 24, 66, 87, 85, 76, 84, 65, 40, 82, 52, 73, 87, 51, 65, 80, 57, 47, 40, 48, 31, 9, 4, 5]}, {"file": "audio/02-C.wav", "peaks": [41, 96, 87, 39, 90, 87, 80, 68, 40, 12, 70, 92, 72, 21, 72, 62, 84, 82, 37, 58, 63, 61, 74, 68, 64, 47, 27, 9, 64, 80, 54, 48, 84, 83, 92, 77, 83, 74, 21, 84, 68, 28, 82, 91, 79, 75, 61, 34, 48, 78, 90, 80, 74, 69, 70, 53, 4, 4, 72, 82, 75, 67, 18, 33, 91, 80, 90, 100, 99, 62, 58, 81, 50, 64, 70, 44, 71, 74, 54, 42, 33, 28, 4, 5]}]}, {"id": "M4_05", "group": 0, "text": "He is my oldest college pal, hum dono saath mein hostel mein rehte the.", "target": "pal", "files": [{"file": "audio/03-A.wav", "peaks": [4, 8, 74, 95, 94, 68, 43, 81, 76, 31, 40, 73, 75, 62, 78, 48, 16, 31, 84, 76, 82, 44, 25, 45, 80, 73, 59, 61, 56, 28, 10, 9, 8, 8, 8, 4, 9, 75, 91, 100, 70, 91, 91, 93, 67, 33, 79, 89, 75, 41, 53, 77, 78, 77, 72, 50, 23, 25, 58, 49, 36, 65, 86, 82, 81, 79, 80, 76, 71, 45, 27, 71, 77, 65, 69, 31, 72, 33, 52, 67, 41, 29, 20, 4]}, {"file": "audio/03-B.wav", "peaks": [4, 9, 83, 100, 92, 81, 48, 78, 90, 74, 40, 85, 98, 84, 78, 71, 42, 32, 67, 79, 66, 62, 46, 19, 42, 75, 54, 39, 31, 18, 5, 4, 7, 61, 89, 80, 86, 87, 89, 83, 81, 54, 59, 87, 81, 64, 36, 80, 82, 58, 31, 78, 87, 77, 67, 74, 77, 45, 41, 62, 87, 74, 66, 50, 33, 67, 84, 83, 78, 67, 77, 75, 47, 55, 73, 53, 58, 55, 38, 32, 16, 8, 5, 4]}, {"file": "audio/03-C.wav", "peaks": [4, 9, 78, 89, 100, 93, 53, 60, 86, 88, 52, 67, 96, 92, 70, 84, 60, 39, 32, 74, 79, 66, 61, 44, 17, 40, 71, 56, 40, 37, 18, 6, 4, 4, 16, 91, 84, 81, 78, 100, 80, 81, 77, 52, 68, 93, 88, 75, 36, 78, 88, 63, 35, 69, 85, 81, 80, 66, 86, 63, 47, 25, 85, 84, 70, 64, 49, 39, 73, 89, 85, 81, 78, 42, 60, 86, 64, 66, 59, 42, 33, 31, 8, 4]}]}, {"id": "M4_03", "group": 0, "text": "Server crash hone ke turant baad error log check karna bahut zaroori hai.", "target": "log", "files": [{"file": "audio/04-A.wav", "peaks": [41, 75, 97, 69, 76, 45, 27, 96, 95, 77, 58, 65, 26, 21, 81, 90, 85, 66, 31, 86, 76, 62, 40, 11, 30, 85, 91, 94, 89, 66, 21, 81, 88, 70, 41, 64, 61, 57, 39, 20, 6, 4, 78, 94, 100, 86, 90, 94, 85, 78, 33, 21, 65, 81, 68, 24, 19, 28, 94, 86, 83, 78, 71, 40, 24, 88, 40, 80, 68, 36, 74, 98, 74, 85, 79, 79, 74, 44, 76, 61, 48, 45, 14, 4]}, {"file": "audio/04-B.wav", "peaks": [4, 27, 53, 90, 76, 91, 55, 27, 91, 78, 72, 66, 41, 9, 11, 72, 84, 80, 51, 71, 82, 30, 73, 83, 91, 64, 68, 57, 52, 9, 4, 82, 100, 88, 63, 62, 47, 54, 22, 7, 72, 86, 83, 87, 77, 85, 90, 74, 31, 62, 70, 65, 22, 13, 30, 69, 82, 80, 87, 42, 96, 79, 48, 60, 71, 29, 17, 31, 75, 67, 78, 90, 78, 79, 62, 53, 88, 68, 57, 46, 13, 5, 4, 4]}, {"file": "audio/04-C.wav", "peaks": [34, 67, 91, 57, 76, 32, 23, 92, 88, 71, 59, 57, 14, 47, 80, 86, 81, 32, 41, 81, 72, 53, 26, 7, 50, 73, 88, 79, 76, 37, 10, 85, 70, 52, 64, 61, 58, 48, 22, 10, 4, 60, 100, 87, 86, 70, 86, 74, 72, 37, 25, 65, 80, 72, 23, 20, 26, 83, 84, 75, 78, 70, 40, 23, 83, 32, 80, 69, 37, 74, 87, 75, 64, 53, 70, 58, 49, 58, 88, 63, 45, 26, 8, 4]}]}, {"id": "M4_06", "group": 0, "text": "Ek pal ruko, mujhe apna laptop charger aur notebook bag mein rakhne do.", "target": "pal", "files": [{"file": "audio/05-A.wav", "peaks": [8, 38, 95, 40, 59, 100, 92, 77, 88, 94, 33, 29, 87, 89, 75, 70, 32, 9, 51, 82, 73, 73, 70, 45, 83, 86, 22, 71, 88, 83, 85, 90, 72, 21, 31, 80, 84, 26, 54, 51, 94, 86, 57, 55, 84, 62, 52, 89, 90, 85, 94, 70, 24, 45, 92, 48, 16, 65, 83, 76, 79, 64, 29, 48, 77, 75, 77, 83, 83, 76, 38, 19, 63, 69, 53, 36, 62, 52, 35, 38, 40, 20, 4, 4]}, {"file": "audio/05-B.wav", "peaks": [7, 64, 92, 27, 76, 97, 81, 77, 100, 64, 24, 83, 90, 74, 68, 27, 10, 71, 85, 80, 58, 53, 71, 93, 23, 14, 92, 92, 84, 36, 47, 98, 95, 35, 16, 70, 90, 36, 46, 55, 86, 77, 38, 60, 76, 82, 61, 51, 15, 6, 4, 64, 94, 98, 94, 74, 22, 87, 40, 15, 88, 86, 79, 71, 37, 23, 13, 39, 83, 90, 88, 92, 67, 23, 75, 75, 41, 86, 88, 78, 61, 48, 4, 5]}, {"file": "audio/05-C.wav", "peaks": [7, 64, 92, 27, 76, 97, 81, 77, 100, 64, 24, 83, 90, 74, 68, 27, 10, 71, 85, 80, 58, 53, 71, 93, 23, 14, 92, 92, 84, 36, 47, 98, 95, 35, 16, 70, 90, 36, 46, 55, 86, 77, 38, 60, 76, 82, 61, 51, 15, 6, 4, 64, 94, 98, 94, 74, 22, 87, 40, 15, 88, 86, 79, 71, 37, 23, 13, 39, 83, 90, 88, 92, 67, 23, 75, 75, 41, 86, 88, 78, 61, 48, 4, 5]}]}, {"id": "M4_02", "group": 0, "text": "Aaj shaam ko main office se seedha airport ke liye nikal jaunga.", "target": "main", "files": [{"file": "audio/06-A.wav", "peaks": [4, 39, 90, 73, 58, 87, 94, 83, 66, 74, 97, 82, 55, 35, 93, 88, 88, 92, 100, 97, 94, 56, 73, 60, 26, 42, 58, 48, 35, 25, 26, 29, 29, 91, 88, 58, 42, 82, 52, 34, 80, 56, 37, 77, 94, 44, 17, 62, 72, 64, 39, 42, 17, 4, 30, 78, 96, 90, 83, 83, 62, 86, 82, 87, 81, 72, 24, 39, 76, 71, 49, 57, 98, 81, 89, 62, 75, 57, 44, 44, 32, 8, 4, 5]}, {"file": "audio/06-B.wav", "peaks": [4, 10, 97, 74, 61, 95, 95, 81, 77, 75, 100, 83, 64, 37, 80, 89, 86, 91, 94, 91, 83, 68, 57, 59, 24, 35, 86, 77, 46, 35, 12, 32, 28, 76, 63, 77, 77, 68, 63, 38, 78, 72, 21, 83, 90, 24, 22, 57, 78, 67, 50, 20, 39, 7, 22, 28, 82, 84, 64, 78, 94, 92, 85, 80, 73, 59, 27, 28, 70, 75, 74, 64, 76, 71, 66, 58, 69, 80, 76, 58, 35, 14, 5, 4]}, {"file": "audio/06-C.wav", "peaks": [4, 45, 89, 71, 75, 87, 77, 96, 89, 83, 94, 91, 89, 60, 33, 86, 77, 70, 75, 93, 89, 69, 51, 78, 57, 25, 85, 81, 50, 48, 36, 6, 8, 7, 13, 39, 100, 83, 36, 51, 46, 87, 83, 47, 68, 92, 59, 67, 91, 37, 21, 86, 93, 77, 30, 35, 38, 69, 74, 49, 77, 62, 67, 84, 82, 91, 90, 70, 53, 97, 96, 73, 69, 98, 82, 65, 34, 71, 59, 41, 33, 12, 4, 4]}]}, {"id": "M4_01", "group": 0, "text": "Code review ke baad humne fix ko main branch mein merge kar diya.", "target": "main", "files": [{"file": "audio/07-A.wav", "peaks": [4, 4, 30, 100, 93, 75, 79, 88, 47, 73, 72, 63, 53, 22, 32, 32, 85, 92, 86, 83, 73, 52, 82, 80, 52, 26, 29, 97, 81, 77, 64, 60, 51, 43, 10, 6, 14, 80, 33, 47, 26, 60, 98, 91, 82, 78, 80, 75, 74, 90, 61, 83, 77, 61, 55, 49, 55, 45, 8, 62, 88, 79, 79, 87, 95, 84, 85, 79, 50, 70, 17, 32, 81, 73, 51, 78, 71, 76, 62, 52, 39, 8, 4, 4]}, {"file": "audio/07-B.wav", "peaks": [4, 10, 79, 98, 90, 69, 100, 51, 84, 87, 78, 52, 14, 38, 82, 90, 69, 88, 64, 67, 77, 49, 24, 9, 22, 75, 80, 84, 86, 84, 74, 19, 4, 4, 4, 7, 55, 63, 50, 44, 27, 83, 85, 84, 61, 16, 71, 87, 82, 88, 80, 20, 55, 78, 89, 82, 74, 65, 66, 85, 79, 63, 60, 26, 55, 83, 93, 89, 85, 52, 65, 72, 78, 54, 28, 41, 42, 58, 73, 67, 54, 37, 7, 4]}, {"file": "audio/07-C.wav", "peaks": [4, 4, 30, 100, 93, 75, 79, 88, 47, 73, 72, 63, 53, 22, 32, 32, 85, 92, 86, 83, 73, 52, 82, 80, 52, 26, 29, 97, 81, 77, 64, 60, 51, 43, 10, 6, 14, 80, 33, 47, 26, 60, 98, 91, 82, 78, 80, 75, 74, 90, 61, 83, 77, 61, 55, 49, 55, 45, 8, 62, 88, 79, 79, 87, 95, 84, 85, 79, 50, 70, 17, 32, 81, 73, 51, 78, 71, 76, 62, 52, 39, 8, 4, 4]}]}, {"id": "M4_07", "group": 0, "text": "Balcony par chalo, abhi sun set hone wala hai aur view amazing lag raha hai.", "target": "sun", "files": [{"file": "audio/08-A.wav", "peaks": [4, 36, 87, 100, 76, 24, 89, 90, 79, 28, 54, 96, 98, 67, 62, 88, 89, 77, 84, 69, 61, 38, 8, 7, 4, 4, 78, 89, 65, 99, 73, 51, 92, 87, 86, 53, 59, 98, 59, 28, 62, 96, 90, 84, 83, 98, 92, 68, 73, 86, 77, 76, 56, 15, 55, 89, 66, 21, 71, 89, 95, 94, 89, 83, 58, 81, 78, 74, 78, 75, 56, 36, 75, 58, 30, 66, 42, 70, 72, 70, 63, 49, 8, 4]}, {"file": "audio/08-B.wav", "peaks": [4, 36, 87, 100, 76, 24, 89, 90, 79, 28, 54, 96, 98, 67, 62, 88, 89, 77, 84, 69, 61, 38, 8, 7, 4, 4, 78, 89, 65, 99, 73, 51, 92, 87, 86, 53, 59, 98, 59, 28, 62, 96, 90, 84, 83, 98, 92, 68, 73, 86, 77, 76, 56, 15, 55, 89, 66, 21, 71, 89, 95, 94, 89, 83, 58, 81, 78, 74, 78, 75, 56, 36, 75, 58, 30, 66, 42, 70, 72, 70, 63, 49, 8, 4]}, {"file": "audio/08-C.wav", "peaks": [4, 37, 83, 94, 76, 24, 88, 91, 87, 27, 33, 94, 77, 65, 67, 74, 53, 57, 62, 66, 50, 10, 4, 4, 34, 91, 51, 58, 80, 75, 52, 51, 89, 95, 92, 48, 86, 93, 58, 29, 15, 81, 86, 91, 83, 78, 95, 88, 83, 39, 79, 91, 88, 69, 36, 67, 75, 35, 70, 100, 92, 87, 87, 88, 65, 76, 77, 70, 73, 85, 71, 66, 80, 57, 75, 76, 67, 81, 71, 70, 61, 14, 4, 4]}]}, {"id": "R0_06", "group": 0, "text": "The bakery downtown starts pulling fresh sourdough loaves from the oven at dawn.", "target": null, "files": [{"file": "audio/09-A.wav", "peaks": [4, 10, 68, 61, 91, 97, 75, 25, 24, 76, 84, 74, 69, 100, 87, 79, 69, 42, 52, 78, 69, 75, 73, 59, 56, 47, 93, 81, 35, 35, 20, 60, 72, 65, 63, 41, 21, 70, 98, 76, 81, 80, 51, 85, 88, 79, 84, 71, 77, 89, 83, 68, 80, 91, 81, 65, 50, 54, 50, 30, 82, 87, 75, 45, 53, 87, 81, 50, 78, 81, 68, 31, 32, 82, 79, 73, 71, 61, 55, 54, 50, 28, 7, 4]}, {"file": "audio/09-B.wav", "peaks": [4, 12, 63, 50, 100, 89, 43, 21, 81, 84, 48, 94, 89, 79, 83, 58, 53, 79, 75, 66, 64, 49, 57, 62, 85, 60, 21, 32, 22, 79, 77, 75, 71, 58, 27, 31, 79, 91, 70, 82, 71, 47, 72, 84, 88, 87, 76, 52, 84, 78, 71, 76, 85, 86, 69, 62, 36, 44, 45, 19, 73, 80, 75, 39, 48, 95, 79, 50, 70, 64, 60, 19, 37, 80, 78, 70, 57, 50, 42, 34, 21, 5, 4, 4]}, {"file": "audio/09-C.wav", "peaks": [4, 10, 68, 61, 91, 97, 75, 25, 24, 76, 84, 74, 69, 100, 87, 79, 69, 42, 52, 78, 69, 75, 73, 59, 56, 47, 93, 81, 35, 35, 20, 60, 72, 65, 63, 41, 21, 70, 98, 76, 81, 80, 51, 85, 88, 79, 84, 71, 77, 89, 83, 68, 80, 91, 81, 65, 50, 54, 50, 30, 82, 87, 75, 45, 53, 87, 81, 50, 78, 81, 68, 31, 32, 82, 79, 73, 71, 61, 55, 54, 50, 28, 7, 4]}]}, {"id": "R0_01", "group": 0, "text": "The neighborhood library stays open until nine every Thursday evening.", "target": null, "files": [{"file": "audio/10-A.wav", "peaks": [4, 4, 33, 84, 86, 97, 94, 81, 42, 91, 87, 80, 97, 67, 61, 83, 100, 89, 71, 32, 78, 91, 86, 81, 65, 49, 14, 65, 88, 80, 58, 73, 87, 83, 40, 20, 84, 79, 83, 81, 65, 52, 72, 84, 83, 86, 81, 89, 85, 91, 82, 84, 90, 57, 37, 71, 74, 42, 79, 79, 44, 13, 61, 82, 76, 58, 57, 38, 76, 62, 34, 54, 74, 79, 45, 24, 48, 54, 54, 44, 41, 34, 7, 4]}, {"file": "audio/10-B.wav", "peaks": [4, 4, 32, 84, 86, 97, 93, 80, 42, 90, 86, 80, 96, 67, 60, 83, 100, 89, 71, 31, 78, 91, 86, 80, 66, 49, 15, 64, 88, 79, 58, 75, 94, 86, 41, 20, 84, 79, 82, 81, 64, 52, 72, 84, 82, 84, 90, 89, 85, 91, 82, 84, 91, 57, 36, 71, 74, 42, 79, 80, 43, 16, 70, 81, 78, 65, 61, 40, 76, 63, 35, 54, 74, 79, 46, 24, 50, 55, 54, 44, 41, 33, 7, 4]}, {"file": "audio/10-C.wav", "peaks": [4, 4, 32, 84, 86, 97, 93, 80, 42, 90, 86, 80, 96, 67, 60, 83, 100, 89, 71, 31, 78, 91, 86, 80, 66, 49, 15, 64, 88, 79, 58, 75, 94, 86, 41, 20, 84, 79, 82, 81, 64, 52, 72, 84, 82, 84, 90, 89, 85, 91, 82, 84, 91, 57, 36, 71, 74, 42, 79, 80, 43, 16, 70, 81, 78, 65, 61, 40, 76, 63, 35, 54, 74, 79, 46, 24, 50, 55, 54, 44, 41, 33, 7, 4]}]}, {"id": "M4_08", "group": 0, "text": "Arre yaar, pehle poori baat sun, uske baad final decision lena.", "target": "sun", "files": [{"file": "audio/11-A.wav", "peaks": [4, 39, 77, 80, 76, 83, 86, 80, 72, 78, 85, 63, 56, 63, 63, 39, 4, 4, 72, 81, 73, 81, 80, 81, 23, 22, 88, 87, 79, 75, 29, 83, 76, 54, 70, 33, 39, 53, 48, 58, 71, 65, 18, 15, 11, 5, 26, 79, 72, 35, 54, 100, 59, 89, 77, 34, 71, 60, 20, 22, 86, 87, 87, 81, 88, 66, 84, 52, 60, 77, 82, 73, 85, 79, 66, 67, 55, 50, 48, 46, 38, 16, 5, 4]}, {"file": "audio/11-B.wav", "peaks": [4, 54, 84, 75, 82, 85, 92, 84, 41, 23, 56, 61, 34, 29, 27, 34, 17, 4, 4, 4, 54, 88, 51, 38, 67, 100, 83, 87, 79, 42, 18, 89, 83, 94, 58, 90, 48, 44, 36, 45, 67, 54, 47, 46, 66, 66, 50, 18, 7, 5, 4, 58, 79, 61, 40, 82, 100, 55, 98, 72, 79, 70, 29, 81, 87, 82, 83, 54, 76, 45, 79, 60, 75, 75, 60, 47, 36, 39, 27, 43, 45, 32, 15, 4]}, {"file": "audio/11-C.wav", "peaks": [4, 54, 84, 75, 82, 85, 92, 84, 41, 23, 56, 61, 34, 29, 27, 34, 17, 4, 4, 4, 54, 88, 51, 38, 67, 100, 83, 87, 79, 42, 18, 89, 83, 94, 58, 90, 48, 44, 36, 45, 67, 54, 47, 46, 66, 66, 50, 18, 7, 5, 4, 58, 79, 61, 40, 82, 100, 55, 98, 72, 79, 70, 29, 81, 87, 82, 83, 54, 76, 45, 79, 60, 75, 75, 60, 47, 36, 39, 27, 43, 45, 32, 15, 4]}]}, {"id": "U6H", "group": 1, "text": "Kya main button daba sakta hoon?", "target": "main", "files": [{"file": "audio/12-A.wav", "peaks": [4, 4, 4, 29, 41, 33, 30, 78, 94, 97, 92, 89, 83, 82, 73, 74, 75, 67, 62, 65, 67, 79, 85, 85, 87, 74, 83, 91, 93, 93, 94, 71, 42, 82, 100, 82, 52, 25, 30, 46, 59, 71, 72, 68, 53, 46, 83, 81, 73, 66, 26, 38, 69, 54, 38, 39, 41, 46, 80, 60, 34, 16, 12, 6, 61, 85, 79, 68, 60, 66, 82, 75, 73, 75, 80, 87, 85, 80, 68, 29, 4, 4, 4, 4]}, {"file": "audio/12-B.wav", "peaks": [4, 4, 4, 29, 41, 33, 30, 78, 94, 97, 92, 89, 83, 82, 73, 74, 75, 67, 62, 65, 67, 79, 85, 85, 87, 74, 83, 91, 93, 93, 94, 71, 42, 82, 100, 82, 52, 25, 30, 46, 59, 71, 72, 68, 53, 46, 83, 81, 73, 66, 26, 38, 69, 54, 38, 39, 41, 46, 80, 60, 34, 16, 12, 6, 61, 85, 79, 68, 60, 66, 82, 75, 73, 75, 80, 87, 85, 80, 68, 29, 4, 4, 4, 4]}, {"file": "audio/12-C.wav", "peaks": [4, 4, 4, 27, 42, 34, 31, 75, 93, 95, 90, 94, 91, 79, 75, 69, 61, 53, 50, 36, 24, 16, 10, 19, 54, 65, 78, 92, 89, 85, 85, 87, 98, 94, 54, 34, 100, 75, 53, 24, 61, 71, 80, 79, 79, 58, 67, 96, 94, 90, 71, 40, 67, 97, 75, 61, 41, 40, 40, 80, 82, 57, 18, 24, 14, 8, 44, 86, 92, 65, 57, 89, 92, 86, 89, 88, 85, 84, 74, 67, 42, 16, 10, 6]}]}, {"id": "U2E", "group": 1, "text": "Raat ko main gate band hota hai.", "target": "main", "files": [{"file": "audio/13-A.wav", "peaks": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 34, 75, 95, 78, 60, 86, 92, 90, 83, 45, 43, 19, 25, 22, 90, 88, 84, 85, 87, 92, 92, 91, 86, 64, 69, 100, 91, 83, 63, 34, 15, 33, 87, 67, 56, 56, 59, 60, 68, 54, 26, 16, 9, 12, 23, 77, 76, 50, 16, 61, 73, 61, 45, 52, 87, 88, 83, 83, 75, 63, 56, 52, 38, 12, 7, 5, 4, 4, 4]}, {"file": "audio/13-B.wav", "peaks": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 46, 75, 94, 68, 39, 71, 94, 74, 24, 29, 25, 9, 24, 83, 90, 88, 83, 81, 81, 88, 85, 80, 97, 100, 94, 41, 80, 88, 86, 74, 39, 46, 18, 9, 82, 84, 69, 63, 59, 63, 58, 34, 17, 13, 61, 85, 69, 23, 28, 98, 81, 53, 41, 59, 82, 70, 48, 42, 26, 25, 19, 16, 10, 7, 5, 4, 4, 4]}, {"file": "audio/13-C.wav", "peaks": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 9, 69, 87, 92, 64, 53, 83, 94, 94, 83, 38, 46, 19, 28, 25, 89, 100, 92, 90, 92, 89, 88, 88, 88, 90, 84, 52, 69, 97, 93, 81, 46, 18, 12, 84, 88, 85, 84, 83, 78, 71, 49, 28, 24, 79, 85, 47, 50, 86, 78, 48, 39, 49, 84, 79, 65, 56, 51, 49, 49, 41, 22, 9, 6, 4, 4, 4, 4]}]}, {"id": "U5E", "group": 1, "text": "Meet me near the main entrance.", "target": "main", "files": [{"file": "audio/14-A.wav", "peaks": [4, 4, 4, 5, 30, 54, 74, 80, 83, 91, 94, 100, 98, 65, 48, 35, 29, 35, 78, 85, 80, 82, 96, 95, 84, 84, 80, 82, 80, 87, 83, 89, 69, 54, 44, 79, 81, 87, 81, 79, 90, 80, 87, 88, 84, 89, 71, 67, 43, 45, 55, 72, 78, 79, 77, 68, 33, 47, 30, 24, 36, 61, 50, 44, 35, 27, 15, 9, 12, 25, 35, 35, 40, 33, 29, 29, 24, 7, 4, 4, 4, 4, 7, 4]}, {"file": "audio/14-B.wav", "peaks": [4, 4, 4, 4, 5, 38, 67, 78, 87, 88, 83, 85, 49, 36, 26, 51, 67, 77, 81, 83, 89, 99, 100, 81, 80, 78, 83, 79, 75, 48, 28, 43, 80, 75, 76, 76, 77, 81, 79, 83, 79, 76, 78, 71, 73, 83, 84, 83, 79, 80, 80, 73, 50, 36, 46, 30, 21, 47, 48, 44, 41, 37, 31, 32, 26, 26, 11, 18, 31, 40, 45, 43, 41, 37, 40, 32, 18, 8, 4, 4, 4, 4, 4, 4]}, {"file": "audio/14-C.wav", "peaks": [4, 4, 4, 4, 5, 38, 67, 78, 87, 88, 83, 85, 49, 36, 26, 51, 67, 77, 81, 83, 89, 99, 100, 81, 80, 78, 83, 79, 75, 48, 28, 43, 80, 75, 76, 76, 77, 81, 79, 83, 79, 76, 78, 71, 73, 83, 84, 83, 79, 80, 80, 73, 50, 36, 46, 30, 21, 47, 48, 44, 41, 37, 31, 32, 26, 26, 11, 18, 31, 40, 45, 43, 41, 37, 40, 32, 18, 8, 4, 4, 4, 4, 4, 4]}]}, {"id": "U4H", "group": 1, "text": "Ab main hall mein jaunga.", "target": "main", "files": [{"file": "audio/15-A.wav", "peaks": [4, 4, 4, 4, 13, 79, 84, 94, 92, 79, 78, 76, 79, 81, 79, 88, 93, 84, 86, 85, 83, 81, 74, 60, 59, 57, 52, 52, 50, 47, 52, 47, 42, 28, 26, 28, 57, 86, 88, 84, 83, 79, 90, 93, 97, 90, 90, 94, 97, 93, 90, 93, 94, 61, 65, 57, 87, 100, 92, 85, 81, 79, 78, 77, 79, 66, 59, 27, 52, 69, 55, 57, 43, 21, 36, 27, 25, 13, 4, 4, 4, 6, 7, 4]}, {"file": "audio/15-B.wav", "peaks": [4, 4, 4, 4, 15, 70, 80, 87, 86, 61, 32, 18, 26, 21, 60, 75, 84, 97, 97, 97, 100, 100, 100, 94, 70, 71, 57, 59, 64, 78, 80, 77, 73, 70, 70, 66, 62, 54, 41, 28, 17, 11, 22, 63, 72, 87, 84, 83, 76, 76, 79, 76, 65, 57, 51, 78, 85, 84, 76, 64, 57, 56, 59, 60, 57, 51, 36, 41, 62, 65, 63, 59, 53, 48, 45, 35, 22, 12, 4, 4, 4, 5, 6, 4]}, {"file": "audio/15-C.wav", "peaks": [4, 4, 4, 4, 67, 93, 97, 87, 47, 20, 25, 44, 84, 90, 98, 97, 98, 95, 92, 89, 86, 71, 43, 37, 69, 91, 100, 98, 92, 84, 76, 75, 73, 66, 51, 25, 4, 4, 4, 4, 29, 68, 81, 89, 99, 96, 84, 78, 74, 71, 69, 71, 74, 69, 63, 40, 64, 60, 82, 83, 73, 68, 60, 59, 59, 59, 53, 35, 52, 75, 71, 68, 63, 54, 54, 53, 33, 15, 11, 4, 4, 4, 10, 7]}]}, {"id": "U3H", "group": 1, "text": "Aaj main sabse pehle bolunga.", "target": "main", "files": [{"file": "audio/16-A.wav", "peaks": [4, 4, 4, 49, 79, 88, 85, 89, 93, 100, 99, 94, 88, 82, 81, 76, 85, 95, 89, 73, 55, 56, 24, 62, 81, 83, 87, 88, 87, 82, 83, 74, 49, 27, 18, 27, 32, 40, 80, 74, 48, 27, 99, 96, 97, 94, 82, 67, 52, 37, 12, 7, 33, 75, 94, 84, 80, 81, 91, 57, 37, 68, 98, 93, 65, 76, 80, 77, 75, 75, 62, 46, 63, 57, 46, 44, 41, 26, 11, 6, 4, 4, 11, 8]}, {"file": "audio/16-B.wav", "peaks": [4, 4, 19, 89, 90, 91, 95, 95, 94, 92, 94, 93, 91, 92, 88, 70, 63, 27, 73, 90, 92, 85, 88, 89, 84, 81, 81, 80, 77, 78, 79, 79, 78, 48, 55, 55, 54, 100, 90, 88, 90, 87, 54, 21, 49, 48, 68, 86, 49, 15, 33, 73, 79, 81, 81, 73, 80, 86, 59, 57, 94, 89, 73, 82, 82, 77, 76, 77, 73, 64, 36, 72, 79, 74, 69, 58, 48, 46, 36, 18, 9, 4, 4, 5]}, {"file": "audio/16-C.wav", "peaks": [4, 6, 32, 71, 83, 84, 83, 73, 39, 31, 25, 57, 83, 82, 87, 93, 100, 91, 79, 77, 72, 73, 74, 70, 37, 38, 38, 78, 91, 85, 81, 76, 39, 20, 51, 38, 33, 63, 80, 75, 40, 15, 20, 36, 82, 80, 64, 48, 25, 68, 87, 70, 71, 85, 72, 49, 59, 79, 78, 76, 74, 71, 75, 65, 60, 52, 49, 43, 35, 36, 36, 35, 28, 26, 23, 22, 12, 5, 4, 4, 4, 4, 4, 4]}]}, {"id": "U4E", "group": 1, "text": "The main hall is open.", "target": "main", "files": [{"file": "audio/17-A.wav", "peaks": [4, 4, 4, 4, 4, 4, 40, 59, 80, 84, 65, 75, 77, 84, 87, 83, 88, 82, 92, 84, 76, 78, 73, 81, 86, 69, 62, 68, 77, 80, 84, 79, 81, 75, 79, 67, 60, 63, 62, 72, 63, 56, 45, 38, 52, 48, 70, 91, 100, 88, 87, 87, 80, 53, 28, 28, 23, 24, 50, 68, 63, 47, 38, 25, 32, 25, 27, 33, 37, 38, 33, 19, 6, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]}, {"file": "audio/17-B.wav", "peaks": [4, 4, 4, 4, 4, 4, 40, 61, 89, 80, 70, 79, 86, 90, 100, 91, 91, 87, 96, 90, 85, 91, 97, 85, 79, 57, 75, 80, 82, 86, 80, 90, 83, 88, 85, 80, 81, 69, 44, 44, 36, 48, 71, 75, 69, 61, 62, 66, 67, 38, 52, 50, 62, 83, 97, 93, 74, 46, 28, 22, 24, 22, 25, 67, 63, 53, 36, 38, 20, 34, 28, 23, 26, 17, 12, 8, 4, 4, 4, 4, 4, 4, 7, 4]}, {"file": "audio/17-C.wav", "peaks": [4, 4, 4, 4, 4, 4, 40, 59, 80, 84, 65, 75, 77, 84, 87, 83, 88, 82, 92, 84, 76, 78, 73, 81, 86, 69, 62, 68, 77, 80, 84, 79, 81, 75, 79, 67, 60, 63, 62, 72, 63, 56, 45, 38, 52, 48, 70, 91, 100, 88, 87, 87, 80, 53, 28, 28, 23, 24, 50, 68, 63, 47, 38, 25, 32, 25, 27, 33, 37, 38, 33, 19, 6, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]}]}, {"id": "U3E", "group": 1, "text": "Aaj main speaker kaun hai?", "target": "main", "files": [{"file": "audio/18-A.wav", "peaks": [4, 4, 14, 66, 79, 80, 91, 93, 89, 74, 33, 57, 40, 79, 82, 81, 83, 75, 73, 72, 72, 70, 66, 67, 64, 50, 59, 55, 24, 51, 68, 77, 81, 89, 82, 82, 85, 94, 100, 93, 52, 53, 48, 14, 23, 73, 85, 82, 36, 21, 24, 82, 85, 82, 81, 52, 22, 32, 38, 71, 81, 71, 65, 70, 80, 79, 81, 86, 97, 67, 50, 66, 80, 69, 63, 58, 50, 48, 45, 42, 24, 5, 4, 4]}, {"file": "audio/18-B.wav", "peaks": [4, 4, 4, 4, 4, 59, 68, 79, 82, 83, 86, 79, 85, 87, 80, 86, 86, 66, 30, 31, 64, 43, 35, 76, 81, 85, 86, 85, 83, 89, 96, 100, 92, 61, 76, 47, 26, 17, 11, 66, 95, 73, 42, 17, 14, 30, 53, 95, 95, 89, 59, 27, 17, 22, 25, 56, 82, 89, 79, 73, 72, 70, 63, 55, 52, 61, 64, 81, 88, 87, 81, 83, 82, 73, 59, 57, 56, 53, 42, 13, 4, 4, 4, 4]}, {"file": "audio/18-C.wav", "peaks": [4, 4, 4, 4, 76, 88, 93, 98, 97, 97, 92, 91, 88, 89, 33, 32, 70, 32, 57, 80, 89, 97, 90, 87, 86, 94, 56, 63, 72, 41, 15, 13, 74, 98, 95, 67, 33, 26, 35, 57, 93, 92, 93, 89, 68, 32, 23, 29, 35, 35, 48, 79, 75, 73, 74, 73, 74, 84, 79, 83, 72, 47, 43, 39, 90, 100, 92, 86, 90, 84, 86, 69, 63, 63, 58, 49, 53, 45, 13, 4, 4, 4, 4, 4]}]}, {"id": "U6E", "group": 1, "text": "Press the main button once.", "target": "main", "files": [{"file": "audio/19-A.wav", "peaks": [4, 4, 4, 4, 4, 8, 24, 69, 67, 71, 59, 46, 56, 61, 43, 21, 12, 8, 10, 60, 71, 74, 76, 79, 82, 77, 79, 77, 78, 76, 73, 80, 77, 67, 44, 19, 58, 100, 89, 69, 51, 29, 15, 12, 34, 64, 73, 75, 77, 75, 78, 78, 80, 82, 75, 81, 87, 73, 51, 37, 34, 26, 14, 11, 10, 7, 6, 8, 13, 18, 18, 22, 24, 32, 38, 34, 29, 13, 6, 4, 4, 4, 4, 4]}, {"file": "audio/19-B.wav", "peaks": [4, 4, 4, 4, 4, 8, 24, 69, 67, 71, 59, 46, 56, 61, 43, 21, 12, 8, 10, 60, 71, 74, 76, 79, 82, 77, 79, 77, 78, 76, 73, 80, 77, 67, 44, 19, 58, 100, 89, 69, 51, 29, 15, 12, 34, 64, 73, 75, 77, 75, 78, 78, 80, 82, 75, 81, 87, 73, 51, 37, 34, 26, 14, 11, 10, 7, 6, 8, 13, 18, 18, 22, 24, 32, 38, 34, 29, 13, 6, 4, 4, 4, 4, 4]}, {"file": "audio/19-C.wav", "peaks": [4, 4, 4, 4, 4, 8, 26, 72, 70, 75, 62, 48, 58, 64, 45, 22, 12, 9, 11, 59, 74, 85, 85, 85, 88, 84, 84, 81, 80, 78, 74, 77, 72, 66, 46, 25, 50, 100, 89, 71, 57, 25, 18, 12, 34, 58, 68, 76, 80, 79, 83, 83, 85, 86, 77, 86, 92, 78, 58, 40, 37, 28, 24, 11, 14, 9, 8, 7, 13, 19, 19, 23, 26, 33, 39, 36, 30, 13, 6, 4, 4, 4, 4, 4]}]}, {"id": "U5H", "group": 1, "text": "Shayad main late ho jaunga.", "target": "main", "files": [{"file": "audio/20-A.wav", "peaks": [4, 4, 4, 4, 4, 32, 54, 64, 64, 100, 93, 86, 81, 86, 91, 87, 79, 72, 34, 20, 45, 83, 84, 82, 83, 85, 86, 90, 75, 76, 74, 79, 68, 70, 57, 42, 28, 14, 31, 44, 62, 75, 83, 82, 64, 67, 31, 27, 26, 25, 67, 81, 81, 83, 79, 66, 49, 29, 56, 81, 92, 87, 82, 75, 74, 73, 64, 47, 37, 63, 70, 70, 67, 62, 56, 50, 50, 42, 17, 4, 4, 4, 4, 4]}, {"file": "audio/20-B.wav", "peaks": [4, 4, 4, 4, 4, 10, 40, 61, 48, 78, 100, 95, 86, 80, 85, 80, 93, 94, 95, 93, 89, 80, 84, 79, 57, 60, 80, 68, 73, 73, 77, 86, 89, 86, 81, 82, 82, 86, 85, 80, 76, 72, 73, 78, 85, 83, 79, 71, 55, 24, 31, 20, 22, 21, 66, 83, 63, 47, 31, 60, 75, 98, 95, 91, 86, 81, 84, 76, 71, 46, 48, 69, 49, 50, 45, 37, 29, 37, 23, 4, 4, 4, 4, 4]}, {"file": "audio/20-C.wav", "peaks": [4, 4, 4, 4, 4, 10, 40, 61, 48, 79, 100, 95, 86, 81, 85, 80, 93, 94, 95, 93, 89, 80, 84, 79, 55, 60, 81, 67, 71, 70, 78, 90, 89, 86, 81, 82, 82, 86, 85, 80, 76, 71, 73, 78, 85, 83, 80, 71, 55, 24, 32, 20, 22, 21, 66, 83, 63, 47, 31, 60, 75, 99, 95, 91, 86, 81, 84, 76, 72, 47, 48, 69, 49, 50, 45, 37, 29, 37, 23, 4, 4, 4, 4, 4]}]}, {"id": "U1H", "group": 1, "text": "Kal main ghar par tha.", "target": "main", "files": [{"file": "audio/21-A.wav", "peaks": [4, 4, 4, 4, 4, 4, 4, 33, 33, 34, 65, 90, 95, 85, 87, 85, 86, 87, 85, 87, 76, 62, 59, 48, 36, 46, 54, 70, 69, 81, 87, 87, 91, 83, 82, 81, 78, 75, 68, 43, 27, 50, 95, 100, 97, 92, 89, 84, 79, 71, 42, 24, 19, 16, 25, 27, 90, 99, 99, 89, 90, 80, 64, 41, 31, 81, 76, 84, 79, 79, 82, 90, 71, 72, 69, 67, 42, 25, 15, 4, 4, 4, 4, 4]}, {"file": "audio/21-B.wav", "peaks": [4, 4, 4, 4, 4, 4, 31, 32, 31, 76, 88, 87, 84, 80, 79, 79, 75, 70, 65, 58, 49, 33, 50, 66, 71, 75, 83, 82, 82, 78, 80, 75, 79, 78, 75, 73, 69, 66, 38, 22, 34, 51, 50, 40, 78, 100, 93, 88, 89, 86, 86, 77, 78, 74, 43, 22, 16, 30, 33, 74, 86, 80, 68, 63, 42, 41, 89, 94, 88, 97, 90, 94, 93, 90, 80, 67, 59, 43, 22, 4, 4, 4, 4, 4]}, {"file": "audio/21-C.wav", "peaks": [4, 4, 4, 4, 4, 22, 35, 32, 39, 90, 89, 85, 86, 86, 84, 85, 79, 67, 60, 55, 47, 38, 27, 63, 74, 81, 92, 100, 99, 97, 89, 81, 86, 88, 89, 74, 35, 80, 98, 100, 91, 82, 84, 81, 82, 74, 64, 59, 49, 36, 19, 10, 5, 4, 18, 27, 26, 91, 95, 94, 90, 91, 88, 77, 74, 42, 26, 63, 68, 60, 52, 45, 39, 32, 29, 24, 15, 10, 8, 6, 5, 4, 4, 4]}]}, {"id": "U2H", "group": 1, "text": "Raat ko main gaana sunta hoon.", "target": "main", "files": [{"file": "audio/22-A.wav", "peaks": [4, 4, 4, 4, 13, 33, 31, 72, 81, 87, 95, 79, 50, 17, 34, 8, 22, 23, 91, 93, 78, 80, 80, 85, 89, 81, 85, 88, 94, 100, 97, 99, 100, 89, 71, 32, 20, 14, 24, 42, 34, 56, 87, 91, 91, 92, 99, 95, 78, 77, 84, 84, 82, 81, 82, 74, 54, 53, 39, 51, 90, 82, 80, 74, 37, 41, 94, 80, 75, 83, 97, 91, 93, 78, 71, 59, 45, 41, 32, 19, 6, 4, 4, 4]}, {"file": "audio/22-B.wav", "peaks": [4, 4, 4, 4, 4, 13, 24, 29, 23, 77, 87, 81, 80, 82, 79, 71, 38, 19, 37, 18, 8, 22, 26, 79, 97, 100, 80, 78, 90, 92, 93, 88, 89, 78, 77, 80, 75, 71, 65, 66, 66, 67, 70, 71, 70, 84, 87, 87, 76, 63, 45, 41, 42, 38, 66, 73, 70, 67, 51, 29, 14, 76, 97, 84, 72, 56, 53, 69, 77, 76, 72, 71, 64, 61, 63, 61, 60, 57, 44, 28, 12, 4, 4, 4]}, {"file": "audio/22-C.wav", "peaks": [4, 4, 4, 4, 11, 25, 36, 51, 74, 88, 89, 98, 83, 63, 21, 36, 17, 7, 28, 65, 100, 99, 86, 88, 85, 86, 88, 88, 91, 90, 94, 92, 96, 95, 90, 85, 84, 77, 32, 29, 74, 97, 87, 85, 85, 76, 78, 87, 82, 78, 65, 53, 52, 44, 52, 54, 67, 85, 87, 87, 75, 19, 43, 98, 98, 89, 56, 26, 23, 90, 90, 79, 77, 79, 68, 58, 50, 44, 36, 23, 16, 4, 4, 4]}]}, {"id": "U1E", "group": 1, "text": "Kal main road band thi.", "target": "main", "files": [{"file": "audio/23-A.wav", "peaks": [4, 11, 19, 30, 37, 34, 63, 96, 93, 90, 87, 81, 75, 73, 78, 72, 72, 66, 65, 57, 49, 26, 12, 12, 10, 8, 35, 65, 74, 83, 98, 100, 100, 89, 80, 78, 80, 79, 76, 70, 79, 90, 93, 91, 87, 76, 62, 51, 35, 20, 22, 88, 87, 79, 73, 72, 70, 72, 66, 68, 49, 31, 19, 14, 11, 29, 79, 78, 63, 62, 62, 68, 72, 70, 69, 69, 75, 66, 40, 13, 11, 5, 4, 4]}, {"file": "audio/23-B.wav", "peaks": [4, 11, 18, 27, 33, 33, 60, 90, 94, 82, 79, 77, 76, 75, 71, 68, 63, 63, 61, 55, 44, 26, 18, 17, 36, 58, 69, 78, 84, 95, 95, 88, 87, 91, 80, 75, 74, 64, 57, 68, 89, 100, 93, 89, 88, 79, 49, 38, 21, 64, 84, 78, 77, 75, 72, 65, 60, 54, 40, 18, 12, 17, 67, 80, 79, 77, 75, 73, 72, 71, 71, 72, 75, 73, 68, 58, 29, 20, 16, 11, 9, 4, 4, 4]}, {"file": "audio/23-C.wav", "peaks": [4, 11, 19, 30, 37, 34, 63, 96, 93, 90, 87, 81, 75, 73, 78, 72, 72, 66, 65, 57, 49, 26, 12, 12, 10, 8, 35, 65, 74, 83, 98, 100, 100, 89, 80, 78, 80, 79, 76, 70, 79, 90, 93, 91, 87, 76, 62, 51, 35, 20, 22, 88, 87, 79, 73, 72, 70, 72, 66, 68, 49, 31, 19, 14, 11, 29, 79, 78, 63, 62, 62, 68, 72, 70, 69, 69, 75, 66, 40, 13, 11, 5, 4, 4]}]}];
+const token="phonocode-m4-240e6b9f77135e53";
+const byId=id=>document.getElementById(id);
+const make=(tag,cls,text)=>{
+  const node=document.createElement(tag);
+  if(cls)node.className=cls;
+  if(text!==undefined)node.textContent=text;
+  return node;
+};
+const letters="ABC", speech=["English","Hindi","Other","Unclear"], english=["Clear","Changed","Unclear"];
+const playIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12L7 20Z"/></svg>';
+const pauseIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+let index=0, notes={}, reveal=false, players=[], persist=true;
+try{notes=JSON.parse(localStorage.getItem(token)||"{}")||{}}catch{persist=false}
+const key=()=>JSON.parse(atob("W1siU3RhZ2UgMCIsICJXZWlnaHQgZWRpdCIsICJNYXRjaGVkIHJhbmRvbSJdLCBbIlN0YWdlIDAiLCAiTWF0Y2hlZCByYW5kb20iLCAiV2VpZ2h0IGVkaXQiXSwgWyJNYXRjaGVkIHJhbmRvbSIsICJTdGFnZSAwIiwgIldlaWdodCBlZGl0Il0sIFsiV2VpZ2h0IGVkaXQiLCAiTWF0Y2hlZCByYW5kb20iLCAiU3RhZ2UgMCJdLCBbIk1hdGNoZWQgcmFuZG9tIiwgIlN0YWdlIDAiLCAiV2VpZ2h0IGVkaXQiXSwgWyJTdGFnZSAwIiwgIldlaWdodCBlZGl0IiwgIk1hdGNoZWQgcmFuZG9tIl0sIFsiU3RhZ2UgMCIsICJNYXRjaGVkIHJhbmRvbSIsICJXZWlnaHQgZWRpdCJdLCBbIldlaWdodCBlZGl0IiwgIlN0YWdlIDAiLCAiTWF0Y2hlZCByYW5kb20iXSwgWyJXZWlnaHQgZWRpdCIsICJNYXRjaGVkIHJhbmRvbSIsICJTdGFnZSAwIl0sIFsiTWF0Y2hlZCByYW5kb20iLCAiV2VpZ2h0IGVkaXQiLCAiU3RhZ2UgMCJdLCBbIk1hdGNoZWQgcmFuZG9tIiwgIldlaWdodCBlZGl0IiwgIlN0YWdlIDAiXSwgWyJXZWlnaHQgZWRpdCIsICJTdGFnZSAwIiwgIk1hdGNoZWQgcmFuZG9tIl0sIFsiV2VpZ2h0IGVkaXQiLCAiTWF0Y2hlZCByYW5kb20iLCAiU3RhZ2UgMCJdLCBbIk1hdGNoZWQgcmFuZG9tIiwgIldlaWdodCBlZGl0IiwgIlN0YWdlIDAiXSwgWyJNYXRjaGVkIHJhbmRvbSIsICJTdGFnZSAwIiwgIldlaWdodCBlZGl0Il0sIFsiV2VpZ2h0IGVkaXQiLCAiU3RhZ2UgMCIsICJNYXRjaGVkIHJhbmRvbSJdLCBbIlN0YWdlIDAiLCAiTWF0Y2hlZCByYW5kb20iLCAiV2VpZ2h0IGVkaXQiXSwgWyJXZWlnaHQgZWRpdCIsICJNYXRjaGVkIHJhbmRvbSIsICJTdGFnZSAwIl0sIFsiU3RhZ2UgMCIsICJXZWlnaHQgZWRpdCIsICJNYXRjaGVkIHJhbmRvbSJdLCBbIk1hdGNoZWQgcmFuZG9tIiwgIlN0YWdlIDAiLCAiV2VpZ2h0IGVkaXQiXSwgWyJTdGFnZSAwIiwgIldlaWdodCBlZGl0IiwgIk1hdGNoZWQgcmFuZG9tIl0sIFsiTWF0Y2hlZCByYW5kb20iLCAiV2VpZ2h0IGVkaXQiLCAiU3RhZ2UgMCJdLCBbIlN0YWdlIDAiLCAiTWF0Y2hlZCByYW5kb20iLCAiV2VpZ2h0IGVkaXQiXV0="));
+const entries=()=>items.map((item,i)=>({...item,i})).filter(a=>a.group===items[index].group);
+// Supplementary IDs end in E or H. Keep that cue hidden during listening.
+const promptId=i=>(items[i].group&&!reveal)?items[i].text.split(" ").slice(0,3).join(" ")+"…":items[i].id;
+const get=()=>notes[items[index].id]??={};
+function status(){
+  const list=entries(), n=list.filter(item=>notes[item.id]?.pick).length;
+  byId("saved").textContent=n+" / "+list.length+" rated"+(persist?"":" · session only");
+  [...byId("jump").children].forEach((el,j)=>el.classList.toggle("done",!!notes[list[j].id]?.pick));
+}
+function save(){
+  try{localStorage.setItem(token,JSON.stringify(notes))}catch{persist=false}
+  status();
+}
+function toggle(j){
+  const now=players[j];
+  if(!now)return;
+  if(!now.paused){now.pause();return}
+  players.forEach((p,i)=>{if(i!==j){p.pause();p.currentTime=0}});
+  now.playbackRate=Number(byId("speed").value);
+  now.play().catch(e=>{if(e.name!=="AbortError")byId("warning").textContent="Cannot play clip "+letters[j]+". Keep the audio folder beside this page."});
+}
+function player(entry,j){
+  const item=items[index],letter=letters[j],audio=new Audio(),row=make("div","player");
+  players.push(audio);
+  row.append(make("div","label",letter));
+  const play=make("button","play");play.innerHTML=playIcon;play.setAttribute("aria-label","Play "+letter);
+  play.onclick=()=>toggle(j);
+  const seek=make("div","seek"), bar=make("input");
+  bar.type="range";bar.min=0;bar.max=1000;bar.value=0;
+  bar.setAttribute("aria-label","Seek in clip "+letter);
+  const path=entry.peaks.map((amp,i)=>"M"+(i*4+2)+" "+(50-amp/2)+"v"+amp).join("");
+  seek.innerHTML='<svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 '+entry.peaks.length*4+' 100"><path stroke="#a4bdb4" stroke-width="2.5" d="'+path+'"/><clipPath id="mask'+j+'"><rect id="cursor'+j+'" width="0" height="100"/></clipPath><path clip-path="url(#mask'+j+')" stroke="#00675d" stroke-width="2.5" d="'+path+'"/></svg>';
+  const cursor=seek.querySelector("rect");
+  seek.append(bar);
+  const time=make("div","time","0.0 / – s");
+  function paint(){
+    if(!Number.isFinite(audio.duration)||audio.duration<=0)return;
+    const f=audio.currentTime/audio.duration;
+    bar.value=Math.round(f*1000);
+    cursor.setAttribute("width",f*entry.peaks.length*4);
+    time.textContent=audio.currentTime.toFixed(1)+" / "+audio.duration.toFixed(1)+" s";
+    bar.setAttribute("aria-valuetext",time.textContent);
+  }
+  bar.oninput=()=>{if(Number.isFinite(audio.duration)){audio.currentTime=audio.duration*Number(bar.value)/1000;paint()}};
+  audio.onloadedmetadata=paint;audio.ontimeupdate=paint;
+  audio.onplay=()=>{row.classList.add("playing");play.innerHTML=pauseIcon;play.setAttribute("aria-label","Pause "+letter)};
+  audio.onpause=()=>{row.classList.remove("playing");play.innerHTML=playIcon;play.setAttribute("aria-label","Play "+letter)};
+  audio.onended=()=>{audio.currentTime=0;paint()};
+  audio.onerror=()=>{byId("warning").textContent="Audio file missing. Keep the audio folder beside this page."};
+  audio.preload="metadata";audio.src=entry.file;
+  const rating=make("select","rating");
+  rating.setAttribute("aria-label",letter+(item.target?" pronunciation":" clarity"));
+  rating.add(new Option(item.target?"What did you hear?":"English clarity",""));
+  (item.target?speech:english).forEach(s=>rating.add(new Option(s,s)));
+  rating.value=get()[letter]||"";
+  rating.onchange=()=>{get()[letter]=rating.value;save()};
+  row.append(play,seek,time,rating,make("span","key",reveal?key()[index][j]:""));
+  byId("players").append(row);
+}
+function go(next){
+  if(next<0||next>=items.length)return;
+  players.forEach(p=>p.pause());players=[];index=next;
+  const item=items[index], list=entries(),local=list.findIndex(it=>it.i===index);
+  byId("warning").textContent="";
+  byId("identity").hidden=!reveal;
+  byId("dev").setAttribute("aria-pressed",item.group===0);byId("test").setAttribute("aria-pressed",item.group===1);
+  byId("number").textContent=(local+1)+" of "+list.length+(item.group&&!reveal?"":"  ·  "+item.id);
+  const title=byId("sentence");title.replaceChildren();
+  if(item.target){
+    const m=item.text.match(new RegExp("\\b"+item.target+"\\b","i"));
+    title.append(item.text.slice(0,m.index),make("mark","",m[0]),item.text.slice(m.index+m[0].length));
+  }else title.textContent=item.text;
+  byId("instruction").textContent=item.target?"Listen to the highlighted word. Rate which language it sounds like in each clip, then choose the best reading in context.":"Check the English for missing words, unnatural sounds and changes in the speaker’s voice.";
+  byId("players").replaceChildren();byId("players").classList.toggle("revealed",reveal);
+  item.files.forEach(player);
+  const picks=byId("picks");picks.replaceChildren();
+  ["A","B","C","Tie","None"].forEach(label=>{
+    const btn=make("button","",label);btn.setAttribute("aria-pressed",get().pick===label);
+    btn.onclick=()=>{
+      get().pick=get().pick===label?"":label;
+      [...picks.children].forEach(el=>el.setAttribute("aria-pressed",get().pick===el.textContent));
+      save();
+    };picks.append(btn);
+  });
+  byId("notes").value=get().notes||"";
+  byId("prev").disabled=index===0;
+  byId("next").disabled=index===items.length-1;
+  byId("next").textContent=local===list.length-1&&item.group===0?"New contexts →":"Next →";
+  byId("jump").replaceChildren();byId("chooser").replaceChildren();
+  list.forEach(({i},j)=>{
+    const id=promptId(i);
+    const b=make("button",i===index?"here":"",j+1);
+    b.onclick=()=>go(i);b.title=id;b.setAttribute("aria-label","Go to "+(j+1)+" · "+id);
+    if(i===index)b.setAttribute("aria-current","step");
+    byId("jump").append(b);
+    byId("chooser").add(new Option((j+1)+" · "+id,i,false,i===index));
+  });
+  status();
+  // Navigation is below the players. Keep the new sentence in view.
+  if(title.getBoundingClientRect().top<12)document.querySelector(".top").scrollIntoView();
+}
+byId("prev").onclick=()=>go(index-1);byId("next").onclick=()=>go(index+1);
+byId("dev").onclick=()=>go(0);byId("test").onclick=()=>go(items.findIndex(a=>a.group===1));
+byId("chooser").onchange=e=>go(Number(e.target.value));
+byId("speed").onchange=e=>players.forEach(p=>p.playbackRate=Number(e.target.value));
+byId("notes").oninput=e=>{get().notes=e.target.value;save()};
+byId("reveal").onclick=()=>{
+  if(!reveal&&!confirm("Reveal all three labels? Save your blind ratings first if needed."))return;
+  reveal=!reveal;
+  if(reveal){notes.labelsRevealed=true;save()}
+  byId("reveal").textContent=reveal?"Hide labels":"Reveal labels";go(index);
+};
+byId("export").onclick=()=>{
+  const data={packet:token,labelsVisible:reveal,labelsEverRevealed:!!notes.labelsRevealed,
+    ratings:items.map((x,i)=>({id:x.id,...notes[x.id],...(reveal?{key:key()[i]}:{})}))};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const link=make("a");link.href=URL.createObjectURL(blob);link.download=token+".json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+document.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName))return;
+  const k=letters.indexOf(e.key.toUpperCase());
+  if(k>=0)toggle(k);
+  if(e.key==="ArrowLeft")go(index-1);
+  if(e.key==="ArrowRight")go(index+1);
+});
+go(0);
+</script>
+</body>
+</html>

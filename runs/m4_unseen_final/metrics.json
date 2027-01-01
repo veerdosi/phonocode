@@ -1,0 +1,1364 @@
+{
+  "exp_id": "m4_unseen_final",
+  "timestamp_utc": "2027-01-01T17:08:10.114244+00:00",
+  "prompts_path": "/scratch/users/ntu/veer001/phonocode/runs/m4_unseen_final/subset.jsonl",
+  "num_utterances": 12,
+  "official_wsp_compliant": true,
+  "audio_prompt_path": null,
+  "seed": 1337,
+  "bootstrap_B": 2000,
+  "bootstrap_seed": 42,
+  "baseline_metrics_path": "/scratch/users/ntu/veer001/phonocode/runs/m4_unseen_base/metrics.json",
+  "wavs_dir": "/scratch/users/ntu/veer001/phonocode/runs/m4_unseen_final/wavs",
+  "overall": {
+    "means": {
+      "primary_wer": 0.7595238095238095,
+      "primary_cer": 0.4874195657283893,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 1.0357142857142858,
+      "whisper_v3_devanagari_cer": 0.7129183316683316,
+      "whisper_hi_wer": 0.7595238095238095,
+      "whisper_hi_cer": 0.4874195657283893,
+      "ctc_ipa_per": 0.3958333333333333,
+      "ctc_hindi_cer": 0.5026655574817339,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "speaker_cosine_sim": 0.9275387697666139,
+      "npvi": 59.34065597339089,
+      "duration_sec": 1.9833333333333336,
+      "rms_dbfs": -17.864874636223366,
+      "clipping_rate": 0.0,
+      "whisper_v3_hallucination_rate": 0.0,
+      "silent_translation_rate": 0.0,
+      "sanity_ok_rate": 1.0,
+      "homograph_utterance_accuracy": 0.6666666666666666,
+      "homograph_pair_accuracy": 0.3333333333333333,
+      "m4_homograph_acc": 0.6666666666666666
+    },
+    "bootstrap_95ci": {
+      "primary_wer": {
+        "mean": 0.7595238095238095,
+        "ci_low": 0.665079365079365,
+        "ci_high": 0.8539980158730157,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "primary_cer": {
+        "mean": 0.4874195657283893,
+        "ci_low": 0.38437695984570974,
+        "ci_high": 0.5978870577951461,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_en_wer": {
+        "mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_en_cer": {
+        "mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_v3_devanagari_wer": {
+        "mean": 1.0357142857142858,
+        "ci_low": 0.6944444444444445,
+        "ci_high": 1.5499999999999998,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_v3_devanagari_cer": {
+        "mean": 0.7129183316683316,
+        "ci_low": 0.37742777708402714,
+        "ci_high": 1.1697219551282048,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_hi_wer": {
+        "mean": 0.7595238095238095,
+        "ci_low": 0.665079365079365,
+        "ci_high": 0.8539980158730157,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_hi_cer": {
+        "mean": 0.4874195657283893,
+        "ci_low": 0.38437695984570974,
+        "ci_high": 0.5978870577951461,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "ctc_ipa_per": {
+        "mean": 0.3958333333333333,
+        "ci_low": 0.2708333333333333,
+        "ci_high": 0.5208333333333334,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "ctc_hindi_cer": {
+        "mean": 0.5026655574817339,
+        "ci_low": 0.39685165712555426,
+        "ci_high": 0.6182527098106142,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "m1_diphthong_rate": {
+        "mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0,
+        "B": 2000,
+        "seed": 42
+      },
+      "m1_us_flap_rate": {
+        "mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0,
+        "B": 2000,
+        "seed": 42
+      },
+      "m2_target_ipa_per": {
+        "mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_v3_hallucination": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "silent_translation": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "speaker_cosine_sim": {
+        "mean": 0.9275387697666139,
+        "ci_low": 0.8817794692105595,
+        "ci_high": 0.9712345277592966,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "npvi": {
+        "mean": 59.34065597339089,
+        "ci_low": 48.56199801276119,
+        "ci_high": 69.57945183278608,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "duration_sec": {
+        "mean": 1.9833333333333336,
+        "ci_low": 1.7400000000000002,
+        "ci_high": 2.230166666666666,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "rms_dbfs": {
+        "mean": -17.864874636223366,
+        "ci_low": -18.382432131883906,
+        "ci_high": -17.342316676316287,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "clipping_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "sanity_ok": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      }
+    }
+  },
+  "per_milestone": {
+    "M4_codeswitch": {
+      "count": 12,
+      "means": {
+        "primary_wer": 0.7595238095238095,
+        "primary_cer": 0.4874195657283893,
+        "whisper_en_wer": null,
+        "whisper_en_cer": null,
+        "whisper_v3_devanagari_wer": 1.0357142857142858,
+        "whisper_v3_devanagari_cer": 0.7129183316683316,
+        "whisper_hi_wer": 0.7595238095238095,
+        "whisper_hi_cer": 0.4874195657283893,
+        "ctc_ipa_per": 0.3958333333333333,
+        "ctc_hindi_cer": 0.5026655574817339,
+        "m1_diphthong_rate": null,
+        "m1_us_flap_rate": null,
+        "m2_target_ipa_per": null,
+        "speaker_cosine_sim": 0.9275387697666139,
+        "npvi": 59.34065597339089,
+        "duration_sec": 1.9833333333333336,
+        "rms_dbfs": -17.864874636223366,
+        "clipping_rate": 0.0,
+        "whisper_v3_hallucination_rate": 0.0,
+        "silent_translation_rate": 0.0,
+        "sanity_ok_rate": 1.0,
+        "homograph_utterance_accuracy": 0.6666666666666666,
+        "homograph_pair_accuracy": 0.3333333333333333,
+        "m4_homograph_acc": 0.6666666666666666
+      },
+      "bootstrap_95ci": {
+        "primary_wer": {
+          "mean": 0.7595238095238095,
+          "ci_low": 0.665079365079365,
+          "ci_high": 0.8539980158730157,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "primary_cer": {
+          "mean": 0.4874195657283893,
+          "ci_low": 0.38437695984570974,
+          "ci_high": 0.5978870577951461,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_en_wer": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_en_cer": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_v3_devanagari_wer": {
+          "mean": 1.0357142857142858,
+          "ci_low": 0.6944444444444445,
+          "ci_high": 1.5499999999999998,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_v3_devanagari_cer": {
+          "mean": 0.7129183316683316,
+          "ci_low": 0.37742777708402714,
+          "ci_high": 1.1697219551282048,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_hi_wer": {
+          "mean": 0.7595238095238095,
+          "ci_low": 0.665079365079365,
+          "ci_high": 0.8539980158730157,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_hi_cer": {
+          "mean": 0.4874195657283893,
+          "ci_low": 0.38437695984570974,
+          "ci_high": 0.5978870577951461,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "ctc_ipa_per": {
+          "mean": 0.3958333333333333,
+          "ci_low": 0.2708333333333333,
+          "ci_high": 0.5208333333333334,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "ctc_hindi_cer": {
+          "mean": 0.5026655574817339,
+          "ci_low": 0.39685165712555426,
+          "ci_high": 0.6182527098106142,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "m1_diphthong_rate": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "B": 2000,
+          "seed": 42
+        },
+        "m1_us_flap_rate": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "B": 2000,
+          "seed": 42
+        },
+        "m2_target_ipa_per": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_v3_hallucination": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "silent_translation": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "speaker_cosine_sim": {
+          "mean": 0.9275387697666139,
+          "ci_low": 0.8817794692105595,
+          "ci_high": 0.9712345277592966,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "npvi": {
+          "mean": 59.34065597339089,
+          "ci_low": 48.56199801276119,
+          "ci_high": 69.57945183278608,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "duration_sec": {
+          "mean": 1.9833333333333336,
+          "ci_low": 1.7400000000000002,
+          "ci_high": 2.230166666666666,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "rms_dbfs": {
+          "mean": -17.864874636223366,
+          "ci_low": -18.382432131883906,
+          "ci_high": -17.342316676316287,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "clipping_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "sanity_ok": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        }
+      }
+    }
+  },
+  "homograph_disambiguation": {
+    "num_homograph_utterances": 12,
+    "num_homograph_pairs": 6,
+    "homograph_utterance_accuracy": 0.6666666666666666,
+    "homograph_pair_accuracy": 0.3333333333333333,
+    "pairs": {
+      "U1": {
+        "surface_form": "main",
+        "both_senses_correct": false,
+        "utterances": [
+          {
+            "id": "U1E",
+            "sense_lang": "en",
+            "surface_form": "main",
+            "correct": true,
+            "ortho_vote": 1,
+            "ipa_vote": 1
+          },
+          {
+            "id": "U1H",
+            "sense_lang": "hi",
+            "surface_form": "main",
+            "correct": false,
+            "ortho_vote": 0,
+            "ipa_vote": -1
+          }
+        ]
+      },
+      "U2": {
+        "surface_form": "main",
+        "both_senses_correct": true,
+        "utterances": [
+          {
+            "id": "U2E",
+            "sense_lang": "en",
+            "surface_form": "main",
+            "correct": true,
+            "ortho_vote": 0,
+            "ipa_vote": 1
+          },
+          {
+            "id": "U2H",
+            "sense_lang": "hi",
+            "surface_form": "main",
+            "correct": true,
+            "ortho_vote": 1,
+            "ipa_vote": 0
+          }
+        ]
+      },
+      "U3": {
+        "surface_form": "main",
+        "both_senses_correct": true,
+        "utterances": [
+          {
+            "id": "U3E",
+            "sense_lang": "en",
+            "surface_form": "main",
+            "correct": true,
+            "ortho_vote": 0,
+            "ipa_vote": 1
+          },
+          {
+            "id": "U3H",
+            "sense_lang": "hi",
+            "surface_form": "main",
+            "correct": true,
+            "ortho_vote": 1,
+            "ipa_vote": 0
+          }
+        ]
+      },
+      "U4": {
+        "surface_form": "main",
+        "both_senses_correct": false,
+        "utterances": [
+          {
+            "id": "U4E",
+            "sense_lang": "en",
+            "surface_form": "main",
+            "correct": true,
+            "ortho_vote": 1,
+            "ipa_vote": 1
+          },
+          {
+            "id": "U4H",
+            "sense_lang": "hi",
+            "surface_form": "main",
+            "correct": false,
+            "ortho_vote": -1,
+            "ipa_vote": -1
+          }
+        ]
+      },
+      "U5": {
+        "surface_form": "main",
+        "both_senses_correct": false,
+        "utterances": [
+          {
+            "id": "U5E",
+            "sense_lang": "en",
+            "surface_form": "main",
+            "correct": true,
+            "ortho_vote": 1,
+            "ipa_vote": 1
+          },
+          {
+            "id": "U5H",
+            "sense_lang": "hi",
+            "surface_form": "main",
+            "correct": false,
+            "ortho_vote": -1,
+            "ipa_vote": -1
+          }
+        ]
+      },
+      "U6": {
+        "surface_form": "main",
+        "both_senses_correct": false,
+        "utterances": [
+          {
+            "id": "U6E",
+            "sense_lang": "en",
+            "surface_form": "main",
+            "correct": true,
+            "ortho_vote": 1,
+            "ipa_vote": 1
+          },
+          {
+            "id": "U6H",
+            "sense_lang": "hi",
+            "surface_form": "main",
+            "correct": false,
+            "ortho_vote": -1,
+            "ipa_vote": -1
+          }
+        ]
+      }
+    }
+  },
+  "r0_vs_indian_separation": {
+    "r0_ctc_ipa_per": null,
+    "m1_ctc_ipa_per": null,
+    "m2_target_ipa_per": null,
+    "r0_m1_diphthong_rate": null,
+    "m1_diphthong_rate": null,
+    "r0_m1_us_flap_rate": null,
+    "m1_us_flap_rate": null,
+    "r0_separates_from_m1_m2_ipa": false
+  },
+  "paired_bootstrap_vs_baseline": {
+    "overall": {
+      "primary_wer": {
+        "candidate_mean": 0.7595238095238095,
+        "baseline_mean": 0.7781746031746031,
+        "delta_mean": -0.01865079365079365,
+        "ci_low": -0.06867063492063491,
+        "ci_high": 0.02380952380952382,
+        "p_value_two_sided": 0.451,
+        "significant": false,
+        "n_paired": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "primary_cer": {
+        "candidate_mean": 0.4874195657283893,
+        "baseline_mean": 0.46880998086880443,
+        "delta_mean": 0.018609584859584864,
+        "ci_low": -0.022938034188034192,
+        "ci_high": 0.06091765873015871,
+        "p_value_two_sided": 0.412,
+        "significant": false,
+        "n_paired": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_en_wer": {
+        "candidate_mean": null,
+        "baseline_mean": null,
+        "delta_mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value_two_sided": null,
+        "significant": false,
+        "n_paired": 0,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_en_cer": {
+        "candidate_mean": null,
+        "baseline_mean": null,
+        "delta_mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value_two_sided": null,
+        "significant": false,
+        "n_paired": 0,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_v3_devanagari_wer": {
+        "candidate_mean": 1.0357142857142858,
+        "baseline_mean": 1.0162698412698412,
+        "delta_mean": 0.019444444444444448,
+        "ci_low": -0.061111111111111116,
+        "ci_high": 0.10555555555555556,
+        "p_value_two_sided": 0.617,
+        "significant": false,
+        "n_paired": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_v3_devanagari_cer": {
+        "candidate_mean": 0.7129183316683316,
+        "baseline_mean": 0.6822742535242536,
+        "delta_mean": 0.03064407814407814,
+        "ci_low": -0.02,
+        "ci_high": 0.08552380952380947,
+        "p_value_two_sided": 0.261,
+        "significant": false,
+        "n_paired": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_hi_wer": {
+        "candidate_mean": 0.7595238095238095,
+        "baseline_mean": 0.7781746031746031,
+        "delta_mean": -0.01865079365079365,
+        "ci_low": -0.06867063492063491,
+        "ci_high": 0.02380952380952382,
+        "p_value_two_sided": 0.451,
+        "significant": false,
+        "n_paired": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_hi_cer": {
+        "candidate_mean": 0.4874195657283893,
+        "baseline_mean": 0.46880998086880443,
+        "delta_mean": 0.018609584859584864,
+        "ci_low": -0.022938034188034192,
+        "ci_high": 0.06091765873015871,
+        "p_value_two_sided": 0.412,
+        "significant": false,
+        "n_paired": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "ctc_ipa_per": {
+        "candidate_mean": 0.3958333333333333,
+        "baseline_mean": 0.4791666666666667,
+        "delta_mean": -0.08333333333333333,
+        "ci_low": -0.14583333333333334,
+        "ci_high": -0.020833333333333332,
+        "p_value_two_sided": 0.017,
+        "significant": true,
+        "n_paired": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "ctc_hindi_cer": {
+        "candidate_mean": 0.5026655574817339,
+        "baseline_mean": 0.4876563999725765,
+        "delta_mean": 0.015009157509157512,
+        "ci_low": -0.034999999999999996,
+        "ci_high": 0.07043650793650794,
+        "p_value_two_sided": 0.586,
+        "significant": false,
+        "n_paired": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "m1_diphthong_rate": {
+        "candidate_mean": null,
+        "baseline_mean": null,
+        "delta_mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value_two_sided": null,
+        "significant": false,
+        "n_paired": 0,
+        "B": 2000,
+        "seed": 42
+      },
+      "m1_us_flap_rate": {
+        "candidate_mean": null,
+        "baseline_mean": null,
+        "delta_mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value_two_sided": null,
+        "significant": false,
+        "n_paired": 0,
+        "B": 2000,
+        "seed": 42
+      },
+      "m2_target_ipa_per": {
+        "candidate_mean": null,
+        "baseline_mean": null,
+        "delta_mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value_two_sided": null,
+        "significant": false,
+        "n_paired": 0,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_v3_hallucination": {
+        "candidate_mean": 0.0,
+        "baseline_mean": 0.0,
+        "delta_mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p_value_two_sided": 1.0,
+        "significant": false,
+        "n_paired": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "silent_translation": {
+        "candidate_mean": 0.0,
+        "baseline_mean": 0.0,
+        "delta_mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p_value_two_sided": 1.0,
+        "significant": false,
+        "n_paired": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "speaker_cosine_sim": {
+        "candidate_mean": 0.9275387697666139,
+        "baseline_mean": 1.0,
+        "delta_mean": -0.072461230233386,
+        "ci_low": -0.11822053078944056,
+        "ci_high": -0.028765472240703246,
+        "p_value_two_sided": 0.0,
+        "significant": true,
+        "n_paired": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "npvi": {
+        "candidate_mean": 59.34065597339089,
+        "baseline_mean": 53.52946424434438,
+        "delta_mean": 5.811191729046506,
+        "ci_low": -1.5854758942288993,
+        "ci_high": 14.885867384381557,
+        "p_value_two_sided": 0.165,
+        "significant": false,
+        "n_paired": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "duration_sec": {
+        "candidate_mean": 1.9833333333333336,
+        "baseline_mean": 1.9266666666666667,
+        "delta_mean": 0.0566666666666667,
+        "ci_low": -0.1433333333333332,
+        "ci_high": 0.24333333333333337,
+        "p_value_two_sided": 0.562,
+        "significant": false,
+        "n_paired": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "rms_dbfs": {
+        "candidate_mean": -17.864874636223366,
+        "baseline_mean": -17.745956033350115,
+        "delta_mean": -0.11891860287325429,
+        "ci_low": -0.48060270196085475,
+        "ci_high": 0.21523302515931683,
+        "p_value_two_sided": 0.5,
+        "significant": false,
+        "n_paired": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "clipping_rate": {
+        "candidate_mean": 0.0,
+        "baseline_mean": 0.0,
+        "delta_mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p_value_two_sided": 1.0,
+        "significant": false,
+        "n_paired": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "sanity_ok": {
+        "candidate_mean": 1.0,
+        "baseline_mean": 1.0,
+        "delta_mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p_value_two_sided": 1.0,
+        "significant": false,
+        "n_paired": 12,
+        "B": 2000,
+        "seed": 42
+      }
+    },
+    "per_milestone": {
+      "M4_codeswitch": {
+        "primary_wer": {
+          "candidate_mean": 0.7595238095238095,
+          "baseline_mean": 0.7781746031746031,
+          "delta_mean": -0.01865079365079365,
+          "ci_low": -0.06867063492063491,
+          "ci_high": 0.02380952380952382,
+          "p_value_two_sided": 0.451,
+          "significant": false,
+          "n_paired": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "primary_cer": {
+          "candidate_mean": 0.4874195657283893,
+          "baseline_mean": 0.46880998086880443,
+          "delta_mean": 0.018609584859584864,
+          "ci_low": -0.022938034188034192,
+          "ci_high": 0.06091765873015871,
+          "p_value_two_sided": 0.412,
+          "significant": false,
+          "n_paired": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_en_wer": {
+          "candidate_mean": null,
+          "baseline_mean": null,
+          "delta_mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "p_value_two_sided": null,
+          "significant": false,
+          "n_paired": 0,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_en_cer": {
+          "candidate_mean": null,
+          "baseline_mean": null,
+          "delta_mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "p_value_two_sided": null,
+          "significant": false,
+          "n_paired": 0,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_v3_devanagari_wer": {
+          "candidate_mean": 1.0357142857142858,
+          "baseline_mean": 1.0162698412698412,
+          "delta_mean": 0.019444444444444448,
+          "ci_low": -0.061111111111111116,
+          "ci_high": 0.10555555555555556,
+          "p_value_two_sided": 0.617,
+          "significant": false,
+          "n_paired": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_v3_devanagari_cer": {
+          "candidate_mean": 0.7129183316683316,
+          "baseline_mean": 0.6822742535242536,
+          "delta_mean": 0.03064407814407814,
+          "ci_low": -0.02,
+          "ci_high": 0.08552380952380947,
+          "p_value_two_sided": 0.261,
+          "significant": false,
+          "n_paired": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_hi_wer": {
+          "candidate_mean": 0.7595238095238095,
+          "baseline_mean": 0.7781746031746031,
+          "delta_mean": -0.01865079365079365,
+          "ci_low": -0.06867063492063491,
+          "ci_high": 0.02380952380952382,
+          "p_value_two_sided": 0.451,
+          "significant": false,
+          "n_paired": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_hi_cer": {
+          "candidate_mean": 0.4874195657283893,
+          "baseline_mean": 0.46880998086880443,
+          "delta_mean": 0.018609584859584864,
+          "ci_low": -0.022938034188034192,
+          "ci_high": 0.06091765873015871,
+          "p_value_two_sided": 0.412,
+          "significant": false,
+          "n_paired": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "ctc_ipa_per": {
+          "candidate_mean": 0.3958333333333333,
+          "baseline_mean": 0.4791666666666667,
+          "delta_mean": -0.08333333333333333,
+          "ci_low": -0.14583333333333334,
+          "ci_high": -0.020833333333333332,
+          "p_value_two_sided": 0.017,
+          "significant": true,
+          "n_paired": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "ctc_hindi_cer": {
+          "candidate_mean": 0.5026655574817339,
+          "baseline_mean": 0.4876563999725765,
+          "delta_mean": 0.015009157509157512,
+          "ci_low": -0.034999999999999996,
+          "ci_high": 0.07043650793650794,
+          "p_value_two_sided": 0.586,
+          "significant": false,
+          "n_paired": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "m1_diphthong_rate": {
+          "candidate_mean": null,
+          "baseline_mean": null,
+          "delta_mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "p_value_two_sided": null,
+          "significant": false,
+          "n_paired": 0,
+          "B": 2000,
+          "seed": 42
+        },
+        "m1_us_flap_rate": {
+          "candidate_mean": null,
+          "baseline_mean": null,
+          "delta_mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "p_value_two_sided": null,
+          "significant": false,
+          "n_paired": 0,
+          "B": 2000,
+          "seed": 42
+        },
+        "m2_target_ipa_per": {
+          "candidate_mean": null,
+          "baseline_mean": null,
+          "delta_mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "p_value_two_sided": null,
+          "significant": false,
+          "n_paired": 0,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_v3_hallucination": {
+          "candidate_mean": 0.0,
+          "baseline_mean": 0.0,
+          "delta_mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value_two_sided": 1.0,
+          "significant": false,
+          "n_paired": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "silent_translation": {
+          "candidate_mean": 0.0,
+          "baseline_mean": 0.0,
+          "delta_mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value_two_sided": 1.0,
+          "significant": false,
+          "n_paired": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "speaker_cosine_sim": {
+          "candidate_mean": 0.9275387697666139,
+          "baseline_mean": 1.0,
+          "delta_mean": -0.072461230233386,
+          "ci_low": -0.11822053078944056,
+          "ci_high": -0.028765472240703246,
+          "p_value_two_sided": 0.0,
+          "significant": true,
+          "n_paired": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "npvi": {
+          "candidate_mean": 59.34065597339089,
+          "baseline_mean": 53.52946424434438,
+          "delta_mean": 5.811191729046506,
+          "ci_low": -1.5854758942288993,
+          "ci_high": 14.885867384381557,
+          "p_value_two_sided": 0.165,
+          "significant": false,
+          "n_paired": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "duration_sec": {
+          "candidate_mean": 1.9833333333333336,
+          "baseline_mean": 1.9266666666666667,
+          "delta_mean": 0.0566666666666667,
+          "ci_low": -0.1433333333333332,
+          "ci_high": 0.24333333333333337,
+          "p_value_two_sided": 0.562,
+          "significant": false,
+          "n_paired": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "rms_dbfs": {
+          "candidate_mean": -17.864874636223366,
+          "baseline_mean": -17.745956033350115,
+          "delta_mean": -0.11891860287325429,
+          "ci_low": -0.48060270196085475,
+          "ci_high": 0.21523302515931683,
+          "p_value_two_sided": 0.5,
+          "significant": false,
+          "n_paired": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "clipping_rate": {
+          "candidate_mean": 0.0,
+          "baseline_mean": 0.0,
+          "delta_mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value_two_sided": 1.0,
+          "significant": false,
+          "n_paired": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "sanity_ok": {
+          "candidate_mean": 1.0,
+          "baseline_mean": 1.0,
+          "delta_mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value_two_sided": 1.0,
+          "significant": false,
+          "n_paired": 12,
+          "B": 2000,
+          "seed": 42
+        }
+      }
+    }
+  },
+  "per_utterance_metrics": {
+    "U1E": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 0.6,
+      "primary_cer": 0.47058823529411764,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 1.0,
+      "whisper_v3_devanagari_cer": 1.0,
+      "whisper_hi_wer": 0.6,
+      "whisper_hi_cer": 0.47058823529411764,
+      "ctc_ipa_per": 0.25,
+      "ctc_hindi_cer": 0.5294117647058824,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 0.9999999907304754,
+      "npvi": 72.27573899918295,
+      "duration_sec": 1.8,
+      "rms_dbfs": -18.073467640914995,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U1H": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 1.0,
+      "primary_cer": 0.8,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 1.0,
+      "whisper_v3_devanagari_cer": 0.6,
+      "whisper_hi_wer": 1.0,
+      "whisper_hi_cer": 0.8,
+      "ctc_ipa_per": 0.75,
+      "ctc_hindi_cer": 0.7333333333333333,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 0.8623316020117775,
+      "npvi": 46.48673281839501,
+      "duration_sec": 1.96,
+      "rms_dbfs": -16.516542935573614,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U2E": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 0.7142857142857143,
+      "primary_cer": 0.34615384615384615,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 0.42857142857142855,
+      "whisper_v3_devanagari_cer": 0.15384615384615385,
+      "whisper_hi_wer": 0.7142857142857143,
+      "whisper_hi_cer": 0.34615384615384615,
+      "ctc_ipa_per": 0.0,
+      "ctc_hindi_cer": 0.46153846153846156,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 0.8752225228020517,
+      "npvi": 49.710803254312815,
+      "duration_sec": 2.88,
+      "rms_dbfs": -19.357669956611574,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U2H": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 0.5,
+      "primary_cer": 0.2,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 0.6666666666666666,
+      "whisper_v3_devanagari_cer": 0.32,
+      "whisper_hi_wer": 0.5,
+      "whisper_hi_cer": 0.2,
+      "ctc_ipa_per": 0.5,
+      "ctc_hindi_cer": 0.36,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 0.792384445882795,
+      "npvi": 61.794356754066996,
+      "duration_sec": 2.0,
+      "rms_dbfs": -18.527022874998146,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U3E": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 0.6,
+      "primary_cer": 0.4,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 0.8,
+      "whisper_v3_devanagari_cer": 0.5,
+      "whisper_hi_wer": 0.6,
+      "whisper_hi_cer": 0.4,
+      "ctc_ipa_per": 0.25,
+      "ctc_hindi_cer": 0.5,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 0.8406962050083114,
+      "npvi": 53.80098912898448,
+      "duration_sec": 2.64,
+      "rms_dbfs": -17.416930098810724,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U3H": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 0.6,
+      "primary_cer": 0.3333333333333333,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 0.4,
+      "whisper_v3_devanagari_cer": 0.20833333333333334,
+      "whisper_hi_wer": 0.6,
+      "whisper_hi_cer": 0.3333333333333333,
+      "ctc_ipa_per": 0.5,
+      "ctc_hindi_cer": 0.2916666666666667,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 0.8458928836581048,
+      "npvi": 84.76736474738186,
+      "duration_sec": 2.16,
+      "rms_dbfs": -17.096994474849904,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U4E": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 1.0,
+      "primary_cer": 0.625,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 1.0,
+      "whisper_v3_devanagari_cer": 1.0,
+      "whisper_hi_wer": 1.0,
+      "whisper_hi_cer": 0.625,
+      "ctc_ipa_per": 0.25,
+      "ctc_hindi_cer": 0.8125,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 0.9999999893385695,
+      "npvi": 72.02917757872092,
+      "duration_sec": 1.24,
+      "rms_dbfs": -17.96043788496176,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U4H": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 0.8,
+      "primary_cer": 0.38095238095238093,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 1.0,
+      "whisper_v3_devanagari_cer": 0.38095238095238093,
+      "whisper_hi_wer": 0.8,
+      "whisper_hi_cer": 0.38095238095238093,
+      "ctc_ipa_per": 0.5,
+      "ctc_hindi_cer": 0.42857142857142855,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 0.9168028051185391,
+      "npvi": 21.967479539222094,
+      "duration_sec": 2.04,
+      "rms_dbfs": -19.270787642803402,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U5E": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 0.8333333333333334,
+      "primary_cer": 0.5384615384615384,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 3.6666666666666665,
+      "whisper_v3_devanagari_cer": 2.8846153846153846,
+      "whisper_hi_wer": 0.8333333333333334,
+      "whisper_hi_cer": 0.5384615384615384,
+      "ctc_ipa_per": 0.25,
+      "ctc_hindi_cer": 0.8076923076923077,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 0.9999999869095725,
+      "npvi": 64.0979112560778,
+      "duration_sec": 1.6,
+      "rms_dbfs": -18.15828509229815,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U5H": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 0.8,
+      "primary_cer": 0.45454545454545453,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 0.8,
+      "whisper_v3_devanagari_cer": 0.22727272727272727,
+      "whisper_hi_wer": 0.8,
+      "whisper_hi_cer": 0.45454545454545453,
+      "ctc_ipa_per": 0.75,
+      "ctc_hindi_cer": 0.22727272727272727,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 0.9971348324939133,
+      "npvi": 48.9101263115693,
+      "duration_sec": 1.84,
+      "rms_dbfs": -17.108282303349043,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U6E": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 1.0,
+      "primary_cer": 0.9,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 1.0,
+      "whisper_v3_devanagari_cer": 1.0,
+      "whisper_hi_wer": 1.0,
+      "whisper_hi_cer": 0.9,
+      "ctc_ipa_per": 0.25,
+      "ctc_hindi_cer": 0.6,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 0.9999999848360062,
+      "npvi": 90.87005744505704,
+      "duration_sec": 1.48,
+      "rms_dbfs": -18.361843421427483,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U6H": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 0.6666666666666666,
+      "primary_cer": 0.4,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 0.6666666666666666,
+      "whisper_v3_devanagari_cer": 0.28,
+      "whisper_hi_wer": 0.6666666666666666,
+      "whisper_hi_cer": 0.4,
+      "ctc_ipa_per": 0.5,
+      "ctc_hindi_cer": 0.28,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 0.9999999884092516,
+      "npvi": 45.377133847719435,
+      "duration_sec": 2.16,
+      "rms_dbfs": -16.53023130808159,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    }
+  }
+}

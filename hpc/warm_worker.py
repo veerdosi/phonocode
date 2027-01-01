@@ -719,6 +719,13 @@ class ChatterboxWarmBackend:
                 s3gen_kwargs["forward_fn"] = forward_fn
             summary["s3gen"] = inspect_s3gen(**s3gen_kwargs)
 
+        if target == "m4_hg":
+            # Reload the fixed diagnostic entry point after a scratch code sync.
+            import runpy
+
+            run = runpy.run_module("experiments.m4_hg.worker")["run"]
+            summary["m4_hg"] = run(self, payload, output_dir)
+
         if target == "baselines_smoke":
             import shutil
             import subprocess

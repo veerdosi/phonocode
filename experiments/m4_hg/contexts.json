@@ -1,0 +1,14 @@
+{
+  "screen": [
+    ["S1", "The main door is locked.", "द मेन डोर इज लॉक्ड।", "Abhi main ghar ja raha hoon.", "अभी मैं घर जा रहा हूं।"],
+    ["S2", "Subah main train late thi.", "सुबह मेन ट्रेन लेट थी।", "Subah main chai banata hoon.", "सुबह मैं चाय बनाता हूं।"]
+  ],
+  "unseen": [
+    ["U1", "Kal main road band thi.", "कल मेन रोड बंद थी।", "Kal main ghar par tha.", "कल मैं घर पर था।"],
+    ["U2", "Raat ko main gate band hota hai.", "रात को मेन गेट बंद होता है।", "Raat ko main gaana sunta hoon.", "रात को मैं गाना सुनता हूं।"],
+    ["U3", "Aaj main speaker kaun hai?", "आज मेन स्पीकर कौन है।", "Aaj main sabse pehle bolunga.", "आज मैं सबसे पहले बोलूंगा।"],
+    ["U4", "The main hall is open.", "द मेन हॉल इज ओपन।", "Ab main hall mein jaunga.", "अब मैं हॉल में जाऊंगा।"],
+    ["U5", "Meet me near the main entrance.", "मीट मी नियर द मेन एंट्रेंस।", "Shayad main late ho jaunga.", "शायद मैं लेट हो जाऊंगा।"],
+    ["U6", "Press the main button once.", "प्रेस द मेन बटन वन्स।", "Kya main button daba sakta hoon?", "क्या मैं बटन दबा सकता हूं।"]
+  ]
+}

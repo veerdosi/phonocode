@@ -41,3 +41,16 @@ cache/
 
 # Strict boundary: never track any held-out data
 *heldout*
+
+# Keep only the audited M4 handoff and separate confirmation summaries in git.
+runs/m4_*/
+!runs/m4_final/
+!runs/m4_random_control/
+!runs/m4_live_base/
+!runs/m4_unseen_base/
+!runs/m4_unseen_final/
+!runs/m4_unseen_random/
+runs/m4_*/probe_summary.json
+
+# The portable blind packet intentionally includes a small set of original PCM clips.
+!m4_hg_review/audio/*.wav

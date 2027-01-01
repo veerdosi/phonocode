@@ -1,0 +1,88 @@
+{
+  "layers": {
+    "flow.input_embedding.weight": {
+      "changed_params": 3072,
+      "dtype": "torch.float32",
+      "file": "s3gen.safetensors",
+      "l2_norm": 31.85011563531379,
+      "linf_norm": 2.1422733664512634,
+      "shape": [
+        6561,
+        512
+      ],
+      "sparsity": 0.9990855052583447,
+      "tensor_key": "flow.input_embedding.weight",
+      "total_params": 3359232
+    },
+    "speech_emb.weight": {
+      "changed_params": 6144,
+      "dtype": "torch.float32",
+      "file": "t3_cfg.safetensors",
+      "l2_norm": 1.5558200275361238,
+      "linf_norm": 0.07886886596679688,
+      "shape": [
+        8194,
+        1024
+      ],
+      "sparsity": 0.9992677568952892,
+      "tensor_key": "speech_emb.weight",
+      "total_params": 8390656
+    },
+    "speech_head.weight": {
+      "changed_params": 6144,
+      "dtype": "torch.float32",
+      "file": "t3_cfg.safetensors",
+      "l2_norm": 8.611531635596892,
+      "linf_norm": 0.8463091105222702,
+      "shape": [
+        8194,
+        1024
+      ],
+      "sparsity": 0.9992677568952892,
+      "tensor_key": "speech_head.weight",
+      "total_params": 8390656
+    },
+    "tfmr.layers.16.mlp.down_proj.weight": {
+      "changed_params": 2048,
+      "dtype": "torch.float32",
+      "file": "t3_cfg.safetensors",
+      "l2_norm": 0.9433238273747905,
+      "linf_norm": 0.07113929837942123,
+      "shape": [
+        1024,
+        4096
+      ],
+      "sparsity": 0.99951171875,
+      "tensor_key": "tfmr.layers.16.mlp.down_proj.weight",
+      "total_params": 4194304
+    },
+    "tfmr.layers.16.mlp.gate_proj.weight": {
+      "changed_params": 2048,
+      "dtype": "torch.float32",
+      "file": "t3_cfg.safetensors",
+      "l2_norm": 10.835678199143898,
+      "linf_norm": 0.9755566716194153,
+      "shape": [
+        4096,
+        1024
+      ],
+      "sparsity": 0.99951171875,
+      "tensor_key": "tfmr.layers.16.mlp.gate_proj.weight",
+      "total_params": 4194304
+    },
+    "tfmr.layers.16.mlp.up_proj.weight": {
+      "changed_params": 2048,
+      "dtype": "torch.float32",
+      "file": "t3_cfg.safetensors",
+      "l2_norm": 1.0809672050594055,
+      "linf_norm": 0.0837518721818924,
+      "shape": [
+        4096,
+        1024
+      ],
+      "sparsity": 0.99951171875,
+      "tensor_key": "tfmr.layers.16.mlp.up_proj.weight",
+      "total_params": 4194304
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "trial": "m4_bridge_c",
+  "final": "m4_final",
+  "rebuild": "m4_replica",
+  "matches_trial": true,
+  "matches_rebuild": true,
+  "sha256": {
+    "ve.safetensors": "f0921cab452fa278bc25cd23ffd59d36f816d7dc5181dd1bef9751a7fb61f63c",
+    "t3_cfg.safetensors": "9d00fa4da61bebf486441b70b72afda118b9d3f19cfff37fbad6c21c93518617",
+    "s3gen.safetensors": "96db5d578f82a26661cc299b07fd876bc77a3d132264c65e7a95e52e6eb30fd9",
+    "tokenizer.json": "d71e3a44eabb1784df9a68e9f95b251ecbf1a7af6a9f50835856b2ca9d8c14a5",
+    "conds.pt": "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e"
+  },
+  "tensor_counts": {
+    "ve.safetensors": 16,
+    "t3_cfg.safetensors": 292,
+    "s3gen.safetensors": 2489
+  },
+  "script_sha256": "0e859b91696c918c6f2958f6d800e41c38b46a3f408ae373ec68cf463fa800fb",
+  "results": [
+    true,
+    true,
+    true
+  ]
+}

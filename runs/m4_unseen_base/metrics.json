@@ -1,0 +1,853 @@
+{
+  "exp_id": "m4_unseen_base",
+  "timestamp_utc": "2027-01-01T16:57:45.453692+00:00",
+  "prompts_path": "/scratch/users/ntu/veer001/phonocode/runs/m4_unseen_base/subset.jsonl",
+  "num_utterances": 12,
+  "official_wsp_compliant": true,
+  "audio_prompt_path": null,
+  "seed": 1337,
+  "bootstrap_B": 2000,
+  "bootstrap_seed": 42,
+  "baseline_metrics_path": null,
+  "wavs_dir": "/scratch/users/ntu/veer001/phonocode/runs/m4_unseen_base/wavs",
+  "overall": {
+    "means": {
+      "primary_wer": 0.7781746031746031,
+      "primary_cer": 0.46880998086880443,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 1.0162698412698412,
+      "whisper_v3_devanagari_cer": 0.6822742535242536,
+      "whisper_hi_wer": 0.7781746031746031,
+      "whisper_hi_cer": 0.46880998086880443,
+      "ctc_ipa_per": 0.4791666666666667,
+      "ctc_hindi_cer": 0.4876563999725765,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "speaker_cosine_sim": 1.0,
+      "npvi": 53.52946424434438,
+      "duration_sec": 1.9266666666666667,
+      "rms_dbfs": -17.745956033350115,
+      "clipping_rate": 0.0,
+      "whisper_v3_hallucination_rate": 0.0,
+      "silent_translation_rate": 0.0,
+      "sanity_ok_rate": 1.0,
+      "homograph_utterance_accuracy": 0.5,
+      "homograph_pair_accuracy": 0.0,
+      "m4_homograph_acc": 0.5
+    },
+    "bootstrap_95ci": {
+      "primary_wer": {
+        "mean": 0.7781746031746031,
+        "ci_low": 0.6948412698412699,
+        "ci_high": 0.8670634920634921,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "primary_cer": {
+        "mean": 0.46880998086880443,
+        "ci_low": 0.3733424934950671,
+        "ci_high": 0.574231416051269,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_en_wer": {
+        "mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_en_cer": {
+        "mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_v3_devanagari_wer": {
+        "mean": 1.0162698412698412,
+        "ci_low": 0.6829265873015874,
+        "ci_high": 1.5412797619047618,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_v3_devanagari_cer": {
+        "mean": 0.6822742535242536,
+        "ci_low": 0.33440551115551115,
+        "ci_high": 1.1458034673659663,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_hi_wer": {
+        "mean": 0.7781746031746031,
+        "ci_low": 0.6948412698412699,
+        "ci_high": 0.8670634920634921,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_hi_cer": {
+        "mean": 0.46880998086880443,
+        "ci_low": 0.3733424934950671,
+        "ci_high": 0.574231416051269,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "ctc_ipa_per": {
+        "mean": 0.4791666666666667,
+        "ci_low": 0.35364583333333427,
+        "ci_high": 0.625,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "ctc_hindi_cer": {
+        "mean": 0.4876563999725765,
+        "ci_low": 0.3735553898715664,
+        "ci_high": 0.6097969878365097,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "m1_diphthong_rate": {
+        "mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0,
+        "B": 2000,
+        "seed": 42
+      },
+      "m1_us_flap_rate": {
+        "mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0,
+        "B": 2000,
+        "seed": 42
+      },
+      "m2_target_ipa_per": {
+        "mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0,
+        "B": 2000,
+        "seed": 42
+      },
+      "whisper_v3_hallucination": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "silent_translation": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "speaker_cosine_sim": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "npvi": {
+        "mean": 53.52946424434438,
+        "ci_low": 43.723207573303135,
+        "ci_high": 63.693923165825126,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "duration_sec": {
+        "mean": 1.9266666666666667,
+        "ci_low": 1.68,
+        "ci_high": 2.19,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "rms_dbfs": {
+        "mean": -17.745956033350115,
+        "ci_low": -18.224427797295665,
+        "ci_high": -17.248897141441915,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "clipping_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      },
+      "sanity_ok": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 12,
+        "B": 2000,
+        "seed": 42
+      }
+    }
+  },
+  "per_milestone": {
+    "M4_codeswitch": {
+      "count": 12,
+      "means": {
+        "primary_wer": 0.7781746031746031,
+        "primary_cer": 0.46880998086880443,
+        "whisper_en_wer": null,
+        "whisper_en_cer": null,
+        "whisper_v3_devanagari_wer": 1.0162698412698412,
+        "whisper_v3_devanagari_cer": 0.6822742535242536,
+        "whisper_hi_wer": 0.7781746031746031,
+        "whisper_hi_cer": 0.46880998086880443,
+        "ctc_ipa_per": 0.4791666666666667,
+        "ctc_hindi_cer": 0.4876563999725765,
+        "m1_diphthong_rate": null,
+        "m1_us_flap_rate": null,
+        "m2_target_ipa_per": null,
+        "speaker_cosine_sim": 1.0,
+        "npvi": 53.52946424434438,
+        "duration_sec": 1.9266666666666667,
+        "rms_dbfs": -17.745956033350115,
+        "clipping_rate": 0.0,
+        "whisper_v3_hallucination_rate": 0.0,
+        "silent_translation_rate": 0.0,
+        "sanity_ok_rate": 1.0,
+        "homograph_utterance_accuracy": 0.5,
+        "homograph_pair_accuracy": 0.0,
+        "m4_homograph_acc": 0.5
+      },
+      "bootstrap_95ci": {
+        "primary_wer": {
+          "mean": 0.7781746031746031,
+          "ci_low": 0.6948412698412699,
+          "ci_high": 0.8670634920634921,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "primary_cer": {
+          "mean": 0.46880998086880443,
+          "ci_low": 0.3733424934950671,
+          "ci_high": 0.574231416051269,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_en_wer": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_en_cer": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_v3_devanagari_wer": {
+          "mean": 1.0162698412698412,
+          "ci_low": 0.6829265873015874,
+          "ci_high": 1.5412797619047618,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_v3_devanagari_cer": {
+          "mean": 0.6822742535242536,
+          "ci_low": 0.33440551115551115,
+          "ci_high": 1.1458034673659663,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_hi_wer": {
+          "mean": 0.7781746031746031,
+          "ci_low": 0.6948412698412699,
+          "ci_high": 0.8670634920634921,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_hi_cer": {
+          "mean": 0.46880998086880443,
+          "ci_low": 0.3733424934950671,
+          "ci_high": 0.574231416051269,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "ctc_ipa_per": {
+          "mean": 0.4791666666666667,
+          "ci_low": 0.35364583333333427,
+          "ci_high": 0.625,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "ctc_hindi_cer": {
+          "mean": 0.4876563999725765,
+          "ci_low": 0.3735553898715664,
+          "ci_high": 0.6097969878365097,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "m1_diphthong_rate": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "B": 2000,
+          "seed": 42
+        },
+        "m1_us_flap_rate": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "B": 2000,
+          "seed": 42
+        },
+        "m2_target_ipa_per": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0,
+          "B": 2000,
+          "seed": 42
+        },
+        "whisper_v3_hallucination": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "silent_translation": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "speaker_cosine_sim": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "npvi": {
+          "mean": 53.52946424434438,
+          "ci_low": 43.723207573303135,
+          "ci_high": 63.693923165825126,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "duration_sec": {
+          "mean": 1.9266666666666667,
+          "ci_low": 1.68,
+          "ci_high": 2.19,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "rms_dbfs": {
+          "mean": -17.745956033350115,
+          "ci_low": -18.224427797295665,
+          "ci_high": -17.248897141441915,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "clipping_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        },
+        "sanity_ok": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 12,
+          "B": 2000,
+          "seed": 42
+        }
+      }
+    }
+  },
+  "homograph_disambiguation": {
+    "num_homograph_utterances": 12,
+    "num_homograph_pairs": 6,
+    "homograph_utterance_accuracy": 0.5,
+    "homograph_pair_accuracy": 0.0,
+    "pairs": {
+      "U1": {
+        "surface_form": "main",
+        "both_senses_correct": false,
+        "utterances": [
+          {
+            "id": "U1E",
+            "sense_lang": "en",
+            "surface_form": "main",
+            "correct": true,
+            "ortho_vote": 1,
+            "ipa_vote": 1
+          },
+          {
+            "id": "U1H",
+            "sense_lang": "hi",
+            "surface_form": "main",
+            "correct": false,
+            "ortho_vote": 0,
+            "ipa_vote": 0
+          }
+        ]
+      },
+      "U2": {
+        "surface_form": "main",
+        "both_senses_correct": false,
+        "utterances": [
+          {
+            "id": "U2E",
+            "sense_lang": "en",
+            "surface_form": "main",
+            "correct": true,
+            "ortho_vote": 1,
+            "ipa_vote": 1
+          },
+          {
+            "id": "U2H",
+            "sense_lang": "hi",
+            "surface_form": "main",
+            "correct": false,
+            "ortho_vote": 0,
+            "ipa_vote": -1
+          }
+        ]
+      },
+      "U3": {
+        "surface_form": "main",
+        "both_senses_correct": false,
+        "utterances": [
+          {
+            "id": "U3E",
+            "sense_lang": "en",
+            "surface_form": "main",
+            "correct": true,
+            "ortho_vote": 0,
+            "ipa_vote": 1
+          },
+          {
+            "id": "U3H",
+            "sense_lang": "hi",
+            "surface_form": "main",
+            "correct": false,
+            "ortho_vote": 0,
+            "ipa_vote": -1
+          }
+        ]
+      },
+      "U4": {
+        "surface_form": "main",
+        "both_senses_correct": false,
+        "utterances": [
+          {
+            "id": "U4E",
+            "sense_lang": "en",
+            "surface_form": "main",
+            "correct": true,
+            "ortho_vote": 1,
+            "ipa_vote": 1
+          },
+          {
+            "id": "U4H",
+            "sense_lang": "hi",
+            "surface_form": "main",
+            "correct": false,
+            "ortho_vote": 0,
+            "ipa_vote": -1
+          }
+        ]
+      },
+      "U5": {
+        "surface_form": "main",
+        "both_senses_correct": false,
+        "utterances": [
+          {
+            "id": "U5E",
+            "sense_lang": "en",
+            "surface_form": "main",
+            "correct": true,
+            "ortho_vote": 1,
+            "ipa_vote": 1
+          },
+          {
+            "id": "U5H",
+            "sense_lang": "hi",
+            "surface_form": "main",
+            "correct": false,
+            "ortho_vote": -1,
+            "ipa_vote": -1
+          }
+        ]
+      },
+      "U6": {
+        "surface_form": "main",
+        "both_senses_correct": false,
+        "utterances": [
+          {
+            "id": "U6E",
+            "sense_lang": "en",
+            "surface_form": "main",
+            "correct": true,
+            "ortho_vote": 1,
+            "ipa_vote": 1
+          },
+          {
+            "id": "U6H",
+            "sense_lang": "hi",
+            "surface_form": "main",
+            "correct": false,
+            "ortho_vote": -1,
+            "ipa_vote": -1
+          }
+        ]
+      }
+    }
+  },
+  "r0_vs_indian_separation": {
+    "r0_ctc_ipa_per": null,
+    "m1_ctc_ipa_per": null,
+    "m2_target_ipa_per": null,
+    "r0_m1_diphthong_rate": null,
+    "m1_diphthong_rate": null,
+    "r0_m1_us_flap_rate": null,
+    "m1_us_flap_rate": null,
+    "r0_separates_from_m1_m2_ipa": false
+  },
+  "paired_bootstrap_vs_baseline": null,
+  "per_utterance_metrics": {
+    "U1E": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 0.6,
+      "primary_cer": 0.47058823529411764,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 1.0,
+      "whisper_v3_devanagari_cer": 1.0,
+      "whisper_hi_wer": 0.6,
+      "whisper_hi_cer": 0.47058823529411764,
+      "ctc_ipa_per": 0.25,
+      "ctc_hindi_cer": 0.5294117647058824,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 1.0,
+      "npvi": 72.27573899918295,
+      "duration_sec": 1.8,
+      "rms_dbfs": -18.073467640914995,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U1H": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 1.0,
+      "primary_cer": 0.6666666666666666,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 1.0,
+      "whisper_v3_devanagari_cer": 0.4666666666666667,
+      "whisper_hi_wer": 1.0,
+      "whisper_hi_cer": 0.6666666666666666,
+      "ctc_ipa_per": 0.75,
+      "ctc_hindi_cer": 0.7333333333333333,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 1.0,
+      "npvi": 41.284312713657,
+      "duration_sec": 1.68,
+      "rms_dbfs": -17.13340286049344,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U2E": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 0.5714285714285714,
+      "primary_cer": 0.4230769230769231,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 0.42857142857142855,
+      "whisper_v3_devanagari_cer": 0.19230769230769232,
+      "whisper_hi_wer": 0.5714285714285714,
+      "whisper_hi_cer": 0.4230769230769231,
+      "ctc_ipa_per": 0.25,
+      "ctc_hindi_cer": 0.5,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 1.0,
+      "npvi": 51.933954446100635,
+      "duration_sec": 2.68,
+      "rms_dbfs": -19.344455980449737,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U2H": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 0.6666666666666666,
+      "primary_cer": 0.32,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 0.8333333333333334,
+      "whisper_v3_devanagari_cer": 0.44,
+      "whisper_hi_wer": 0.6666666666666666,
+      "whisper_hi_cer": 0.32,
+      "ctc_ipa_per": 0.75,
+      "ctc_hindi_cer": 0.32,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 1.0,
+      "npvi": 24.6729335094608,
+      "duration_sec": 2.36,
+      "rms_dbfs": -17.175323673714754,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U3E": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 0.6,
+      "primary_cer": 0.25,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 0.6,
+      "whisper_v3_devanagari_cer": 0.25,
+      "whisper_hi_wer": 0.6,
+      "whisper_hi_cer": 0.25,
+      "ctc_ipa_per": 0.25,
+      "ctc_hindi_cer": 0.25,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 1.0,
+      "npvi": 43.668055743032,
+      "duration_sec": 1.84,
+      "rms_dbfs": -18.436686896007927,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U3H": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 0.8,
+      "primary_cer": 0.2916666666666667,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 0.6,
+      "whisper_v3_devanagari_cer": 0.20833333333333334,
+      "whisper_hi_wer": 0.8,
+      "whisper_hi_cer": 0.2916666666666667,
+      "ctc_ipa_per": 0.75,
+      "ctc_hindi_cer": 0.4583333333333333,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 1.0,
+      "npvi": 50.690764000458714,
+      "duration_sec": 2.76,
+      "rms_dbfs": -16.322644661343016,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U4E": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 1.0,
+      "primary_cer": 0.625,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 1.0,
+      "whisper_v3_devanagari_cer": 1.0,
+      "whisper_hi_wer": 1.0,
+      "whisper_hi_cer": 0.625,
+      "ctc_ipa_per": 0.25,
+      "ctc_hindi_cer": 0.8125,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 1.0,
+      "npvi": 72.02917757872092,
+      "duration_sec": 1.24,
+      "rms_dbfs": -17.96043788496176,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U4H": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 0.8,
+      "primary_cer": 0.2857142857142857,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 0.6,
+      "whisper_v3_devanagari_cer": 0.23809523809523808,
+      "whisper_hi_wer": 0.8,
+      "whisper_hi_cer": 0.2857142857142857,
+      "ctc_ipa_per": 0.75,
+      "ctc_hindi_cer": 0.3333333333333333,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 1.0,
+      "npvi": 36.10303814661981,
+      "duration_sec": 1.68,
+      "rms_dbfs": -18.338648102463726,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U5E": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 0.8333333333333334,
+      "primary_cer": 0.5384615384615384,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 3.6666666666666665,
+      "whisper_v3_devanagari_cer": 2.8846153846153846,
+      "whisper_hi_wer": 0.8333333333333334,
+      "whisper_hi_cer": 0.5384615384615384,
+      "ctc_ipa_per": 0.25,
+      "ctc_hindi_cer": 0.8076923076923077,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 1.0,
+      "npvi": 64.0979112560778,
+      "duration_sec": 1.6,
+      "rms_dbfs": -18.15828509229815,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U5H": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 0.8,
+      "primary_cer": 0.45454545454545453,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 0.8,
+      "whisper_v3_devanagari_cer": 0.22727272727272727,
+      "whisper_hi_wer": 0.8,
+      "whisper_hi_cer": 0.45454545454545453,
+      "ctc_ipa_per": 0.75,
+      "ctc_hindi_cer": 0.22727272727272727,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 1.0,
+      "npvi": 49.35049324604553,
+      "duration_sec": 1.84,
+      "rms_dbfs": -17.116044878044754,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U6E": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 1.0,
+      "primary_cer": 0.9,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 1.0,
+      "whisper_v3_devanagari_cer": 1.0,
+      "whisper_hi_wer": 1.0,
+      "whisper_hi_cer": 0.9,
+      "ctc_ipa_per": 0.25,
+      "ctc_hindi_cer": 0.6,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 1.0,
+      "npvi": 90.87005744505704,
+      "duration_sec": 1.48,
+      "rms_dbfs": -18.361843421427483,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    },
+    "U6H": {
+      "milestone": "M4_codeswitch",
+      "primary_wer": 0.6666666666666666,
+      "primary_cer": 0.4,
+      "whisper_en_wer": null,
+      "whisper_en_cer": null,
+      "whisper_v3_devanagari_wer": 0.6666666666666666,
+      "whisper_v3_devanagari_cer": 0.28,
+      "whisper_hi_wer": 0.6666666666666666,
+      "whisper_hi_cer": 0.4,
+      "ctc_ipa_per": 0.5,
+      "ctc_hindi_cer": 0.28,
+      "m1_diphthong_rate": null,
+      "m1_us_flap_rate": null,
+      "m2_target_ipa_per": null,
+      "whisper_v3_hallucination": false,
+      "silent_translation": false,
+      "speaker_cosine_sim": 1.0,
+      "npvi": 45.377133847719435,
+      "duration_sec": 2.16,
+      "rms_dbfs": -16.53023130808159,
+      "clipping_rate": 0.0,
+      "sanity_ok": true
+    }
+  }
+}

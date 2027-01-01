@@ -23,7 +23,7 @@ HPC_WORKER_STATUS_FILE="${HPC_WORKER_STATUS_FILE:-${HPC_WORKER_DIR}/status.json}
 # Verify that an active SSH ControlMaster socket exists for aspire2a.
 # Fails fast with clear recovery instructions rather than hanging on OTP/password prompts.
 check_aspire2a_socket() {
-  if ! ssh -O check aspire2a >/dev/null 2>&1; then
+  if ! ssh -o BatchMode=yes -O check aspire2a >/dev/null 2>&1; then
     cat >&2 <<'EOF'
 [ERROR] SSH ControlMaster socket for 'aspire2a' is NOT active or has expired.
 PhonoCode never prompts for passwords or OTP inside automated scripts.
@@ -33,7 +33,7 @@ Recovery instructions:
        ssh -MNf aspire2a
      (or run `ssh aspire2a` and keep that session open if ControlPersist is configured)
   2. Verify the socket is alive:
-       ssh -O check aspire2a
+       ssh -o BatchMode=yes -O check aspire2a
   3. Re-run this command.
 EOF
     return 1
