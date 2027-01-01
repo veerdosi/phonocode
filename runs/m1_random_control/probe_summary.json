@@ -1,0 +1,12 @@
+{
+  "loaded_weights": "base",
+  "m1": {
+    "artifacts": {
+      "loaded_weights": "/scratch/users/ntu/veer001/phonocode/checkpoints/m1_random_control",
+      "metrics_json": "/scratch/users/ntu/veer001/phonocode/runs/m1_random_control/metrics.json",
+      "output_dir": "/scratch/users/ntu/veer001/phonocode/runs/m1_random_control"
+    },
+    "count": 48
+  },
+  "target": "m1"
+}

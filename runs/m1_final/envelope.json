@@ -1,0 +1,962 @@
+[
+ {
+  "id": "M1_01",
+  "run": "stage0_base",
+  "word": "take",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.8591,
+   "voiced": true,
+   "change_db": 3.4775
+  }
+ },
+ {
+  "id": "M1_01",
+  "run": "stage0_base",
+  "word": "open",
+  "family": "GOAT",
+  "phone": "oː",
+  "measurement": {
+   "minimum_periodicity": 0.7898,
+   "voiced": true,
+   "change_db": 7.6892
+  }
+ },
+ {
+  "id": "M1_01",
+  "run": "m1_final",
+  "word": "take",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.5455,
+   "voiced": true,
+   "change_db": 5.8382
+  }
+ },
+ {
+  "id": "M1_01",
+  "run": "m1_final",
+  "word": "open",
+  "family": "GOAT",
+  "phone": "oː",
+  "measurement": {
+   "minimum_periodicity": 0.6402,
+   "voiced": true,
+   "change_db": 4.2362
+  }
+ },
+ {
+  "id": "M1_01",
+  "run": "m1_random_control",
+  "word": "take",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.7617,
+   "voiced": true,
+   "change_db": 3.6116
+  }
+ },
+ {
+  "id": "M1_01",
+  "run": "m1_random_control",
+  "word": "open",
+  "family": "GOAT",
+  "phone": "oː",
+  "measurement": {
+   "minimum_periodicity": 0.6588,
+   "voiced": true,
+   "change_db": 6.8698
+  }
+ },
+ {
+  "id": "M1_02",
+  "run": "stage0_base",
+  "word": "taking",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.8687,
+   "voiced": true,
+   "change_db": 4.7402
+  }
+ },
+ {
+  "id": "M1_02",
+  "run": "stage0_base",
+  "word": "metro",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "measurement": {
+   "minimum_periodicity": 0.6345,
+   "voiced": true,
+   "change_db": 4.2872
+  }
+ },
+ {
+  "id": "M1_02",
+  "run": "m1_final",
+  "word": "taking",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.9101,
+   "voiced": true,
+   "change_db": 4.0711
+  }
+ },
+ {
+  "id": "M1_02",
+  "run": "m1_final",
+  "word": "metro",
+  "family": "GOAT",
+  "phone": "oː",
+  "measurement": {
+   "minimum_periodicity": 0.7672,
+   "voiced": true,
+   "change_db": 4.7614
+  }
+ },
+ {
+  "id": "M1_02",
+  "run": "m1_random_control",
+  "word": "taking",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.9273,
+   "voiced": true,
+   "change_db": 5.6506
+  }
+ },
+ {
+  "id": "M1_02",
+  "run": "m1_random_control",
+  "word": "metro",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "measurement": {
+   "minimum_periodicity": 0.5998,
+   "voiced": true,
+   "change_db": 4.7297
+  }
+ },
+ {
+  "id": "M1_03",
+  "run": "stage0_base",
+  "word": "updated",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.7777,
+   "voiced": true,
+   "change_db": 5.1171
+  }
+ },
+ {
+  "id": "M1_03",
+  "run": "stage0_base",
+  "word": "today",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.3605,
+   "voiced": true,
+   "change_db": 2.4618
+  }
+ },
+ {
+  "id": "M1_03",
+  "run": "m1_final",
+  "word": "updated",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.8179,
+   "voiced": true,
+   "change_db": 4.5389
+  }
+ },
+ {
+  "id": "M1_03",
+  "run": "m1_final",
+  "word": "today",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.285,
+   "voiced": false,
+   "change_db": 2.9624
+  }
+ },
+ {
+  "id": "M1_03",
+  "run": "m1_random_control",
+  "word": "updated",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.8454,
+   "voiced": true,
+   "change_db": 3.9834
+  }
+ },
+ {
+  "id": "M1_03",
+  "run": "m1_random_control",
+  "word": "today",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.4272,
+   "voiced": true,
+   "change_db": 3.3078
+  }
+ },
+ {
+  "id": "M1_04",
+  "run": "stage0_base",
+  "word": "train",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.4329,
+   "voiced": true,
+   "change_db": 8.7138
+  }
+ },
+ {
+  "id": "M1_04",
+  "run": "m1_final",
+  "word": "train",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.5795,
+   "voiced": true,
+   "change_db": 7.3243
+  }
+ },
+ {
+  "id": "M1_04",
+  "run": "m1_random_control",
+  "word": "train",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.5667,
+   "voiced": true,
+   "change_db": 7.3427
+  }
+ },
+ {
+  "id": "M1_06",
+  "run": "stage0_base",
+  "word": "wait",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.5921,
+   "voiced": true,
+   "change_db": 5.0685
+  }
+ },
+ {
+  "id": "M1_06",
+  "run": "stage0_base",
+  "word": "gate",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.6014,
+   "voiced": true,
+   "change_db": 2.8073
+  }
+ },
+ {
+  "id": "M1_06",
+  "run": "m1_final",
+  "word": "wait",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.743,
+   "voiced": true,
+   "change_db": 6.4119
+  }
+ },
+ {
+  "id": "M1_06",
+  "run": "m1_final",
+  "word": "gate",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.6925,
+   "voiced": true,
+   "change_db": 4.5306
+  }
+ },
+ {
+  "id": "M1_06",
+  "run": "m1_random_control",
+  "word": "wait",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.7325,
+   "voiced": true,
+   "change_db": 4.2509
+  }
+ },
+ {
+  "id": "M1_06",
+  "run": "m1_random_control",
+  "word": "gate",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.6545,
+   "voiced": true,
+   "change_db": 3.6811
+  }
+ },
+ {
+  "id": "M1_07",
+  "run": "stage0_base",
+  "word": "fellowship",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "measurement": {
+   "minimum_periodicity": 0.2816,
+   "voiced": false,
+   "change_db": 19.6168
+  }
+ },
+ {
+  "id": "M1_07",
+  "run": "m1_final",
+  "word": "fellowship",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "measurement": {
+   "minimum_periodicity": 0.1553,
+   "voiced": false,
+   "change_db": 19.252
+  }
+ },
+ {
+  "id": "M1_07",
+  "run": "m1_random_control",
+  "word": "fellowship",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "measurement": {
+   "minimum_periodicity": 0.1896,
+   "voiced": false,
+   "change_db": 17.6846
+  }
+ },
+ {
+  "id": "M1_09",
+  "run": "stage0_base",
+  "word": "Saturday",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.7526,
+   "voiced": true,
+   "change_db": 8.9035
+  }
+ },
+ {
+  "id": "M1_09",
+  "run": "stage0_base",
+  "word": "local",
+  "family": "GOAT",
+  "phone": "oː",
+  "measurement": {
+   "minimum_periodicity": 0.6643,
+   "voiced": true,
+   "change_db": 2.2397
+  }
+ },
+ {
+  "id": "M1_09",
+  "run": "m1_final",
+  "word": "Saturday",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.7554,
+   "voiced": true,
+   "change_db": 6.6016
+  }
+ },
+ {
+  "id": "M1_09",
+  "run": "m1_final",
+  "word": "local",
+  "family": "GOAT",
+  "phone": "oː",
+  "measurement": {
+   "minimum_periodicity": 0.7664,
+   "voiced": true,
+   "change_db": 2.9277
+  }
+ },
+ {
+  "id": "M1_09",
+  "run": "m1_random_control",
+  "word": "Saturday",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.7615,
+   "voiced": true,
+   "change_db": 6.8204
+  }
+ },
+ {
+  "id": "M1_09",
+  "run": "m1_random_control",
+  "word": "local",
+  "family": "GOAT",
+  "phone": "oː",
+  "measurement": {
+   "minimum_periodicity": 0.8582,
+   "voiced": true,
+   "change_db": 3.7534
+  }
+ },
+ {
+  "id": "M1_10",
+  "run": "stage0_base",
+  "word": "over",
+  "family": "GOAT",
+  "phone": "oː",
+  "measurement": {
+   "minimum_periodicity": 0.8483,
+   "voiced": true,
+   "change_db": 6.7685
+  }
+ },
+ {
+  "id": "M1_10",
+  "run": "stage0_base",
+  "word": "samosas",
+  "family": "GOAT",
+  "phone": "oː",
+  "measurement": {
+   "minimum_periodicity": 0.5484,
+   "voiced": true,
+   "change_db": 6.3759
+  }
+ },
+ {
+  "id": "M1_10",
+  "run": "m1_final",
+  "word": "over",
+  "family": "GOAT",
+  "phone": "oː",
+  "measurement": {
+   "minimum_periodicity": 0.7789,
+   "voiced": true,
+   "change_db": 7.1528
+  }
+ },
+ {
+  "id": "M1_10",
+  "run": "m1_final",
+  "word": "samosas",
+  "family": "GOAT",
+  "phone": "uː",
+  "measurement": null
+ },
+ {
+  "id": "M1_10",
+  "run": "m1_random_control",
+  "word": "over",
+  "family": "GOAT",
+  "phone": "oː",
+  "measurement": {
+   "minimum_periodicity": 0.6178,
+   "voiced": true,
+   "change_db": 6.3197
+  }
+ },
+ {
+  "id": "M1_10",
+  "run": "m1_random_control",
+  "word": "samosas",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "measurement": {
+   "minimum_periodicity": 0.3822,
+   "voiced": true,
+   "change_db": 5.2982
+  }
+ },
+ {
+  "id": "R0_01",
+  "run": "stage0_base",
+  "word": "neighborhood",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.5968,
+   "voiced": true,
+   "change_db": 10.8211
+  }
+ },
+ {
+  "id": "R0_01",
+  "run": "stage0_base",
+  "word": "stays",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.5151,
+   "voiced": true,
+   "change_db": 4.032
+  }
+ },
+ {
+  "id": "R0_01",
+  "run": "stage0_base",
+  "word": "open",
+  "family": "GOAT",
+  "phone": "oː",
+  "measurement": {
+   "minimum_periodicity": 0.8057,
+   "voiced": true,
+   "change_db": 6.9144
+  }
+ },
+ {
+  "id": "R0_01",
+  "run": "stage0_base",
+  "word": "Thursday",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.2676,
+   "voiced": false,
+   "change_db": 5.723
+  }
+ },
+ {
+  "id": "R0_01",
+  "run": "m1_final",
+  "word": "neighborhood",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.8357,
+   "voiced": true,
+   "change_db": 8.8054
+  }
+ },
+ {
+  "id": "R0_01",
+  "run": "m1_final",
+  "word": "stays",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.627,
+   "voiced": true,
+   "change_db": 3.74
+  }
+ },
+ {
+  "id": "R0_01",
+  "run": "m1_final",
+  "word": "open",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "measurement": {
+   "minimum_periodicity": 0.6807,
+   "voiced": true,
+   "change_db": 6.6258
+  }
+ },
+ {
+  "id": "R0_01",
+  "run": "m1_final",
+  "word": "Thursday",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.4887,
+   "voiced": true,
+   "change_db": 5.1077
+  }
+ },
+ {
+  "id": "R0_01",
+  "run": "m1_random_control",
+  "word": "neighborhood",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.829,
+   "voiced": true,
+   "change_db": 8.782
+  }
+ },
+ {
+  "id": "R0_01",
+  "run": "m1_random_control",
+  "word": "stays",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.6192,
+   "voiced": true,
+   "change_db": 3.9099
+  }
+ },
+ {
+  "id": "R0_01",
+  "run": "m1_random_control",
+  "word": "open",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "measurement": {
+   "minimum_periodicity": 0.7314,
+   "voiced": true,
+   "change_db": 6.7573
+  }
+ },
+ {
+  "id": "R0_01",
+  "run": "m1_random_control",
+  "word": "Thursday",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.3709,
+   "voiced": true,
+   "change_db": 5.357
+  }
+ },
+ {
+  "id": "R0_02",
+  "run": "stage0_base",
+  "word": "gate",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.7722,
+   "voiced": true,
+   "change_db": 1.3816
+  }
+ },
+ {
+  "id": "R0_02",
+  "run": "m1_final",
+  "word": "gate",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.8341,
+   "voiced": true,
+   "change_db": 2.7593
+  }
+ },
+ {
+  "id": "R0_02",
+  "run": "m1_random_control",
+  "word": "gate",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.6281,
+   "voiced": true,
+   "change_db": 2.442
+  }
+ },
+ {
+  "id": "R0_03",
+  "run": "stage0_base",
+  "word": "maple",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.8975,
+   "voiced": true,
+   "change_db": 4.9712
+  }
+ },
+ {
+  "id": "R0_03",
+  "run": "m1_final",
+  "word": "maple",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.2985,
+   "voiced": false,
+   "change_db": 4.9142
+  }
+ },
+ {
+  "id": "R0_03",
+  "run": "m1_random_control",
+  "word": "maple",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.7977,
+   "voiced": true,
+   "change_db": 6.7426
+  }
+ },
+ {
+  "id": "R0_04",
+  "run": "stage0_base",
+  "word": "calibrated",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.4753,
+   "voiced": true,
+   "change_db": 5.6843
+  }
+ },
+ {
+  "id": "R0_04",
+  "run": "stage0_base",
+  "word": "baseline",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.7169,
+   "voiced": true,
+   "change_db": 3.8935
+  }
+ },
+ {
+  "id": "R0_04",
+  "run": "m1_final",
+  "word": "calibrated",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.9,
+   "voiced": true,
+   "change_db": 5.813
+  }
+ },
+ {
+  "id": "R0_04",
+  "run": "m1_final",
+  "word": "baseline",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.883,
+   "voiced": true,
+   "change_db": 3.3448
+  }
+ },
+ {
+  "id": "R0_04",
+  "run": "m1_random_control",
+  "word": "calibrated",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.4753,
+   "voiced": true,
+   "change_db": 5.6843
+  }
+ },
+ {
+  "id": "R0_04",
+  "run": "m1_random_control",
+  "word": "baseline",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.7169,
+   "voiced": true,
+   "change_db": 3.8935
+  }
+ },
+ {
+  "id": "R0_05",
+  "run": "stage0_base",
+  "word": "trail",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.5996,
+   "voiced": true,
+   "change_db": 6.5283
+  }
+ },
+ {
+  "id": "R0_05",
+  "run": "stage0_base",
+  "word": "lake",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.4128,
+   "voiced": true,
+   "change_db": 5.2971
+  }
+ },
+ {
+  "id": "R0_05",
+  "run": "m1_final",
+  "word": "trail",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.7268,
+   "voiced": true,
+   "change_db": 3.923
+  }
+ },
+ {
+  "id": "R0_05",
+  "run": "m1_final",
+  "word": "lake",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.4784,
+   "voiced": true,
+   "change_db": 7.5089
+  }
+ },
+ {
+  "id": "R0_05",
+  "run": "m1_random_control",
+  "word": "trail",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.6069,
+   "voiced": true,
+   "change_db": 6.5726
+  }
+ },
+ {
+  "id": "R0_05",
+  "run": "m1_random_control",
+  "word": "lake",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.4089,
+   "voiced": true,
+   "change_db": 5.256
+  }
+ },
+ {
+  "id": "R0_06",
+  "run": "stage0_base",
+  "word": "bakery",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.8178,
+   "voiced": true,
+   "change_db": 7.9473
+  }
+ },
+ {
+  "id": "R0_06",
+  "run": "stage0_base",
+  "word": "sourdough",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "measurement": {
+   "minimum_periodicity": 0.9463,
+   "voiced": true,
+   "change_db": 8.6532
+  }
+ },
+ {
+  "id": "R0_06",
+  "run": "stage0_base",
+  "word": "loaves",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "measurement": {
+   "minimum_periodicity": 0.6145,
+   "voiced": true,
+   "change_db": 3.1
+  }
+ },
+ {
+  "id": "R0_06",
+  "run": "m1_final",
+  "word": "bakery",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.7996,
+   "voiced": true,
+   "change_db": 5.2071
+  }
+ },
+ {
+  "id": "R0_06",
+  "run": "m1_final",
+  "word": "sourdough",
+  "family": "GOAT",
+  "phone": null,
+  "measurement": null
+ },
+ {
+  "id": "R0_06",
+  "run": "m1_final",
+  "word": "loaves",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "measurement": {
+   "minimum_periodicity": 0.8151,
+   "voiced": true,
+   "change_db": 3.6338
+  }
+ },
+ {
+  "id": "R0_06",
+  "run": "m1_random_control",
+  "word": "bakery",
+  "family": "FACE",
+  "phone": "eɪ",
+  "measurement": {
+   "minimum_periodicity": 0.7921,
+   "voiced": true,
+   "change_db": 4.3296
+  }
+ },
+ {
+  "id": "R0_06",
+  "run": "m1_random_control",
+  "word": "sourdough",
+  "family": "GOAT",
+  "phone": null,
+  "measurement": null
+ },
+ {
+  "id": "R0_06",
+  "run": "m1_random_control",
+  "word": "loaves",
+  "family": "GOAT",
+  "phone": "oː",
+  "measurement": {
+   "minimum_periodicity": 0.5944,
+   "voiced": true,
+   "change_db": 2.0575
+  }
+ }
+]

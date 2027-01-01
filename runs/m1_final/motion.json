@@ -1,0 +1,2351 @@
+[
+ {
+  "run": "stage0_base",
+  "id": "M1_01",
+  "word": "take",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "zteɪkj",
+  "start": 1.4125,
+  "stop": 1.4775,
+  "5000": {
+   "early": [
+    434,
+    2121
+   ],
+   "late": [
+    239,
+    2351
+   ],
+   "movement_bark": 2.0641
+  },
+  "5500": {
+   "early": [
+    437,
+    2131
+   ],
+   "late": [
+    235,
+    2354
+   ],
+   "movement_bark": 2.1239
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "M1_01",
+  "word": "open",
+  "family": "GOAT",
+  "phone": "oː",
+  "usable": true,
+  "context": "ndoːpə",
+  "start": 2.1925,
+  "stop": 2.2575,
+  "5000": {
+   "early": [
+    515,
+    1201
+   ],
+   "late": [
+    315,
+    927
+   ],
+   "movement_bark": 2.444
+  },
+  "5500": {
+   "early": [
+    623,
+    1202
+   ],
+   "late": [
+    342,
+    856
+   ],
+   "movement_bark": 3.215
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "M1_01",
+  "word": "take",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": false,
+  "context": "zteɪkj",
+  "start": 1.4725,
+  "stop": 1.5375,
+  "5000": null,
+  "5500": null
+ },
+ {
+  "run": "m1_final",
+  "id": "M1_01",
+  "word": "open",
+  "family": "GOAT",
+  "phone": "oː",
+  "usable": true,
+  "context": "ndoːpə",
+  "start": 2.2325,
+  "stop": 2.2975,
+  "5000": {
+   "early": [
+    433,
+    921
+   ],
+   "late": [
+    278,
+    759
+   ],
+   "movement_bark": 1.8692
+  },
+  "5500": {
+   "early": [
+    628,
+    2385
+   ],
+   "late": [
+    453,
+    2660
+   ],
+   "movement_bark": 1.6391
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "M1_01",
+  "word": "take",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "zteɪkj",
+  "start": 1.4325,
+  "stop": 1.4975,
+  "5000": {
+   "early": [
+    419,
+    2268
+   ],
+   "late": [
+    298,
+    2400
+   ],
+   "movement_bark": 1.242
+  },
+  "5500": {
+   "early": [
+    419,
+    2270
+   ],
+   "late": [
+    260,
+    2452
+   ],
+   "movement_bark": 1.6629
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "M1_01",
+  "word": "open",
+  "family": "GOAT",
+  "phone": "oː",
+  "usable": true,
+  "context": "ndoːpə",
+  "start": 2.2125,
+  "stop": 2.2645,
+  "5000": {
+   "early": [
+    480,
+    1063
+   ],
+   "late": [
+    453,
+    1672
+   ],
+   "movement_bark": 2.9246
+  },
+  "5500": {
+   "early": [
+    596,
+    1016
+   ],
+   "late": [
+    457,
+    2056
+   ],
+   "movement_bark": 4.7229
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "M1_02",
+  "word": "taking",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "aʊteɪkɪ",
+  "start": 0.4125,
+  "stop": 0.4825,
+  "5000": {
+   "early": [
+    464,
+    2109
+   ],
+   "late": [
+    268,
+    2345
+   ],
+   "movement_bark": 2.0342
+  },
+  "5500": {
+   "early": [
+    464,
+    2110
+   ],
+   "late": [
+    267,
+    2357
+   ],
+   "movement_bark": 2.055
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "M1_02",
+  "word": "metro",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "usable": true,
+  "context": "tɹoʊtuː",
+  "start": 1.0125,
+  "stop": 1.0825,
+  "5000": {
+   "early": [
+    544,
+    1317
+   ],
+   "late": [
+    216,
+    1492
+   ],
+   "movement_bark": 3.266
+  },
+  "5500": {
+   "early": [
+    663,
+    1493
+   ],
+   "late": [
+    806,
+    1933
+   ],
+   "movement_bark": 2.0077
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "M1_02",
+  "word": "taking",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "aɪteɪkɪ",
+  "start": 0.4125,
+  "stop": 0.4825,
+  "5000": {
+   "early": [
+    416,
+    2111
+   ],
+   "late": [
+    242,
+    2276
+   ],
+   "movement_bark": 1.8185
+  },
+  "5500": {
+   "early": [
+    418,
+    2144
+   ],
+   "late": [
+    238,
+    2297
+   ],
+   "movement_bark": 1.8672
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "M1_02",
+  "word": "metro",
+  "family": "GOAT",
+  "phone": "oː",
+  "usable": true,
+  "context": "tɹoːtə",
+  "start": 1.0125,
+  "stop": 1.0825,
+  "5000": {
+   "early": [
+    528,
+    1352
+   ],
+   "late": [
+    286,
+    1736
+   ],
+   "movement_bark": 2.81
+  },
+  "5500": {
+   "early": [
+    572,
+    1448
+   ],
+   "late": [
+    820,
+    1900
+   ],
+   "movement_bark": 2.586
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "M1_02",
+  "word": "taking",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "ɹteɪkɪ",
+  "start": 0.4125,
+  "stop": 0.4825,
+  "5000": {
+   "early": [
+    418,
+    2086
+   ],
+   "late": [
+    260,
+    2288
+   ],
+   "movement_bark": 1.6896
+  },
+  "5500": {
+   "early": [
+    425,
+    2118
+   ],
+   "late": [
+    255,
+    2330
+   ],
+   "movement_bark": 1.8069
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "M1_02",
+  "word": "metro",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "usable": true,
+  "context": "tɹoʊtuː",
+  "start": 1.0125,
+  "stop": 1.0825,
+  "5000": {
+   "early": [
+    533,
+    1346
+   ],
+   "late": [
+    302,
+    1604
+   ],
+   "movement_bark": 2.4408
+  },
+  "5500": {
+   "early": [
+    705,
+    1555
+   ],
+   "late": [
+    507,
+    1738
+   ],
+   "movement_bark": 1.7469
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "M1_03",
+  "word": "updated",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "pdeɪɾɪ",
+  "start": 1.1725,
+  "stop": 1.2115,
+  "5000": {
+   "early": [
+    392,
+    2024
+   ],
+   "late": [
+    360,
+    2182
+   ],
+   "movement_bark": 0.59
+  },
+  "5500": {
+   "early": [
+    397,
+    2097
+   ],
+   "late": [
+    348,
+    2262
+   ],
+   "movement_bark": 0.693
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "M1_03",
+  "word": "today",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "ədeɪ",
+  "start": 2.7525,
+  "stop": 2.8225,
+  "5000": {
+   "early": [
+    608,
+    1794
+   ],
+   "late": [
+    560,
+    1969
+   ],
+   "movement_bark": 0.7353
+  },
+  "5500": {
+   "early": [
+    627,
+    1874
+   ],
+   "late": [
+    569,
+    2035
+   ],
+   "movement_bark": 0.7226
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "M1_03",
+  "word": "updated",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "pdeɪɾɪ",
+  "start": 1.1525,
+  "stop": 1.1915,
+  "5000": {
+   "early": [
+    364,
+    2018
+   ],
+   "late": [
+    240,
+    2093
+   ],
+   "movement_bark": 1.2977
+  },
+  "5500": {
+   "early": [
+    367,
+    2051
+   ],
+   "late": [
+    230,
+    2218
+   ],
+   "movement_bark": 1.5066
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "M1_03",
+  "word": "today",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "ədeɪ",
+  "start": 2.7525,
+  "stop": 2.8225,
+  "5000": {
+   "early": [
+    545,
+    1881
+   ],
+   "late": [
+    520,
+    2058
+   ],
+   "movement_bark": 0.6387
+  },
+  "5500": {
+   "early": [
+    553,
+    1931
+   ],
+   "late": [
+    529,
+    2154
+   ],
+   "movement_bark": 0.7593
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "M1_03",
+  "word": "updated",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "pdeɪɾɪ",
+  "start": 1.1725,
+  "stop": 1.2115,
+  "5000": {
+   "early": [
+    394,
+    2048
+   ],
+   "late": [
+    217,
+    2019
+   ],
+   "movement_bark": 1.8174
+  },
+  "5500": {
+   "early": [
+    397,
+    2072
+   ],
+   "late": [
+    216,
+    2085
+   ],
+   "movement_bark": 1.8549
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "M1_03",
+  "word": "today",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "ədeɪ",
+  "start": 2.7925,
+  "stop": 2.8625,
+  "5000": {
+   "early": [
+    579,
+    1820
+   ],
+   "late": [
+    564,
+    1926
+   ],
+   "movement_bark": 0.3986
+  },
+  "5500": {
+   "early": [
+    605,
+    1915
+   ],
+   "late": [
+    569,
+    2036
+   ],
+   "movement_bark": 0.5036
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "M1_04",
+  "word": "train",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "tɹeɪnf",
+  "start": 0.7725,
+  "stop": 0.8425,
+  "5000": {
+   "early": [
+    534,
+    1714
+   ],
+   "late": [
+    277,
+    2227
+   ],
+   "movement_bark": 2.9883
+  },
+  "5500": {
+   "early": [
+    561,
+    1747
+   ],
+   "late": [
+    261,
+    2309
+   ],
+   "movement_bark": 3.3778
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "M1_04",
+  "word": "train",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": false,
+  "context": "tɹeɪnf",
+  "start": 0.7725,
+  "stop": 0.8425,
+  "5000": {
+   "early": [
+    525,
+    1796
+   ],
+   "late": [
+    244,
+    2287
+   ],
+   "movement_bark": 3.144
+  },
+  "5500": null
+ },
+ {
+  "run": "m1_random_control",
+  "id": "M1_04",
+  "word": "train",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": false,
+  "context": "tɹeɪnf",
+  "start": 0.7725,
+  "stop": 0.8425,
+  "5000": {
+   "early": [
+    521,
+    1795
+   ],
+   "late": [
+    246,
+    2272
+   ],
+   "movement_bark": 3.0756
+  },
+  "5500": null
+ },
+ {
+  "run": "stage0_base",
+  "id": "M1_06",
+  "word": "wait",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "zweɪtæ",
+  "start": 0.4725,
+  "stop": 0.5425,
+  "5000": {
+   "early": [
+    453,
+    1796
+   ],
+   "late": [
+    346,
+    2262
+   ],
+   "movement_bark": 1.8454
+  },
+  "5500": {
+   "early": [
+    460,
+    2238
+   ],
+   "late": [
+    349,
+    2339
+   ],
+   "movement_bark": 1.0845
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "M1_06",
+  "word": "gate",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "dɡeɪtn",
+  "start": 1.2525,
+  "stop": 1.3225,
+  "5000": {
+   "early": [
+    447,
+    2186
+   ],
+   "late": [
+    343,
+    2229
+   ],
+   "movement_bark": 0.9944
+  },
+  "5500": {
+   "early": [
+    460,
+    2255
+   ],
+   "late": [
+    342,
+    2333
+   ],
+   "movement_bark": 1.1359
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "M1_06",
+  "word": "wait",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "zweɪtæ",
+  "start": 0.4725,
+  "stop": 0.5375,
+  "5000": {
+   "early": [
+    436,
+    1648
+   ],
+   "late": [
+    294,
+    2377
+   ],
+   "movement_bark": 2.8111
+  },
+  "5500": {
+   "early": [
+    454,
+    2021
+   ],
+   "late": [
+    292,
+    2402
+   ],
+   "movement_bark": 1.9445
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "M1_06",
+  "word": "gate",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "dɡeɪtn",
+  "start": 1.1325,
+  "stop": 1.2025,
+  "5000": {
+   "early": [
+    391,
+    2212
+   ],
+   "late": [
+    312,
+    2349
+   ],
+   "movement_bark": 0.8743
+  },
+  "5500": {
+   "early": [
+    396,
+    2320
+   ],
+   "late": [
+    314,
+    2357
+   ],
+   "movement_bark": 0.8111
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "M1_06",
+  "word": "wait",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "zweɪtæ",
+  "start": 0.4725,
+  "stop": 0.5425,
+  "5000": {
+   "early": [
+    457,
+    1856
+   ],
+   "late": [
+    376,
+    2277
+   ],
+   "movement_bark": 1.5622
+  },
+  "5500": {
+   "early": [
+    496,
+    2278
+   ],
+   "late": [
+    382,
+    2355
+   ],
+   "movement_bark": 1.0647
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "M1_06",
+  "word": "gate",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "dɡeɪtn",
+  "start": 1.3525,
+  "stop": 1.4175,
+  "5000": {
+   "early": [
+    368,
+    2296
+   ],
+   "late": [
+    319,
+    2371
+   ],
+   "movement_bark": 0.5303
+  },
+  "5500": {
+   "early": [
+    367,
+    2358
+   ],
+   "late": [
+    322,
+    2419
+   ],
+   "movement_bark": 0.4765
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "M1_07",
+  "word": "fellowship",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "usable": false,
+  "context": "ɛloʊʃɪ",
+  "start": 2.8925,
+  "stop": 2.9575,
+  "5000": null,
+  "5500": null
+ },
+ {
+  "run": "m1_final",
+  "id": "M1_07",
+  "word": "fellowship",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "usable": false,
+  "context": "ɛloʊʃɪ",
+  "start": 2.8925,
+  "stop": 2.9625,
+  "5000": null,
+  "5500": null
+ },
+ {
+  "run": "m1_random_control",
+  "id": "M1_07",
+  "word": "fellowship",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "usable": false,
+  "context": "ɛloʊʃɪ",
+  "start": 2.7725,
+  "stop": 2.8425,
+  "5000": null,
+  "5500": null
+ },
+ {
+  "run": "stage0_base",
+  "id": "M1_09",
+  "word": "Saturday",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "ɚdeɪmoː",
+  "start": 0.6125,
+  "stop": 0.6775,
+  "5000": {
+   "early": [
+    349,
+    2037
+   ],
+   "late": [
+    215,
+    1465
+   ],
+   "movement_bark": 2.6051
+  },
+  "5500": {
+   "early": [
+    346,
+    2070
+   ],
+   "late": [
+    214,
+    1501
+   ],
+   "movement_bark": 2.5514
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "M1_09",
+  "word": "local",
+  "family": "GOAT",
+  "phone": "oː",
+  "usable": true,
+  "context": "əloːkʊ",
+  "start": 1.3125,
+  "stop": 1.3775,
+  "5000": {
+   "early": [
+    481,
+    951
+   ],
+   "late": [
+    427,
+    929
+   ],
+   "movement_bark": 0.506
+  },
+  "5500": {
+   "early": [
+    504,
+    975
+   ],
+   "late": [
+    437,
+    931
+   ],
+   "movement_bark": 0.6554
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "M1_09",
+  "word": "Saturday",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "ɚdeɪmoː",
+  "start": 0.6125,
+  "stop": 0.6825,
+  "5000": {
+   "early": [
+    402,
+    2118
+   ],
+   "late": [
+    270,
+    1557
+   ],
+   "movement_bark": 2.4411
+  },
+  "5500": {
+   "early": [
+    401,
+    2115
+   ],
+   "late": [
+    247,
+    1592
+   ],
+   "movement_bark": 2.4529
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "M1_09",
+  "word": "local",
+  "family": "GOAT",
+  "phone": "oː",
+  "usable": true,
+  "context": "əloːkʊ",
+  "start": 1.3525,
+  "stop": 1.4045,
+  "5000": {
+   "early": [
+    464,
+    989
+   ],
+   "late": [
+    396,
+    914
+   ],
+   "movement_bark": 0.7796
+  },
+  "5500": {
+   "early": [
+    508,
+    969
+   ],
+   "late": [
+    408,
+    919
+   ],
+   "movement_bark": 0.9516
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "M1_09",
+  "word": "Saturday",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "ɚdeɪmoː",
+  "start": 0.6125,
+  "stop": 0.6775,
+  "5000": {
+   "early": [
+    329,
+    2044
+   ],
+   "late": [
+    226,
+    1597
+   ],
+   "movement_bark": 1.9723
+  },
+  "5500": {
+   "early": [
+    329,
+    2097
+   ],
+   "late": [
+    226,
+    1770
+   ],
+   "movement_bark": 1.5682
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "M1_09",
+  "word": "local",
+  "family": "GOAT",
+  "phone": "oː",
+  "usable": true,
+  "context": "əloːkl",
+  "start": 1.3125,
+  "stop": 1.3775,
+  "5000": {
+   "early": [
+    493,
+    1025
+   ],
+   "late": [
+    425,
+    922
+   ],
+   "movement_bark": 0.8768
+  },
+  "5500": {
+   "early": [
+    517,
+    1049
+   ],
+   "late": [
+    434,
+    933
+   ],
+   "movement_bark": 1.0155
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "M1_10",
+  "word": "over",
+  "family": "GOAT",
+  "phone": "oː",
+  "usable": false,
+  "context": "ətoːvɚ",
+  "start": 1.4925,
+  "stop": 1.5445,
+  "5000": null,
+  "5500": null
+ },
+ {
+  "run": "stage0_base",
+  "id": "M1_10",
+  "word": "samosas",
+  "family": "GOAT",
+  "phone": "oː",
+  "usable": false,
+  "context": "əmoːsæ",
+  "start": 2.0525,
+  "stop": 2.1225,
+  "5000": {
+   "early": [
+    466,
+    1190
+   ],
+   "late": [
+    863,
+    2359
+   ],
+   "movement_bark": 5.4466
+  },
+  "5500": null
+ },
+ {
+  "run": "m1_final",
+  "id": "M1_10",
+  "word": "over",
+  "family": "GOAT",
+  "phone": "oː",
+  "usable": false,
+  "context": "ɪtoːvɹ",
+  "start": 1.4925,
+  "stop": 1.5445,
+  "5000": null,
+  "5500": null
+ },
+ {
+  "run": "m1_final",
+  "id": "M1_10",
+  "word": "samosas",
+  "family": "GOAT",
+  "phone": "uː",
+  "usable": false,
+  "context": "ɪmuːsə"
+ },
+ {
+  "run": "m1_random_control",
+  "id": "M1_10",
+  "word": "over",
+  "family": "GOAT",
+  "phone": "oː",
+  "usable": false,
+  "context": "ətoːvɚ",
+  "start": 1.4925,
+  "stop": 1.5445,
+  "5000": {
+   "early": [
+    490,
+    1071
+   ],
+   "late": [
+    238,
+    1759
+   ],
+   "movement_bark": 4.0414
+  },
+  "5500": null
+ },
+ {
+  "run": "m1_random_control",
+  "id": "M1_10",
+  "word": "samosas",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "usable": false,
+  "context": "ɪmoʊsɛ",
+  "start": 2.0525,
+  "stop": 2.1225,
+  "5000": null,
+  "5500": null
+ },
+ {
+  "run": "stage0_base",
+  "id": "R0_01",
+  "word": "neighborhood",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "əneɪbɚ",
+  "start": 0.2325,
+  "stop": 0.2845,
+  "5000": {
+   "early": [
+    480,
+    2151
+   ],
+   "late": [
+    343,
+    1467
+   ],
+   "movement_bark": 2.8548
+  },
+  "5500": {
+   "early": [
+    492,
+    2263
+   ],
+   "late": [
+    347,
+    1496
+   ],
+   "movement_bark": 3.0725
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "R0_01",
+  "word": "stays",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "steɪzoː",
+  "start": 1.0325,
+  "stop": 1.0975,
+  "5000": {
+   "early": [
+    438,
+    1934
+   ],
+   "late": [
+    244,
+    2137
+   ],
+   "movement_bark": 2.0414
+  },
+  "5500": {
+   "early": [
+    448,
+    2014
+   ],
+   "late": [
+    249,
+    2304
+   ],
+   "movement_bark": 2.1618
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "R0_01",
+  "word": "open",
+  "family": "GOAT",
+  "phone": "oː",
+  "usable": true,
+  "context": "eɪzoːpə",
+  "start": 1.1925,
+  "stop": 1.2625,
+  "5000": {
+   "early": [
+    516,
+    1306
+   ],
+   "late": [
+    357,
+    1105
+   ],
+   "movement_bark": 1.7984
+  },
+  "5500": {
+   "early": [
+    558,
+    1344
+   ],
+   "late": [
+    414,
+    1319
+   ],
+   "movement_bark": 1.2716
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "R0_01",
+  "word": "Thursday",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "zdeɪiːv",
+  "start": 2.5125,
+  "stop": 2.5825,
+  "5000": {
+   "early": [
+    405,
+    2035
+   ],
+   "late": [
+    286,
+    2406
+   ],
+   "movement_bark": 1.6233
+  },
+  "5500": {
+   "early": [
+    407,
+    2055
+   ],
+   "late": [
+    287,
+    2414
+   ],
+   "movement_bark": 1.5998
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "R0_01",
+  "word": "neighborhood",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "əneɪbɚ",
+  "start": 0.2325,
+  "stop": 0.2845,
+  "5000": {
+   "early": [
+    475,
+    2156
+   ],
+   "late": [
+    344,
+    1464
+   ],
+   "movement_bark": 2.8571
+  },
+  "5500": {
+   "early": [
+    480,
+    2166
+   ],
+   "late": [
+    332,
+    1489
+   ],
+   "movement_bark": 2.8606
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "R0_01",
+  "word": "stays",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": false,
+  "context": "steɪzoʊ",
+  "start": 1.0325,
+  "stop": 1.0975,
+  "5000": {
+   "early": [
+    426,
+    1962
+   ],
+   "late": [
+    234,
+    2095
+   ],
+   "movement_bark": 1.9768
+  },
+  "5500": null
+ },
+ {
+  "run": "m1_final",
+  "id": "R0_01",
+  "word": "open",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "usable": true,
+  "context": "eɪzoʊpə",
+  "start": 1.1925,
+  "stop": 1.2625,
+  "5000": {
+   "early": [
+    529,
+    1326
+   ],
+   "late": [
+    241,
+    1083
+   ],
+   "movement_bark": 3.0434
+  },
+  "5500": {
+   "early": [
+    725,
+    1438
+   ],
+   "late": [
+    669,
+    2165
+   ],
+   "movement_bark": 2.7572
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "R0_01",
+  "word": "Thursday",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "zdeɪiːv",
+  "start": 2.5525,
+  "stop": 2.6225,
+  "5000": {
+   "early": [
+    416,
+    2057
+   ],
+   "late": [
+    336,
+    2391
+   ],
+   "movement_bark": 1.2658
+  },
+  "5500": {
+   "early": [
+    417,
+    2068
+   ],
+   "late": [
+    336,
+    2396
+   ],
+   "movement_bark": 1.2543
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "R0_01",
+  "word": "neighborhood",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "əneɪbɚ",
+  "start": 0.2325,
+  "stop": 0.2845,
+  "5000": {
+   "early": [
+    475,
+    2144
+   ],
+   "late": [
+    348,
+    1469
+   ],
+   "movement_bark": 2.7862
+  },
+  "5500": {
+   "early": [
+    483,
+    2159
+   ],
+   "late": [
+    334,
+    1493
+   ],
+   "movement_bark": 2.8295
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "R0_01",
+  "word": "stays",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": false,
+  "context": "steɪzoʊ",
+  "start": 1.0325,
+  "stop": 1.0975,
+  "5000": {
+   "early": [
+    423,
+    1968
+   ],
+   "late": [
+    239,
+    2086
+   ],
+   "movement_bark": 1.8859
+  },
+  "5500": null
+ },
+ {
+  "run": "m1_random_control",
+  "id": "R0_01",
+  "word": "open",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "usable": true,
+  "context": "eɪzoʊpə",
+  "start": 1.1925,
+  "stop": 1.2625,
+  "5000": {
+   "early": [
+    531,
+    1331
+   ],
+   "late": [
+    252,
+    1084
+   ],
+   "movement_bark": 2.9594
+  },
+  "5500": {
+   "early": [
+    678,
+    1414
+   ],
+   "late": [
+    256,
+    1175
+   ],
+   "movement_bark": 3.9748
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "R0_01",
+  "word": "Thursday",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "zdeɪiːv",
+  "start": 2.5925,
+  "stop": 2.6625,
+  "5000": {
+   "early": [
+    398,
+    2083
+   ],
+   "late": [
+    290,
+    2306
+   ],
+   "movement_bark": 1.2672
+  },
+  "5500": {
+   "early": [
+    403,
+    2152
+   ],
+   "late": [
+    291,
+    2318
+   ],
+   "movement_bark": 1.2125
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "R0_02",
+  "word": "gate",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "ɚɡeɪtb",
+  "start": 1.4125,
+  "stop": 1.4825,
+  "5000": {
+   "early": [
+    374,
+    2087
+   ],
+   "late": [
+    344,
+    2190
+   ],
+   "movement_bark": 0.4356
+  },
+  "5500": {
+   "early": [
+    374,
+    2164
+   ],
+   "late": [
+    349,
+    2229
+   ],
+   "movement_bark": 0.3139
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "R0_02",
+  "word": "gate",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "ɚɡeɪtb",
+  "start": 1.4725,
+  "stop": 1.5375,
+  "5000": {
+   "early": [
+    375,
+    2115
+   ],
+   "late": [
+    313,
+    2264
+   ],
+   "movement_bark": 0.764
+  },
+  "5500": {
+   "early": [
+    362,
+    2218
+   ],
+   "late": [
+    315,
+    2306
+   ],
+   "movement_bark": 0.5347
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "R0_02",
+  "word": "gate",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "ɚɡeɪtb",
+  "start": 1.4325,
+  "stop": 1.5025,
+  "5000": {
+   "early": [
+    388,
+    2102
+   ],
+   "late": [
+    341,
+    2224
+   ],
+   "movement_bark": 0.5927
+  },
+  "5500": {
+   "early": [
+    381,
+    2181
+   ],
+   "late": [
+    347,
+    2292
+   ],
+   "movement_bark": 0.4682
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "R0_03",
+  "word": "maple",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": false,
+  "context": "dmeɪbəl",
+  "start": 1.4525,
+  "stop": 1.5175,
+  "5000": {
+   "early": [
+    342,
+    2270
+   ],
+   "late": [
+    217,
+    2221
+   ],
+   "movement_bark": 1.3187
+  },
+  "5500": null
+ },
+ {
+  "run": "m1_final",
+  "id": "R0_03",
+  "word": "maple",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "dmeɪpɚ",
+  "start": 1.4925,
+  "stop": 1.5625,
+  "5000": {
+   "early": [
+    526,
+    2211
+   ],
+   "late": [
+    244,
+    2222
+   ],
+   "movement_bark": 2.7047
+  },
+  "5500": {
+   "early": [
+    510,
+    2162
+   ],
+   "late": [
+    240,
+    2215
+   ],
+   "movement_bark": 2.616
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "R0_03",
+  "word": "maple",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "dmeɪpəl",
+  "start": 1.4325,
+  "stop": 1.5025,
+  "5000": {
+   "early": [
+    518,
+    2222
+   ],
+   "late": [
+    227,
+    1998
+   ],
+   "movement_bark": 2.9098
+  },
+  "5500": {
+   "early": [
+    490,
+    2184
+   ],
+   "late": [
+    228,
+    2124
+   ],
+   "movement_bark": 2.575
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "R0_04",
+  "word": "calibrated",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "bɹeɪɾɪ",
+  "start": 0.6325,
+  "stop": 0.6975,
+  "5000": {
+   "early": [
+    497,
+    1708
+   ],
+   "late": [
+    392,
+    1915
+   ],
+   "movement_bark": 1.2236
+  },
+  "5500": {
+   "early": [
+    510,
+    1762
+   ],
+   "late": [
+    402,
+    1962
+   ],
+   "movement_bark": 1.2102
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "R0_04",
+  "word": "baseline",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": false,
+  "context": "iːbeɪsl",
+  "start": 2.8725,
+  "stop": 2.9425,
+  "5000": null,
+  "5500": null
+ },
+ {
+  "run": "m1_final",
+  "id": "R0_04",
+  "word": "calibrated",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "bɹeɪɾɪ",
+  "start": 0.6325,
+  "stop": 0.6845,
+  "5000": {
+   "early": [
+    413,
+    1684
+   ],
+   "late": [
+    246,
+    1992
+   ],
+   "movement_bark": 2.0182
+  },
+  "5500": {
+   "early": [
+    418,
+    1841
+   ],
+   "late": [
+    246,
+    2018
+   ],
+   "movement_bark": 1.8294
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "R0_04",
+  "word": "baseline",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "iːbeɪst",
+  "start": 2.9125,
+  "stop": 2.9825,
+  "5000": {
+   "early": [
+    414,
+    2212
+   ],
+   "late": [
+    256,
+    2194
+   ],
+   "movement_bark": 1.5791
+  },
+  "5500": {
+   "early": [
+    411,
+    2199
+   ],
+   "late": [
+    255,
+    2209
+   ],
+   "movement_bark": 1.5612
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "R0_04",
+  "word": "calibrated",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "bɹeɪɾɪ",
+  "start": 0.6325,
+  "stop": 0.6975,
+  "5000": {
+   "early": [
+    497,
+    1708
+   ],
+   "late": [
+    392,
+    1915
+   ],
+   "movement_bark": 1.2236
+  },
+  "5500": {
+   "early": [
+    510,
+    1762
+   ],
+   "late": [
+    402,
+    1962
+   ],
+   "movement_bark": 1.2102
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "R0_04",
+  "word": "baseline",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": false,
+  "context": "iːbeɪsl",
+  "start": 2.8725,
+  "stop": 2.9425,
+  "5000": null,
+  "5500": null
+ },
+ {
+  "run": "stage0_base",
+  "id": "R0_05",
+  "word": "trail",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "tɹeɪlk",
+  "start": 1.0125,
+  "stop": 1.0775,
+  "5000": {
+   "early": [
+    536,
+    1527
+   ],
+   "late": [
+    657,
+    1125
+   ],
+   "movement_bark": 2.1917
+  },
+  "5500": {
+   "early": [
+    579,
+    1583
+   ],
+   "late": [
+    773,
+    1036
+   ],
+   "movement_bark": 3.0807
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "R0_05",
+  "word": "lake",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "nleɪk",
+  "start": 2.9525,
+  "stop": 3.0225,
+  "5000": {
+   "early": [
+    534,
+    1789
+   ],
+   "late": [
+    407,
+    2095
+   ],
+   "movement_bark": 1.5481
+  },
+  "5500": {
+   "early": [
+    547,
+    1885
+   ],
+   "late": [
+    370,
+    2178
+   ],
+   "movement_bark": 1.8633
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "R0_05",
+  "word": "trail",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "tɹeɪlk",
+  "start": 0.9925,
+  "stop": 1.0575,
+  "5000": {
+   "early": [
+    525,
+    1645
+   ],
+   "late": [
+    583,
+    1361
+   ],
+   "movement_bark": 1.3366
+  },
+  "5500": {
+   "early": [
+    541,
+    1718
+   ],
+   "late": [
+    611,
+    1386
+   ],
+   "movement_bark": 1.5287
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "R0_05",
+  "word": "lake",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "nleɪk",
+  "start": 2.8125,
+  "stop": 2.8825,
+  "5000": {
+   "early": [
+    522,
+    1751
+   ],
+   "late": [
+    357,
+    2301
+   ],
+   "movement_bark": 2.3693
+  },
+  "5500": {
+   "early": [
+    533,
+    1809
+   ],
+   "late": [
+    360,
+    2331
+   ],
+   "movement_bark": 2.3124
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "R0_05",
+  "word": "trail",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "tɹeɪlk",
+  "start": 1.0125,
+  "stop": 1.0775,
+  "5000": {
+   "early": [
+    535,
+    1530
+   ],
+   "late": [
+    655,
+    1116
+   ],
+   "movement_bark": 2.2451
+  },
+  "5500": {
+   "early": [
+    583,
+    1591
+   ],
+   "late": [
+    788,
+    995
+   ],
+   "movement_bark": 3.3592
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "R0_05",
+  "word": "lake",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "nleɪk",
+  "start": 2.9525,
+  "stop": 3.0225,
+  "5000": {
+   "early": [
+    533,
+    1789
+   ],
+   "late": [
+    407,
+    2089
+   ],
+   "movement_bark": 1.5289
+  },
+  "5500": {
+   "early": [
+    548,
+    1890
+   ],
+   "late": [
+    372,
+    2190
+   ],
+   "movement_bark": 1.8639
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "R0_06",
+  "word": "bakery",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "əbeɪkɚ",
+  "start": 0.2325,
+  "stop": 0.3025,
+  "5000": {
+   "early": [
+    461,
+    2076
+   ],
+   "late": [
+    273,
+    2410
+   ],
+   "movement_bark": 2.0807
+  },
+  "5500": {
+   "early": [
+    441,
+    2074
+   ],
+   "late": [
+    274,
+    2405
+   ],
+   "movement_bark": 1.9111
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "R0_06",
+  "word": "sourdough",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "usable": true,
+  "context": "ɚdoʊloʊ",
+  "start": 2.2125,
+  "stop": 2.2825,
+  "5000": {
+   "early": [
+    503,
+    1302
+   ],
+   "late": [
+    353,
+    902
+   ],
+   "movement_bark": 2.6426
+  },
+  "5500": {
+   "early": [
+    500,
+    1294
+   ],
+   "late": [
+    345,
+    864
+   ],
+   "movement_bark": 2.8477
+  }
+ },
+ {
+  "run": "stage0_base",
+  "id": "R0_06",
+  "word": "loaves",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "usable": true,
+  "context": "oʊloʊvz",
+  "start": 2.3925,
+  "stop": 2.4625,
+  "5000": {
+   "early": [
+    581,
+    1192
+   ],
+   "late": [
+    500,
+    1057
+   ],
+   "movement_bark": 1.01
+  },
+  "5500": {
+   "early": [
+    752,
+    987
+   ],
+   "late": [
+    633,
+    907
+   ],
+   "movement_bark": 1.019
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "R0_06",
+  "word": "bakery",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "əbeɪkɚ",
+  "start": 0.2325,
+  "stop": 0.2975,
+  "5000": {
+   "early": [
+    462,
+    2064
+   ],
+   "late": [
+    282,
+    2360
+   ],
+   "movement_bark": 1.9582
+  },
+  "5500": {
+   "early": [
+    449,
+    2023
+   ],
+   "late": [
+    282,
+    2410
+   ],
+   "movement_bark": 2.0012
+  }
+ },
+ {
+  "run": "m1_final",
+  "id": "R0_06",
+  "word": "sourdough",
+  "family": "GOAT",
+  "phone": null,
+  "usable": false
+ },
+ {
+  "run": "m1_final",
+  "id": "R0_06",
+  "word": "loaves",
+  "family": "GOAT",
+  "phone": "oʊ",
+  "usable": true,
+  "context": "dloʊvz",
+  "start": 2.3125,
+  "stop": 2.3825,
+  "5000": {
+   "early": [
+    535,
+    1217
+   ],
+   "late": [
+    436,
+    1013
+   ],
+   "movement_bark": 1.4302
+  },
+  "5500": {
+   "early": [
+    742,
+    1824
+   ],
+   "late": [
+    796,
+    2509
+   ],
+   "movement_bark": 2.1624
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "R0_06",
+  "word": "bakery",
+  "family": "FACE",
+  "phone": "eɪ",
+  "usable": true,
+  "context": "əbeɪkɚ",
+  "start": 0.2325,
+  "stop": 0.2975,
+  "5000": {
+   "early": [
+    459,
+    2069
+   ],
+   "late": [
+    279,
+    2322
+   ],
+   "movement_bark": 1.9088
+  },
+  "5500": {
+   "early": [
+    457,
+    2057
+   ],
+   "late": [
+    279,
+    2334
+   ],
+   "movement_bark": 1.9234
+  }
+ },
+ {
+  "run": "m1_random_control",
+  "id": "R0_06",
+  "word": "sourdough",
+  "family": "GOAT",
+  "phone": null,
+  "usable": false
+ },
+ {
+  "run": "m1_random_control",
+  "id": "R0_06",
+  "word": "loaves",
+  "family": "GOAT",
+  "phone": "oː",
+  "usable": true,
+  "context": "dloːvs",
+  "start": 2.3325,
+  "stop": 2.4025,
+  "5000": {
+   "early": [
+    550,
+    1119
+   ],
+   "late": [
+    505,
+    1103
+   ],
+   "movement_bark": 0.3924
+  },
+  "5500": {
+   "early": [
+    745,
+    905
+   ],
+   "late": [
+    546,
+    1115
+   ],
+   "movement_bark": 1.9871
+  }
+ }
+]

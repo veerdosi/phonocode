@@ -1,0 +1,8 @@
+{
+  "loaded_weights": "base",
+  "m1": {
+    "total": 81,
+    "voiced": 72
+  },
+  "target": "m1"
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhonoCode · M1 listening review</title>
+<style>
+:root{color-scheme:light;--ink:#142c2a;--paper:#f7f6f0;--accent:#006e56;--line:#ccdad3}
+*{box-sizing:border-box}
+body{max-width:1160px;margin:auto;padding:42px 4vw 80px;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+header{border-bottom:2px solid var(--ink);padding-bottom:16px}
+small,header span,.id{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+h1{font:normal clamp(36px,5vw,55px)/1.1 Georgia,serif;margin:36px 0 12px;letter-spacing:-.04em}
+h2{font-size:20px;line-height:1.4;font-weight:550;max-width:50em;margin:7px 0}
+.id{color:var(--accent)}
+p{max-width:72ch;margin:0 0 18px}
+button,a{font:inherit;color:var(--accent);cursor:pointer}
+button{background:transparent;border:1px solid var(--accent);border-radius:7px;padding:8px 14px}
+button:hover,button[aria-pressed=true]{color:white;background:var(--accent)}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #ef9861;outline-offset:3px}
+nav{margin:22px 0}
+section{border-top:1px solid #a3b8b0;padding:24px 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.arm{border-top:3px solid var(--line);padding:12px 0}
+.arm.playing{border-color:var(--accent)}
+audio{width:100%;display:block;margin-top:8px}
+textarea{background:#fffdf8;width:100%;border:1px solid var(--line);margin-top:10px;padding:9px;font:inherit;color:inherit;border-radius:6px;resize:vertical}
+footer{margin-top:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr;gap:6px}.arm{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:center}audio{margin:0}button{padding:6px 10px}}
+</style>
+<header><span>PhonoCode / 01</span><small>Listening review · 24 kHz mono</small></header>
+<h1>Indian English accent</h1>
+<p>Compare pronunciation, timing and voice identity. Each row contains the same sentence in three conditions. Starting one clip pauses the others.</p>
+<nav><button id="blind" aria-pressed="false">Reveal names</button>
+<button id="save">Save notes</button><a href="SUMMARY.md">Read the results</a><a href="DETAILS.md">Word and pitch checks</a></nav>
+<p id="status" aria-live="polite">A, B and C are shuffled separately for each sentence. Save notes before reloading or closing the page. The saved file includes the answer key.</p>
+<main></main>
+<footer><small>Six prompts · Eighteen original recordings</small><a href="#">Back to top</a></footer>
+<script>
+const prompts = [
+ ["M1_01","Good morning everyone, please take your seats and open the project report.","Listen for vowel movement in “take” and “open” and the pause after the greeting."],
+ ["M1_04","The monsoon train from Pune arrived forty minutes behind schedule.","Compare “train”, “Pune”, the end of “arrived” and the stop in “forty”."],
+ ["M1_08","Could you pass the water bottle and switch on the ceiling fan, please?","Compare the two t sounds, vowel length in “water” and the rise into “please”."],
+ ["R0_01","The neighborhood library stays open until nine every Thursday evening.","Check “stays open” and the rhythm of the closing phrase."],
+ ["R0_03","A brisk autumn wind scattered maple leaves across the wooden porch.","Check the consonants in “brisk”, “autumn”, “scattered” and “leaves”."],
+ ["R0_06","The bakery downtown starts pulling fresh sourdough loaves from the oven at dawn.","Listen for fricatives, the vowels in “sourdough loaves” and any drift in voice."]
+];
+const variants=[["base","Stage 0"],["m1_final","M1 final"],["m1_random_control","Random control"]];
+const main=document.querySelector("main"),toggle=document.querySelector("#blind"),notice=document.querySelector("#status");
+let blind=true;
+const rows=prompts.map(([id,line,cue])=>{
+ const section=document.createElement("section");
+ section.innerHTML='<div class="id"></div><h2></h2><p></p><div class="grid"></div><textarea rows="2" placeholder="Listening notes"></textarea>';
+ section.querySelector(".id").textContent=id;
+ section.querySelector("h2").textContent=line;
+ section.querySelector("p").textContent=cue;
+ section.querySelector("textarea").setAttribute("aria-label",id+" notes");
+ main.append(section);
+ const order=variants.slice();
+ for(let i=order.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [order[i],order[j]]=[order[j],order[i]];
+ }
+ return {id,section,order,players:[]};
+});
+function labelPlayers(){
+ for(const {id,players} of rows){
+  players.forEach(({label,player,name},i)=>{
+   label.textContent="ABC"[i]+(blind?"":" · "+name);
+   player.setAttribute("aria-label",id+" "+label.textContent);
+  });
+ }
+}
+function draw(){
+ for(const {section,order,id,players} of rows){
+  const grid=section.querySelector(".grid");
+  order.forEach(([dir,name])=>{
+   const cell=document.createElement("div"),label=document.createElement("strong"),player=document.createElement("audio");
+   cell.className="arm";
+   player.controls=true;
+   player.preload="metadata";
+   player.src=dir+"/"+id+".wav";
+   players.push({label,player,name});
+   player.addEventListener("play",()=>{
+    document.querySelectorAll("audio").forEach(other=>{if(other!==player)other.pause()});
+    cell.classList.add("playing");
+   });
+   player.addEventListener("pause",()=>cell.classList.remove("playing"));
+   cell.append(label,player);grid.append(cell);
+  });
+ }
+ labelPlayers();
+}
+toggle.onclick=()=>{
+ blind=!blind;
+ toggle.setAttribute("aria-pressed",String(!blind));
+ toggle.textContent=blind?"Reveal names":"Hide names";
+ notice.textContent=blind?"Names hidden. The order is unchanged.":"The letters, your notes and playback positions are unchanged.";
+ labelPlayers();
+};
+document.querySelector("#save").onclick=()=>{
+ const lines=rows.map(({id,section,order})=>[id,order.map((v,i)=>"ABC"[i]+" = "+v[1]).join(" / "),section.querySelector("textarea").value].join("\n"));
+ const a=document.createElement("a");a.download="phonocode-m1-notes.txt";
+ a.href=URL.createObjectURL(new Blob([lines.join("\n\n")],{type:"text/plain"}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ notice.textContent="The downloaded notes include the answer key for each sentence.";
+};
+draw();
+</script>
+</html>

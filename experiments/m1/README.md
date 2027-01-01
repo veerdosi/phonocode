@@ -44,3 +44,48 @@ The activation caches live in project scratch. No calibration speech, learned ad
 - `acoustic_keys.py` measures the nonlinearity of each native S3Gen speech-encoder FFN. `release.py` uses the same read-only inputs to compare release frames. `acoustic_export.py` exports just the chosen contrast vectors. `register.py` checks the signs of T3 reference projection contributions across two isolated pairs, then across both ordinary projection calls with `shared` enabled.
 - `countertrace.py` reuses the original short contrasts with a verified checkpoint. This separates the T3 code decision from the resulting IPA and release lag. `stress.py` tests consistency of the existing text-table stress directions. `ternary.py` checks the eight base-three digits of each acoustic ID against both the frozen dictionaries and the short-list LPC landmarks.
 - The word-level analyses use the original 24 kHz outputs. To compare an additional checkpoint on the same valid word tracks, include its run in the `runs` field of the `word_motion` probe. To restrict a probe to a short screen, pass its exact prompt IDs. The worker always includes Stage 0 as the first arm.
+
+## Reproducing the review
+
+The standalone transform needs only Python, PyTorch, safetensors and the five frozen English files. The command below shows the operation that `build.py` runs **inside the allocated worker**. Use the RPC commands from the local checkout. Never run the Python example on a login node.
+
+```sh
+python edits/m1_accent/apply_m1.py \
+  --base-dir /home/users/ntu/veer001/phonocode_frozen/chatterbox_base \
+  --output-dir /scratch/users/ntu/veer001/phonocode/checkpoints/m1_final
+```
+
+On a fresh project scratch checkout with the same Stage 0 files and a single idle Option B worker, use the following sequence. These names are part of the report schema. Builds deliberately refuse an existing output. Preserve the reviewed checkpoints and use a separate clean experiment area for a new build.
+
+```sh
+(
+set -e
+# This small build reproduces the original screen for the tensor comparison.
+bash scripts/remote_run.sh --task probe --exp-id m1_lag_stop \
+  --payload '{"target":"m1","operation":"build","config":{"strength":0,"tap_axis":10,"short_lag":true}}'
+bash scripts/remote_run.sh --task probe --exp-id m1_final \
+  --payload '{"target":"m1","operation":"build"}'
+bash scripts/remote_run.sh --task probe --no-sync --exp-id m1_random_control \
+  --payload '{"target":"m1","operation":"build","control_for":"m1_final"}'
+bash scripts/remote_run.sh --task probe --no-sync --exp-id m1_final \
+  --payload '{"target":"m1","operation":"replicate","trial":"m1_lag_stop"}'
+for arm in m1_final m1_random_control; do
+  bash scripts/remote_run.sh --task probe --no-sync --timeout 5400 --exp-id "$arm" \
+    --payload '{"target":"m1","operation":"diagnose"}'
+done
+bash scripts/remote_run.sh --task probe --no-sync --exp-id m1_final \
+  --payload '{"target":"m1","operation":"comparison"}'
+for op in word_motion burst prosody envelope; do
+  bash scripts/remote_run.sh --task probe --no-sync --exp-id m1_final \
+    --payload "{\"target\":\"m1\",\"operation\":\"$op\",\"runs\":[\"m1_final\",\"m1_random_control\"]}"
+done
+bash scripts/remote_run.sh --task probe --no-sync --exp-id m1_transfer \
+  --payload '{"target":"m1","operation":"transfer"}'
+)
+```
+
+- `diagnose` without `ids` calls the warm backend's original `eval_dev` with the full, unmodified dev JSONL. The matched control comes from `baselines/random_edit_control.py` using the layer entries with positive changed counts, seed 1337. Verification checks the actual floating-point count and norm in every layer. Both arms reference the same Stage 0 WAVs.
+- The project verifier checks the checkpoint. `build.py` separately parses and hashes the script, checks the immutable file hashes against the frozen base, and saves those checks in `audit.json`. The `replicate` operation additionally requires the screened checkpoint named by `trial` in [replication.json](../../runs/m1_final/replication.json). It compares every reconstructed tensor to that checkpoint and the final build. The screened checkpoint is unnecessary for normal builds, synthesis and evaluation.
+- `height.py` examines the T3 readout over codes differing in a single base-three digit. `specificity.py` measures detector responses to previously unused short contrasts. `focus.py` checks individual tap feature responses around a following /p/ and inspects the IPA tokenizer’s support for target phones. `prosody.py` and `envelope.py` operate solely on existing WAV files. Pitch range and spectral movement supplement the locked metrics.
+- For the local comparison, keep the original Stage 0 WAVs under `runs/stage0_base/wavs/`. Retrieve the original rows with `mkdir -p runs/m1_reference && rsync -az -e 'ssh -o BatchMode=yes' aspire2a:/scratch/users/ntu/veer001/phonocode/runs/stage0_base/per_utterance.jsonl runs/m1_reference/`. Then run `python3 experiments/m1/landmarks.py` and `python3 experiments/m1/review.py`. The latter checks the script and checkpoint metadata, all 48 texts and decoding settings, and PCM files before writing the tables. The listening observations come from `listening.md`. The WAV folders stay local. In `m1_review`, use `shasum -a 256 -c SHA256SUMS` to check the clips.
+- After completing the runs, shut the worker down with `bash scripts/remote_run.sh --task shutdown --no-sync --exp-id m1_shutdown` and check `ssh -o BatchMode=yes aspire2a 'qstat -u veer001'`.

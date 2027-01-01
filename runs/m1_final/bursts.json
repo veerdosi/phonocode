@@ -1,0 +1,784 @@
+{
+ "stage0_base": {
+  "M1_02": [
+   {
+    "word": "right",
+    "phone": "ɾ",
+    "release": true,
+    "context": "ɹaɪɾæf",
+    "peak": 112,
+    "peak_code": null,
+    "burst_ms": 2272,
+    "burst_code": null,
+    "centroid_hz": 2065,
+    "flux_db": 19.2,
+    "dip_db": 14.7,
+    "lag_ms": 8,
+    "f3_f2_hz": 893
+   }
+  ],
+  "M1_03": [
+   {
+    "word": "updated",
+    "phone": "ɾ",
+    "release": false,
+    "context": "deɪɾɪd",
+    "peak": 61,
+    "peak_code": null,
+    "burst_ms": 1226,
+    "burst_code": null,
+    "centroid_hz": 3609,
+    "flux_db": 24.2,
+    "dip_db": 7.7,
+    "lag_ms": 14,
+    "f3_f2_hz": 756
+   }
+  ],
+  "M1_04": [
+   {
+    "word": "forty",
+    "phone": "ɾ",
+    "release": false,
+    "context": "foːɾim",
+    "peak": 105,
+    "peak_code": null,
+    "burst_ms": 2126,
+    "burst_code": null,
+    "centroid_hz": 2509,
+    "flux_db": 15.4,
+    "dip_db": 8.3,
+    "lag_ms": 8,
+    "f3_f2_hz": 693
+   }
+  ],
+  "M1_07": [
+   {
+    "word": "robotics",
+    "phone": "ɾ",
+    "release": true,
+    "context": "bɑːɾɪk",
+    "peak": 126,
+    "peak_code": null,
+    "burst_ms": 2552,
+    "burst_code": null,
+    "centroid_hz": 2073,
+    "flux_db": 29.2,
+    "dip_db": 11.9,
+    "lag_ms": 8,
+    "f3_f2_hz": 432
+   }
+  ],
+  "M1_08": [
+   {
+    "word": "water",
+    "phone": "ɾ",
+    "release": true,
+    "context": "wɑːɾɚb",
+    "peak": 39,
+    "peak_code": null,
+    "burst_ms": 818,
+    "burst_code": null,
+    "centroid_hz": 1584,
+    "flux_db": 17.3,
+    "dip_db": 15.8,
+    "lag_ms": 8
+   },
+   {
+    "word": "bottle",
+    "phone": "ɾ",
+    "release": false,
+    "context": "bɑːɾʊl",
+    "peak": 52,
+    "peak_code": null,
+    "burst_ms": 1032,
+    "burst_code": null,
+    "centroid_hz": 2357,
+    "flux_db": -3.8,
+    "dip_db": 1.3,
+    "lag_ms": 8,
+    "f3_f2_hz": 765
+   }
+  ],
+  "M1_09": [
+   {
+    "word": "Saturday",
+    "phone": "ɾ",
+    "release": true,
+    "context": "sæɾɚd",
+    "peak": 25,
+    "peak_code": null,
+    "burst_ms": 534,
+    "burst_code": null,
+    "centroid_hz": 1677,
+    "flux_db": 18.5,
+    "dip_db": 12.6,
+    "lag_ms": 8,
+    "f3_f2_hz": 616
+   },
+   {
+    "word": "crowded",
+    "phone": "ɾ",
+    "release": false,
+    "context": "ɹaʊɾəd",
+    "peak": 107,
+    "peak_code": null,
+    "burst_ms": 2168,
+    "burst_code": null,
+    "centroid_hz": 1824,
+    "flux_db": 14.8,
+    "dip_db": 7.7,
+    "lag_ms": 8,
+    "f3_f2_hz": 531
+   }
+  ],
+  "M1_10": [
+   {
+    "word": "let",
+    "phone": "ɾ",
+    "release": false,
+    "context": "lɛɾʌs",
+    "peak": 10,
+    "peak_code": null,
+    "burst_ms": 192,
+    "burst_code": null,
+    "centroid_hz": 2091,
+    "flux_db": 0.3,
+    "dip_db": -0.1,
+    "lag_ms": 10,
+    "f3_f2_hz": 1041
+   },
+   {
+    "word": "quarterly",
+    "phone": "ɾ",
+    "release": false,
+    "context": "woːɾɚl",
+    "peak": 47,
+    "peak_code": null,
+    "burst_ms": 930,
+    "burst_code": null,
+    "centroid_hz": 1556,
+    "flux_db": 9.2,
+    "dip_db": 0.3,
+    "lag_ms": 10,
+    "f3_f2_hz": 1107
+   }
+  ],
+  "R0_02": [
+   {
+    "word": "heading",
+    "phone": "ɾ",
+    "release": false,
+    "context": "hɛɾɪŋ",
+    "peak": 102,
+    "peak_code": null,
+    "burst_ms": 2056,
+    "burst_code": null,
+    "centroid_hz": 2809,
+    "flux_db": 8.9,
+    "dip_db": 6.7,
+    "lag_ms": 8,
+    "f3_f2_hz": 385
+   },
+   {
+    "word": "security",
+    "phone": "ɾ",
+    "release": true,
+    "context": "ɹɪɾi",
+    "peak": 157,
+    "peak_code": null,
+    "burst_ms": 3150,
+    "burst_code": null,
+    "centroid_hz": 3136,
+    "flux_db": 29.2,
+    "dip_db": 12.1,
+    "lag_ms": 14,
+    "f3_f2_hz": 398
+   }
+  ],
+  "R0_03": [
+   {
+    "word": "autumn",
+    "phone": "ɾ",
+    "release": false,
+    "context": "kɑːɾəm",
+    "peak": 31,
+    "peak_code": null,
+    "burst_ms": 636,
+    "burst_code": null,
+    "centroid_hz": 1799,
+    "flux_db": 7.6,
+    "dip_db": 6.7,
+    "lag_ms": 8,
+    "f3_f2_hz": 805
+   },
+   {
+    "word": "scattered",
+    "phone": "ɾ",
+    "release": false,
+    "context": "kæɾɚd",
+    "peak": 62,
+    "peak_code": null,
+    "burst_ms": 1282,
+    "burst_code": null,
+    "centroid_hz": 1593,
+    "flux_db": 10.4,
+    "dip_db": 9.0,
+    "lag_ms": 8
+   }
+  ],
+  "R0_04": [
+   {
+    "word": "calibrated",
+    "phone": "ɾ",
+    "release": true,
+    "context": "ɹeɪɾɪd",
+    "peak": 36,
+    "peak_code": null,
+    "burst_ms": 752,
+    "burst_code": null,
+    "centroid_hz": 2259,
+    "flux_db": 22.2,
+    "dip_db": 14.1,
+    "lag_ms": 8,
+    "f3_f2_hz": 623
+   },
+   {
+    "word": "recorded",
+    "phone": "ɾ",
+    "release": false,
+    "context": "koːɾɪd",
+    "peak": 118,
+    "peak_code": null,
+    "burst_ms": 2382,
+    "burst_code": null,
+    "centroid_hz": 2196,
+    "flux_db": 23.6,
+    "dip_db": 8.2,
+    "lag_ms": 8,
+    "f3_f2_hz": 819
+   }
+  ]
+ },
+ "m1_final": {
+  "M1_02": [
+   {
+    "word": "right",
+    "phone": "t",
+    "release": true,
+    "context": "ɹaɪtæf",
+    "peak": 105,
+    "peak_code": null,
+    "burst_ms": 2122,
+    "burst_code": null,
+    "centroid_hz": 4717,
+    "flux_db": 33.6,
+    "dip_db": 19.0,
+    "lag_ms": 16,
+    "f3_f2_hz": 876
+   }
+  ],
+  "M1_03": [
+   {
+    "word": "updated",
+    "phone": "ɾ",
+    "release": true,
+    "context": "deɪɾɪd",
+    "peak": 60,
+    "peak_code": null,
+    "burst_ms": 1210,
+    "burst_code": null,
+    "centroid_hz": 4481,
+    "flux_db": 27.7,
+    "dip_db": 16.1,
+    "lag_ms": 12,
+    "f3_f2_hz": 820
+   }
+  ],
+  "M1_04": [
+   {
+    "word": "forty",
+    "phone": "t",
+    "release": true,
+    "context": "foːtiːm",
+    "peak": 98,
+    "peak_code": null,
+    "burst_ms": 1980,
+    "burst_code": null,
+    "centroid_hz": 4781,
+    "flux_db": 33.2,
+    "dip_db": 23.7,
+    "lag_ms": 40,
+    "f3_f2_hz": 450
+   }
+  ],
+  "M1_07": [
+   {
+    "word": "robotics",
+    "phone": "t",
+    "release": true,
+    "context": "bɑːtɪk",
+    "peak": 126,
+    "peak_code": null,
+    "burst_ms": 2530,
+    "burst_code": null,
+    "centroid_hz": 4843,
+    "flux_db": 32.9,
+    "dip_db": 15.7,
+    "lag_ms": 26,
+    "f3_f2_hz": 545
+   }
+  ],
+  "M1_08": [
+   {
+    "word": "water",
+    "phone": "t",
+    "release": true,
+    "context": "wɔtɚb",
+    "peak": 36,
+    "peak_code": null,
+    "burst_ms": 738,
+    "burst_code": null,
+    "centroid_hz": 4204,
+    "flux_db": 32.6,
+    "dip_db": 15.7,
+    "lag_ms": 28,
+    "f3_f2_hz": 1245
+   },
+   {
+    "word": "bottle",
+    "phone": "t",
+    "release": true,
+    "context": "bɔtəl",
+    "peak": 48,
+    "peak_code": null,
+    "burst_ms": 968,
+    "burst_code": null,
+    "centroid_hz": 4217,
+    "flux_db": 39.7,
+    "dip_db": 27.8,
+    "lag_ms": 32,
+    "f3_f2_hz": 1669
+   }
+  ],
+  "M1_09": [
+   {
+    "word": "Saturday",
+    "phone": "t",
+    "release": true,
+    "context": "sætɚd",
+    "peak": 24,
+    "peak_code": null,
+    "burst_ms": 492,
+    "burst_code": null,
+    "centroid_hz": 4940,
+    "flux_db": 32.4,
+    "dip_db": 22.8,
+    "lag_ms": 28,
+    "f3_f2_hz": 936
+   },
+   {
+    "word": "crowded",
+    "phone": "d",
+    "release": true,
+    "context": "ɹaʊdɪd",
+    "peak": 114,
+    "peak_code": null,
+    "burst_ms": 2292,
+    "burst_code": null,
+    "centroid_hz": 2838,
+    "flux_db": 33.7,
+    "dip_db": 15.8,
+    "lag_ms": 16,
+    "f3_f2_hz": 720
+   }
+  ],
+  "M1_10": [
+   {
+    "word": "let",
+    "phone": "t",
+    "release": true,
+    "context": "lɛtʌs",
+    "peak": 10,
+    "peak_code": null,
+    "burst_ms": 206,
+    "burst_code": null,
+    "centroid_hz": 4441,
+    "flux_db": 32.0,
+    "dip_db": 10.8,
+    "lag_ms": 14,
+    "f3_f2_hz": 1065
+   },
+   {
+    "word": "quarterly",
+    "phone": "ɾ",
+    "release": true,
+    "context": "woːɾtɚ",
+    "peak": 46,
+    "peak_code": null,
+    "burst_ms": 938,
+    "burst_code": null,
+    "centroid_hz": 4312,
+    "flux_db": 32.7,
+    "dip_db": 22.4,
+    "lag_ms": 40,
+    "f3_f2_hz": 1148
+   }
+  ],
+  "R0_02": [
+   {
+    "word": "heading",
+    "phone": "ɾ",
+    "release": false,
+    "context": "hɛɾɪŋ",
+    "peak": 100,
+    "peak_code": null,
+    "burst_ms": 2040,
+    "burst_code": null,
+    "centroid_hz": 2433,
+    "flux_db": 8.6,
+    "dip_db": 12.1,
+    "lag_ms": 8,
+    "f3_f2_hz": 308
+   },
+   {
+    "word": "security",
+    "phone": "t",
+    "release": true,
+    "context": "ɹɪti",
+    "peak": 150,
+    "peak_code": null,
+    "burst_ms": 3016,
+    "burst_code": null,
+    "centroid_hz": 4289,
+    "flux_db": 35.4,
+    "dip_db": 20.2,
+    "lag_ms": 44,
+    "f3_f2_hz": 594
+   }
+  ],
+  "R0_03": [
+   {
+    "word": "autumn",
+    "phone": "t",
+    "release": true,
+    "context": "kɑːtəm",
+    "peak": 30,
+    "peak_code": null,
+    "burst_ms": 612,
+    "burst_code": null,
+    "centroid_hz": 4589,
+    "flux_db": 30.1,
+    "dip_db": 20.6,
+    "lag_ms": 28,
+    "f3_f2_hz": 1293
+   },
+   {
+    "word": "scattered",
+    "phone": "ɾ",
+    "release": true,
+    "context": "kæɾɚd",
+    "peak": 64,
+    "peak_code": null,
+    "burst_ms": 1288,
+    "burst_code": null,
+    "centroid_hz": 4489,
+    "flux_db": 25.9,
+    "dip_db": 14.0,
+    "lag_ms": 32,
+    "f3_f2_hz": 855
+   }
+  ],
+  "R0_04": [
+   {
+    "word": "calibrated",
+    "phone": "ɾ",
+    "release": false,
+    "context": "ɹeɪɾɪd",
+    "peak": 35,
+    "peak_code": null,
+    "burst_ms": 732,
+    "burst_code": null,
+    "centroid_hz": 2622,
+    "flux_db": 19.3,
+    "dip_db": 9.9,
+    "lag_ms": 8,
+    "f3_f2_hz": 781
+   },
+   {
+    "word": "recorded",
+    "phone": "d",
+    "release": false,
+    "context": "koːdɪd",
+    "peak": 116,
+    "peak_code": null,
+    "burst_ms": 2330,
+    "burst_code": null,
+    "centroid_hz": 2841,
+    "flux_db": 28.3,
+    "dip_db": 9.1,
+    "lag_ms": 8,
+    "f3_f2_hz": 870
+   }
+  ]
+ },
+ "m1_random_control": {
+  "M1_02": [
+   {
+    "word": "right",
+    "phone": "t",
+    "release": true,
+    "context": "ɹaɪtæf",
+    "peak": 115,
+    "peak_code": null,
+    "burst_ms": 2316,
+    "burst_code": null,
+    "centroid_hz": 2698,
+    "flux_db": 14.1,
+    "dip_db": 13.6,
+    "lag_ms": 64,
+    "f3_f2_hz": 975
+   }
+  ],
+  "M1_03": [
+   {
+    "word": "updated",
+    "phone": "ɾ",
+    "release": false,
+    "context": "deɪɾɪd",
+    "peak": 61,
+    "peak_code": null,
+    "burst_ms": 1224,
+    "burst_code": null,
+    "centroid_hz": 3487,
+    "flux_db": 15.9,
+    "dip_db": 7.5,
+    "lag_ms": 10,
+    "f3_f2_hz": 837
+   }
+  ],
+  "M1_04": [
+   {
+    "word": "forty",
+    "phone": "ɾ",
+    "release": false,
+    "context": "foːɾim",
+    "peak": 98,
+    "peak_code": null,
+    "burst_ms": 1984,
+    "burst_code": null,
+    "centroid_hz": 2215,
+    "flux_db": 19.6,
+    "dip_db": 6.5,
+    "lag_ms": 8,
+    "f3_f2_hz": 604
+   }
+  ],
+  "M1_07": [
+   {
+    "word": "robotics",
+    "phone": "ɾ",
+    "release": true,
+    "context": "bɑːɾɪk",
+    "peak": 120,
+    "peak_code": null,
+    "burst_ms": 2434,
+    "burst_code": null,
+    "centroid_hz": 1999,
+    "flux_db": 25.1,
+    "dip_db": 11.9,
+    "lag_ms": 8,
+    "f3_f2_hz": 486
+   }
+  ],
+  "M1_08": [
+   {
+    "word": "water",
+    "phone": "ɾ",
+    "release": true,
+    "context": "wɑːɾɚb",
+    "peak": 39,
+    "peak_code": null,
+    "burst_ms": 792,
+    "burst_code": null,
+    "centroid_hz": 2210,
+    "flux_db": 22.1,
+    "dip_db": 13.6,
+    "lag_ms": 10,
+    "f3_f2_hz": 709
+   },
+   {
+    "word": "bottle",
+    "phone": "ɾ",
+    "release": false,
+    "context": "bɑːɾʊə",
+    "peak": 53,
+    "peak_code": null,
+    "burst_ms": 1058,
+    "burst_code": null,
+    "centroid_hz": 2618,
+    "flux_db": 3.6,
+    "dip_db": 7.0,
+    "lag_ms": 14,
+    "f3_f2_hz": 1483
+   }
+  ],
+  "M1_09": [
+   {
+    "word": "Saturday",
+    "phone": "ɾ",
+    "release": false,
+    "context": "sæɾɚd",
+    "peak": 25,
+    "peak_code": null,
+    "burst_ms": 544,
+    "burst_code": null,
+    "centroid_hz": 1598,
+    "flux_db": 7.4,
+    "dip_db": 6.2,
+    "lag_ms": 8,
+    "f3_f2_hz": 734
+   },
+   {
+    "word": "crowded",
+    "phone": "ɾ",
+    "release": true,
+    "context": "ɹaʊɾɪd",
+    "peak": 112,
+    "peak_code": null,
+    "burst_ms": 2270,
+    "burst_code": null,
+    "centroid_hz": 2025,
+    "flux_db": 24.0,
+    "dip_db": 10.4,
+    "lag_ms": 8,
+    "f3_f2_hz": 773
+   }
+  ],
+  "M1_10": [
+   {
+    "word": "let",
+    "phone": "ɾ",
+    "release": false,
+    "context": "lɛɾʌs",
+    "peak": 11,
+    "peak_code": null,
+    "burst_ms": 268,
+    "burst_code": null,
+    "centroid_hz": 4912,
+    "flux_db": 6.7,
+    "dip_db": 1.1
+   },
+   {
+    "word": "quarterly",
+    "phone": "ɾ",
+    "release": false,
+    "context": "woːɾɚl",
+    "peak": 47,
+    "peak_code": null,
+    "burst_ms": 932,
+    "burst_code": null,
+    "centroid_hz": 1546,
+    "flux_db": 6.0,
+    "dip_db": 1.1,
+    "lag_ms": 10,
+    "f3_f2_hz": 1112
+   }
+  ],
+  "R0_02": [
+   {
+    "word": "heading",
+    "phone": "d",
+    "release": false,
+    "context": "hɛdɪŋ",
+    "peak": 103,
+    "peak_code": null,
+    "burst_ms": 2092,
+    "burst_code": null,
+    "centroid_hz": 2490,
+    "flux_db": 15.6,
+    "dip_db": 7.0,
+    "lag_ms": 8,
+    "f3_f2_hz": 418
+   },
+   {
+    "word": "security",
+    "phone": "ɾ",
+    "release": false,
+    "context": "ɹɪɾi",
+    "peak": 159,
+    "peak_code": null,
+    "burst_ms": 3206,
+    "burst_code": null,
+    "centroid_hz": 2401,
+    "flux_db": 33.1,
+    "dip_db": 7.6,
+    "lag_ms": 8,
+    "f3_f2_hz": 261
+   }
+  ],
+  "R0_03": [
+   {
+    "word": "autumn",
+    "phone": "ɾ",
+    "release": false,
+    "context": "kɑːɾəm",
+    "peak": 30,
+    "peak_code": null,
+    "burst_ms": 616,
+    "burst_code": null,
+    "centroid_hz": 1924,
+    "flux_db": 13.4,
+    "dip_db": 8.1,
+    "lag_ms": 8,
+    "f3_f2_hz": 725
+   },
+   {
+    "word": "scattered",
+    "phone": "ɾ",
+    "release": false,
+    "context": "kæɾɚd",
+    "peak": 60,
+    "peak_code": null,
+    "burst_ms": 1232,
+    "burst_code": null,
+    "centroid_hz": 1731,
+    "flux_db": 13.3,
+    "dip_db": 5.7,
+    "lag_ms": 8,
+    "f3_f2_hz": 410
+   }
+  ],
+  "R0_04": [
+   {
+    "word": "calibrated",
+    "phone": "ɾ",
+    "release": true,
+    "context": "ɹeɪɾɪd",
+    "peak": 36,
+    "peak_code": null,
+    "burst_ms": 752,
+    "burst_code": null,
+    "centroid_hz": 2259,
+    "flux_db": 22.2,
+    "dip_db": 14.1,
+    "lag_ms": 8,
+    "f3_f2_hz": 623
+   },
+   {
+    "word": "recorded",
+    "phone": "ɾ",
+    "release": false,
+    "context": "koːɾɪd",
+    "peak": 118,
+    "peak_code": null,
+    "burst_ms": 2382,
+    "burst_code": null,
+    "centroid_hz": 2196,
+    "flux_db": 23.6,
+    "dip_db": 8.2,
+    "lag_ms": 8,
+    "f3_f2_hz": 819
+   }
+  ]
+ }
+}
