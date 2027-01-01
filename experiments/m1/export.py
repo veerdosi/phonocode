@@ -31,6 +31,7 @@ def artifacts():
         for source in ("activation","readout"):
             result[label][source] = [round(v,11) for v in row[source]["axis"]]
     yield "pivots", result
+    yield "ipa_vocabulary", load("focus_base", "focus")["vocabulary"]
 
 
 def main():

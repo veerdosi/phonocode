@@ -7,14 +7,16 @@ from collections import defaultdict
 from contextlib import nullcontext
 import json
 from pathlib import Path
+import re
 
 import torch
 import torch.nn.functional as F
 
-from eval.eval_dev import save_wav
+from eval.eval_dev import load_wav, save_wav
 from experiments.m1.diagnose import verified_weights
 from experiments.m1.selectivity import channel
 from experiments.m1.trace import spikes
+from experiments.m1.worker import ROOT
 
 LINES = {
     "near": "Deer, ear, fear, hear, gear, year, clear, near.",
@@ -28,6 +30,22 @@ LINES = {
 
 @torch.inference_mode()
 def main(backend,payload,out):
+    if payload.get("rescore"):
+        decoder = backend._build_asr_evaluator().whisper_v3
+        records = {}
+        for source in payload["rescore"]:
+            if not re.fullmatch(r"m1_specificity(?:_[a-z0-9_]+)?",source):
+                raise ValueError(source)
+            path = ROOT/"runs"/source
+            data = json.loads((path/"specificity.json").read_text())
+            scored = {}
+            for name,text in LINES.items():
+                assert data[name]["text"]==text
+                audio,sr = load_wav(path/"wavs"/(name+".wav"))
+                scored[name] = decoder.transcribe(audio,sr,language="en",task="transcribe")
+            records[source] = scored
+        (out/"transcripts.json").write_text(json.dumps(records,indent=2))
+        return {"rescored":len(records)}
     runner = backend._runner
     keys = json.loads(Path("experiments/m1/vowel_keys.json").read_text())
     targets = {tag:int(tag.split("_")[1]) for tag in keys}

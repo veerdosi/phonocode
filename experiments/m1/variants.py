@@ -213,10 +213,20 @@ def transform(state, config):
         if not gain:
             continue
         desired = w[list(onset)].mean(0)
+        original = w[list(offset)].mean(0)
         if option == "tap_axis" and config.get("short_lag"):
             short = w[list(SHORT_LAG)].mean(0)
             desired = short if config["short_lag"] == 1 else desired.lerp(short,config["short_lag"])
-        axis = (desired-w[list(offset)].mean(0))*state["tfmr.norm.weight"]
+        if option == "tap_axis" and config.get("paired_suffix"):
+            # Keep the three most significant digits fixed on both sides.
+            if config["paired_suffix"] == "observed":
+                desired = w[[c//243*243+60 for c in TAPS]].mean(0)
+            elif config["paired_suffix"] == "balanced":
+                desired = w[list(SHORT_LAG)].mean(0)
+                original = w[[c//243*243+t%243 for c in SHORT_LAG for t in TAPS]].mean(0)
+            else:
+                raise ValueError(config["paired_suffix"])
+        axis = (desired-original)*state["tfmr.norm.weight"]
         if option=="tap_axis" and config.get("null"):
             protect = torch.stack([w[list(ids)].mean(0)*state["tfmr.norm.weight"] for ids in GUARDS],1)
             q = torch.linalg.qr(protect,mode="reduced").Q
